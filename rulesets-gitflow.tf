@@ -178,3 +178,14 @@ resource "restapi_object" "org_gitflow_develop" {
 
   depends_on = [github_organization_custom_properties.gitflow]
 }
+
+# The develop release-freeze ruleset was retired: promotions now come from a
+# branch pinned at the release commit (promote/<version>), so develop is never
+# frozen. State forgets the ruleset without destroying it.
+removed {
+  from = github_organization_ruleset.org_release_freeze
+
+  lifecycle {
+    destroy = false
+  }
+}
