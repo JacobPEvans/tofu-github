@@ -109,17 +109,6 @@ variable "org_gitflow_develop_enforcement" {
   }
 }
 
-variable "org_release_freeze_enforcement" {
-  description = "Git-flow repos require the release-freeze status check on develop. Evaluate reports without blocking; activate after every git-flow repo calls the shared status workflow."
-  type        = string
-  default     = "evaluate"
-
-  validation {
-    condition     = contains(["disabled", "evaluate", "active"], var.org_release_freeze_enforcement)
-    error_message = "org_release_freeze_enforcement must be one of: disabled, evaluate, active."
-  }
-}
-
 variable "org_copilot_review_enforcement" {
   description = "Pilot targets explicit branches and repos in selected copilot-review.yml, not property matches; expand it there. Paid: AI credits per review, no seats or pooled allowance; review_on_push=false caps about one review per PR."
   type        = string
