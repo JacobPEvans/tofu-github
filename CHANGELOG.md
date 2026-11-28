@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.112.0](https://github.com/JacobPEvans/tofu-github/compare/v1.111.0...v1.112.0) (2026-11-28)
+
+
+### Features
+
+* **rulesets:** retire the develop release-freeze ruleset ([#665](https://github.com/JacobPEvans/tofu-github/issues/665)) ([23e95f3](https://github.com/JacobPEvans/tofu-github/commit/23e95f35eb6f3c5cc27d286b638cacd8455313b3))
+
 ## [1.111.0](https://github.com/JacobPEvans/tofu-github/compare/v1.110.0...v1.111.0) (2026-11-28)
 
 
