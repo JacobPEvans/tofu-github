@@ -529,39 +529,3 @@ run "org_review_gate_plans_the_gitflow_custom_property" {
     error_message = "org-review-gate excludes git-flow repos through the `gitflow` property, so its plan must include github_organization_custom_properties.gitflow."
   }
 }
-
-run "org_release_freeze_plans_the_gitflow_custom_property" {
-  command = plan
-
-  variables {
-    github_owner              = "tofu-test-fixture"
-    automation_bypass_app_ids = [1]
-    codeql_import_enabled     = false
-  }
-
-  plan_options {
-    target = [github_organization_ruleset.org_release_freeze]
-  }
-
-  override_data {
-    target = data.github_repositories.org
-    values = {
-      names = []
-    }
-  }
-
-  override_data {
-    target = data.github_repositories.existing
-    values = {
-      names = []
-    }
-  }
-
-  assert {
-    condition = (
-      length(github_organization_ruleset.org_release_freeze) == 1 &&
-      github_organization_custom_properties.gitflow.property_name == "gitflow"
-    )
-    error_message = "org-release-freeze conditions on the `gitflow` property, so its plan must include github_organization_custom_properties.gitflow."
-  }
-}

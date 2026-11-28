@@ -24,7 +24,6 @@ once, and each workspace selects one organization and its own configuration.
 | `github_repository_custom_property.*` | Repository property values | Each property's own file, e.g. `ai-untrusted-property.tf`, `automerge.tf` |
 | `restapi_object.docs_publisher` | [Documentation publisher](#documentation-publisher) | `docs-publisher.tf` |
 | `github_organization_ruleset.event_forwarder` | [Event forwarder](#event-forwarder) | `rulesets-required-workflows.tf` |
-| `github_organization_ruleset.org_release_freeze` | [Release freeze](#release-freeze) | `release-freeze.tf` |
 | `github_organization_ruleset.org_branch_write_restriction` | [Branch-write restriction](#branch-write-restriction) | `rulesets-branch-write-restriction.tf` |
 | `github_organization_ruleset.org_gitflow_base` | Git-flow base branch ruleset | `rulesets-gitflow.tf` |
 | `restapi_object.org_gitflow_main` | Git-flow main branch ruleset | `rulesets-gitflow.tf` |
@@ -107,12 +106,6 @@ When `event_forwarder_enabled` is `true`, the organization ruleset requires
 `.github` repository on every repository and branch. The rule is disabled by
 default, and `event_forwarder_enforcement` defaults to `evaluate`.
 
-### Release freeze
-
-Requires the `release-freeze` status on `develop` in repos with the
-`gitflow: true` property. The ruleset defaults to `evaluate` and can be set to
-`active` after the shared status workflow is called from every git-flow repo.
-
 ### Git-flow main-source gate
 
 See [Git-flow main-source gate](docs/agents/git-flow-main-source-gate.md) for
@@ -154,7 +147,6 @@ locals.tf         # shared and selected per-org config decoded into named locals
 rulesets-push-protection.tf     # org_push_protection
 rulesets-branch-protection.tf   # org_branch_protection, required_signatures, commit_subject_branches, org_review_gate + import blocks
 rulesets-gitflow.tf             # org_gitflow_base, org_gitflow_main, org_gitflow_develop
-release-freeze.tf               # org_release_freeze
 rulesets-branch-write-restriction.tf  # org_branch_write_restriction
 main.tf           # multi-file entrypoint stub (resources organized by topic)
 outputs.tf       # intentionally empty — see file header
