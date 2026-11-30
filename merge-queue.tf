@@ -27,8 +27,8 @@ locals {
 }
 
 # One queue ruleset per hot repo, bound to ~DEFAULT_BRANCH so it follows the
-# live default branch (main on trunk repos, develop on git-flow repos). No
-# bypass actors: every merge goes through the queue.
+# live default branch (main on trunk repos, develop on git-flow repos). The
+# shared App can bypass the queue through pull requests.
 resource "github_repository_ruleset" "merge_queue" {
   for_each = toset(local.hot_repos)
 
@@ -53,6 +53,15 @@ resource "github_repository_ruleset" "merge_queue" {
       min_entries_to_merge              = local.rulesets_defaults.merge_queue.min_entries_to_merge
       min_entries_to_merge_wait_minutes = local.rulesets_defaults.merge_queue.min_entries_to_merge_wait_minutes
       check_response_timeout_minutes    = local.rulesets_defaults.merge_queue.check_response_timeout_minutes
+    }
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
     }
   }
 

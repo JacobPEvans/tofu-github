@@ -1,6 +1,9 @@
 # Shared org-wide policy defaults. Read with yamldecode(file(...)) and expose
 # as locals so organization resources use values from config/.
 
+# Apps that may bypass every ruleset by pull request.
+universal_bypass_app_ids: [5274352]
+
 # Consumed by github_organization_ruleset.org_push_protection. Native GitHub
 # push rules — enforced at the git layer without any workflow involvement.
 push_protection:
@@ -103,5 +106,4 @@ shared_branches:
 # Consumed by github_organization_ruleset.org_merge_gate in merge-gate.tf:
 # GitHub App IDs that may merge a pull request past a merge gate check.
 merge_gate:
-  bypass_app_ids:
-    - 5274352
+  bypass_app_ids: []

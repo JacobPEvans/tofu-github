@@ -51,13 +51,14 @@ resource "restapi_object" "docs_publisher" {
         workflows                = [local.docs_publisher.provenance_workflow]
       }
     }])
-    bypass_actors = [
-      for actor_id in toset(concat(try(local.automerge_config.triage_merge_app_ids, []), local.release_app_ids)) : {
+    bypass_actors = concat(
+      [for actor_id in local.docs_publisher_bypass_app_ids : {
         actor_id    = actor_id
         actor_type  = "Integration"
         bypass_mode = "pull_request"
-      }
-    ]
+      }],
+      [for actor in local.universal_bypass_actors : actor if !contains(local.docs_publisher_bypass_app_ids, actor.actor_id)],
+    )
   })
 }
 

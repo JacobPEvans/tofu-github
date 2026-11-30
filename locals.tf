@@ -11,13 +11,29 @@ locals {
   ]
 
   rulesets_defaults = yamldecode(file("${path.module}/config/rulesets-defaults.yml"))
-  central           = yamldecode(file("${path.module}/config/central.yml"))
-  ruleset_imports   = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
-  actions_defaults  = local.rulesets_defaults.actions
-  repos_config      = try(yamldecode(file("${local.org_config_dir}/repos.yml")), {})
+  universal_bypass_actors = [
+    for actor_id in local.rulesets_defaults.universal_bypass_app_ids : {
+      actor_id    = actor_id
+      actor_type  = "Integration"
+      bypass_mode = "pull_request"
+    }
+  ]
+  central          = yamldecode(file("${path.module}/config/central.yml"))
+  ruleset_imports  = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
+  actions_defaults = local.rulesets_defaults.actions
+  repos_config     = try(yamldecode(file("${local.org_config_dir}/repos.yml")), {})
   automerge_config = try(yamldecode(file("${local.org_config_dir}/automerge.yml")), {
     manual = { prefixes = [], repos = [] }
   })
+  automerge_bypass_app_ids = toset(concat(
+    try(local.automerge_config.agent_bypass_app_ids, []),
+    try(local.automerge_config.triage_merge_app_ids, []),
+    local.release_app_ids,
+  ))
+  docs_publisher_bypass_app_ids = toset(concat(
+    try(local.automerge_config.triage_merge_app_ids, []),
+    local.release_app_ids,
+  ))
   ai_untrusted_config = try(yamldecode(file("${local.org_config_dir}/ai-untrusted.yml")), {
     repos = []
   })
