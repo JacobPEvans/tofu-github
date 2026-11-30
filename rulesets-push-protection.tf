@@ -3,9 +3,8 @@
 # Enforced at the git layer by GitHub's own push rules; no workflow runs.
 # Thresholds and extension list come from config/rulesets-defaults.yml via
 # local.push_protection_defaults, so this resource carries no magic numbers
-# or hardcoded lists. Bypass actors are managed in the GitHub UI — this
-# resource does not claim ownership of them, so manual exemptions for
-# specific repos or actors persist across applies.
+# or hardcoded lists. The shared App bypass is declared here; other manual
+# exemptions remain unmanaged and persist across applies.
 resource "github_organization_ruleset" "org_push_protection" {
   name        = "org-push-protection"
   target      = "push"

@@ -85,11 +85,8 @@ resource "restapi_object" "org_automerge_manual" {
     # OrganizationAdmin has no actor_id; the API reads it back as null.
     bypass_actors = concat(
       [{ actor_id = null, actor_type = "OrganizationAdmin", bypass_mode = "pull_request" }],
-      [for actor_id in toset(concat(
-        try(local.automerge_config.agent_bypass_app_ids, []),
-        try(local.automerge_config.triage_merge_app_ids, []),
-        local.release_app_ids,
-      )) : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
+      [for actor_id in local.automerge_bypass_app_ids : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
+      [for actor in local.universal_bypass_actors : actor if !contains(local.automerge_bypass_app_ids, actor.actor_id)],
     )
   })
 }

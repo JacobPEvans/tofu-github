@@ -1,10 +1,16 @@
 # Strict up-to-date policy on the merge gate checks.
 #
+locals {
+  merge_gate_strict_bypass_app_ids = toset(concat(
+    try(local.automerge_config.triage_merge_app_ids, []),
+    local.release_app_ids,
+    [tonumber(data.github_app.renovate.id)],
+  ))
+}
+
 # Targets the same refs, repos and contexts as org_merge_gate (merge-gate.tf),
-# which leaves strict off. A pull request on those refs must be current with
-# its base branch before it merges, except for the apps in the bypass list.
-# Those apps still face the gate check through org_merge_gate, which has no
-# bypass actors.
+# which leaves strict off. The listed apps bypass freshness; the shared App
+# also bypasses this ruleset through pull requests.
 data "github_app" "renovate" {
   slug = "renovate"
 }
@@ -53,16 +59,23 @@ resource "github_organization_ruleset" "org_merge_gate_strict" {
 
   # AI-agent apps (agent_bypass_app_ids in automerge.yml) are deliberately absent from this list.
   dynamic "bypass_actors" {
-    for_each = toset(concat(
-      try(local.automerge_config.triage_merge_app_ids, []),
-      local.release_app_ids,
-      [tonumber(data.github_app.renovate.id)],
-    ))
+    for_each = local.merge_gate_strict_bypass_app_ids
 
     content {
       actor_id    = bypass_actors.value
       actor_type  = "Integration"
       bypass_mode = "pull_request"
+    }
+  }
+  dynamic "bypass_actors" {
+    for_each = [
+      for actor in local.universal_bypass_actors : actor
+      if !contains(local.merge_gate_strict_bypass_app_ids, actor.actor_id)
+    ]
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
     }
   }
 }
