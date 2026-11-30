@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.114.0](https://github.com/JacobPEvans/tofu-github/compare/v1.113.0...v1.114.0) (2026-11-30)
+
+
+### Features
+
+* **rulesets:** give one App pull-request bypass on every managed branch ruleset ([#673](https://github.com/JacobPEvans/tofu-github/issues/673)) ([efee6ae](https://github.com/JacobPEvans/tofu-github/commit/efee6aea62b6e511f755a45b897648242567a0a0))
+
 ## [1.113.0](https://github.com/JacobPEvans/tofu-github/compare/v1.112.0...v1.113.0) (2026-11-28)
 
 
