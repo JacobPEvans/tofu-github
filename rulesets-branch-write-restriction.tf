@@ -41,4 +41,16 @@ resource "github_organization_ruleset" "org_branch_write_restriction" {
       bypass_mode = "always"
     }
   }
+
+  dynamic "bypass_actors" {
+    for_each = [
+      for actor in local.universal_bypass_actors : actor
+      if !contains(var.automation_bypass_app_ids, actor.actor_id)
+    ]
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }

@@ -3,12 +3,11 @@
 #
 # Reverse-engineered from the pre-Terraform "main" org ruleset plus new
 # directives: Conventional Commits enforcement and PR
-# thread resolution. No bypass actors: rules apply to everyone including
-# org admins, so an admin's own commits are still signed and
-# Conventional-format. A separate imported ruleset below extends signature
-# enforcement to every branch. Review-count enforcement lives in a separate
-# ruleset (org_review_gate) so admin bypass on review doesn't accidentally
-# weaken these quality gates.
+# thread resolution. The shared App can bypass these rules through pull
+# requests, while direct pushes remain subject to the rules. A separate
+# imported ruleset below extends signature enforcement to every branch.
+# Review-count enforcement lives in org_review_gate so its actors do not
+# change the rules in this ruleset.
 #
 # Import-on-first-apply: the import block below adopts the live ruleset
 # into Terraform state so apply reconciles instead of creating a duplicate.
@@ -37,7 +36,7 @@ resource "restapi_object" "org_branch_protection" {
     name          = "org-branch-protection"
     target        = "branch"
     enforcement   = var.org_branch_protection_enforcement
-    bypass_actors = []
+    bypass_actors = local.universal_bypass_actors
     conditions = {
       ref_name = {
         include = ["~DEFAULT_BRANCH"]
@@ -138,6 +137,15 @@ resource "github_organization_ruleset" "required_signatures" {
   rules {
     required_signatures = true
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 # Commit subjects on every non-default branch, so a bad subject is refused at
@@ -168,6 +176,15 @@ resource "github_organization_ruleset" "commit_subject_branches" {
       operator = "regex"
       pattern  = local.gitflow_commit_message_pattern
       negate   = false
+    }
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
     }
   }
 }
@@ -240,6 +257,7 @@ resource "restapi_object" "org_review_gate" {
     bypass_actors = concat(
       [{ actor_id = null, actor_type = "OrganizationAdmin", bypass_mode = "pull_request" }],
       [for actor_id in toset(local.release_app_ids) : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
+      [for actor in local.universal_bypass_actors : actor if !contains(toset(local.release_app_ids), actor.actor_id)],
     )
   })
 

@@ -34,6 +34,14 @@ resource "github_organization_ruleset" "markdown_lint" {
     }
   }
 
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 moved {
@@ -85,6 +93,14 @@ resource "github_organization_ruleset" "conventions" {
     }
   }
 
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 moved {
@@ -139,6 +155,15 @@ resource "github_organization_ruleset" "ai_review" {
     actor_type  = "OrganizationAdmin"
     bypass_mode = "pull_request"
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 moved {
@@ -184,6 +209,15 @@ resource "github_organization_ruleset" "event_forwarder" {
     actor_type  = "OrganizationAdmin"
     bypass_mode = "pull_request"
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 # Requires the disclosure workflow on public repository PRs targeting the
@@ -217,6 +251,15 @@ resource "github_organization_ruleset" "disclosure_gate" {
         path          = ".github/workflows/disclosure-gate.yml"
         ref           = "refs/heads/main"
       }
+    }
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
     }
   }
 }
@@ -262,6 +305,15 @@ resource "github_organization_ruleset" "openhands_review" {
     actor_type  = "OrganizationAdmin"
     bypass_mode = "pull_request"
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 # Requires the main-source workflow on gitflow repositories' main PRs.
@@ -297,6 +349,15 @@ resource "github_organization_ruleset" "main_source_gate" {
       }
     }
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 # Evaluates inherited CI on the configured canary repository's default-branch PRs.
@@ -327,6 +388,15 @@ resource "github_organization_ruleset" "inherited_ci_canary" {
         path          = ".github/workflows/inherited-ci.yml"
         ref           = "refs/heads/main"
       }
+    }
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
     }
   }
 }

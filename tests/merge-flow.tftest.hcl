@@ -122,9 +122,9 @@ run "green_and_topic_rulesets_protect_shared_branches" {
       tolist(github_organization_ruleset.org_topic_branches.conditions[0].ref_name[0].include) == tolist(["refs/heads/topic/**"]) &&
       tolist(github_organization_ruleset.org_topic_branches.conditions[0].repository_name[0].include) == tolist(["~ALL"]) &&
       github_organization_ruleset.org_topic_branches.rules[0].non_fast_forward == true &&
-      length(github_organization_ruleset.org_topic_branches.bypass_actors) == 0
+      length(github_organization_ruleset.org_topic_branches.bypass_actors) == length(local.universal_bypass_actors)
     )
-    error_message = "The topic-branch ruleset must cover refs/heads/topic/** on every repository, block force pushes, and list no bypass actors."
+    error_message = "The topic-branch ruleset must cover refs/heads/topic/** on every repository, block force pushes, and include the shared pull-request bypass."
   }
 
   assert {
@@ -136,9 +136,9 @@ run "green_and_topic_rulesets_protect_shared_branches" {
       tolist(github_organization_ruleset.org_green_branch.conditions[0].repository_name[0].include) == tolist(["~ALL"]) &&
       github_organization_ruleset.org_green_branch.rules[0].non_fast_forward == true &&
       github_organization_ruleset.org_green_branch.rules[0].deletion == true &&
-      length(github_organization_ruleset.org_green_branch.bypass_actors) == 0
+      length(github_organization_ruleset.org_green_branch.bypass_actors) == length(local.universal_bypass_actors)
     )
-    error_message = "The green-branch ruleset must cover refs/heads/green on every repository, block force pushes and deletion, and list no bypass actors."
+    error_message = "The green-branch ruleset must cover refs/heads/green on every repository, block force pushes and deletion, and include the shared pull-request bypass."
   }
 }
 
@@ -187,9 +187,9 @@ run "merge_queue_ruleset_per_hot_repository" {
       github_repository_ruleset.merge_queue["sample"].name == "merge-queue" &&
       github_repository_ruleset.merge_queue["sample"].target == "branch" &&
       github_repository_ruleset.merge_queue["sample"].enforcement == "active" &&
-      length(github_repository_ruleset.merge_queue["sample"].bypass_actors) == 0
+      length(github_repository_ruleset.merge_queue["sample"].bypass_actors) == length(local.universal_bypass_actors)
     )
-    error_message = "The merge-queue ruleset must be active on its repository's branches with no bypass actors."
+    error_message = "The merge-queue ruleset must be active on its repository's branches with the shared pull-request bypass."
   }
 
   assert {
@@ -527,5 +527,74 @@ run "org_review_gate_plans_the_gitflow_custom_property" {
       github_organization_custom_properties.gitflow.property_name == "gitflow"
     )
     error_message = "org-review-gate excludes git-flow repos through the `gitflow` property, so its plan must include github_organization_custom_properties.gitflow."
+  }
+}
+
+run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture"
+    dryvist_org_extras        = true
+    automation_bypass_app_ids = [1]
+    event_forwarder_enabled   = true
+    codeql_import_enabled     = false
+  }
+
+  override_resource {
+    target = github_organization_custom_properties.family
+    values = {
+      default_value = null
+    }
+  }
+
+  assert {
+    condition = (
+      length(local.universal_bypass_actors) > 0 &&
+      alltrue([for actor in local.universal_bypass_actors : actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) &&
+      alltrue([
+        for actors in concat(
+          [
+            github_organization_ruleset.org_topic_branches.bypass_actors,
+            github_organization_ruleset.org_green_branch.bypass_actors,
+            github_organization_ruleset.org_gitflow_base.bypass_actors,
+            github_organization_ruleset.required_signatures.bypass_actors,
+            github_organization_ruleset.commit_subject_branches.bypass_actors,
+            github_organization_ruleset.org_branch_write_restriction.bypass_actors,
+          ],
+          [for ruleset in values(github_organization_ruleset.org_merge_gate) : ruleset.bypass_actors],
+          [for ruleset in values(github_organization_ruleset.org_merge_gate_strict) : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.merge_hold : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.code_scanning : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.org_default_branch_merge_restriction : ruleset.bypass_actors],
+          [for ruleset in values(github_organization_ruleset.org_copilot_review) : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.markdown_lint : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.conventions : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.ai_review : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.event_forwarder : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.disclosure_gate : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.openhands_review : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.main_source_gate : ruleset.bypass_actors],
+          [for ruleset in github_organization_ruleset.inherited_ci_canary : ruleset.bypass_actors],
+          [for ruleset in values(github_repository_ruleset.merge_queue) : ruleset.bypass_actors],
+          [jsondecode(restapi_object.org_automerge_manual.data).bypass_actors],
+          [jsondecode(restapi_object.org_gitflow_main.data).bypass_actors,
+            jsondecode(restapi_object.org_gitflow_develop.data).bypass_actors,
+            jsondecode(restapi_object.org_branch_protection.data).bypass_actors,
+          jsondecode(restapi_object.org_review_gate.data).bypass_actors],
+          [for ruleset in restapi_object.org_upstream_fork_protection : jsondecode(ruleset.data).bypass_actors],
+          [for ruleset in restapi_object.docs_publisher : jsondecode(ruleset.data).bypass_actors],
+          ) : alltrue([
+            for universal_actor in local.universal_bypass_actors :
+            length([
+              for actor in actors : actor
+              if actor.actor_type == universal_actor.actor_type &&
+              actor.actor_id == universal_actor.actor_id &&
+              actor.bypass_mode == universal_actor.bypass_mode
+            ]) == 1
+        ])
+      ])
+    )
+    error_message = "Each rendered ruleset must contain each shared integration actor once in pull_request mode."
   }
 }

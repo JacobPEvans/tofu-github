@@ -51,7 +51,7 @@ resource "restapi_object" "org_upstream_fork_protection" {
     name          = "org-upstream-fork-protection"
     target        = "branch"
     enforcement   = var.org_upstream_fork_protection_enforcement
-    bypass_actors = []
+    bypass_actors = local.universal_bypass_actors
     conditions = {
       ref_name = {
         include = ["~DEFAULT_BRANCH"]

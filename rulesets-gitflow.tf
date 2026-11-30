@@ -27,6 +27,15 @@ resource "github_organization_ruleset" "org_gitflow_base" {
     deletion            = true
     non_fast_forward    = true
   }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
+  }
 }
 
 # Git-flow `main` protection — the release branch on opted-in repos.
@@ -64,7 +73,7 @@ resource "restapi_object" "org_gitflow_main" {
     name          = "org-gitflow-main"
     target        = "branch"
     enforcement   = var.org_gitflow_main_enforcement
-    bypass_actors = []
+    bypass_actors = local.universal_bypass_actors
     conditions = {
       ref_name = {
         include = ["refs/heads/main"]
@@ -137,7 +146,7 @@ resource "restapi_object" "org_gitflow_develop" {
     name          = "org-gitflow-develop"
     target        = "branch"
     enforcement   = var.org_gitflow_develop_enforcement
-    bypass_actors = []
+    bypass_actors = local.universal_bypass_actors
     conditions = {
       ref_name = {
         include = ["refs/heads/develop"]

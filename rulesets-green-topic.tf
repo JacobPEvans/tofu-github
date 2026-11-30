@@ -6,9 +6,8 @@
 # org-green-branch covers refs/heads/green on every repository and blocks
 # non-fast-forward (force) pushes and deletion, so green only moves forward.
 #
-# Neither ruleset lists a bypass actor, so no actor, the automation apps
-# included, can rewrite or delete these branches. Who may create and update
-# them stays in the org-branch-write-restriction ruleset.
+# The universal App bypasses each ruleset through pull requests; direct branch
+# writes stay governed by org-branch-write-restriction.
 resource "github_organization_ruleset" "org_topic_branches" {
   name        = "org-topic-branches"
   target      = "branch"
@@ -27,6 +26,15 @@ resource "github_organization_ruleset" "org_topic_branches" {
 
   rules {
     non_fast_forward = true
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
   }
 }
 
@@ -49,5 +57,14 @@ resource "github_organization_ruleset" "org_green_branch" {
   rules {
     non_fast_forward = true
     deletion         = true
+  }
+
+  dynamic "bypass_actors" {
+    for_each = local.universal_bypass_actors
+    content {
+      actor_id    = bypass_actors.value.actor_id
+      actor_type  = bypass_actors.value.actor_type
+      bypass_mode = bypass_actors.value.bypass_mode
+    }
   }
 }

@@ -352,9 +352,9 @@ run "required_workflow_gates_follow_the_owner_config" {
       one(github_organization_ruleset.disclosure_gate[0].rules[0].required_workflows[0].required_workflow).repository_id == 1 &&
       one(github_organization_ruleset.disclosure_gate[0].rules[0].required_workflows[0].required_workflow).path == ".github/workflows/disclosure-gate.yml" &&
       one(github_organization_ruleset.disclosure_gate[0].rules[0].required_workflows[0].required_workflow).ref == "refs/heads/main" &&
-      length(github_organization_ruleset.disclosure_gate[0].bypass_actors) == 0
+      length(github_organization_ruleset.disclosure_gate[0].bypass_actors) == length(local.universal_bypass_actors)
     )
-    error_message = "disclosure_gate must require the org workflow on public default, main, and develop PRs without a bypass."
+    error_message = "disclosure_gate must require the org workflow on public default, main, and develop PRs with the shared pull-request bypass."
   }
 
   assert {
@@ -365,7 +365,9 @@ run "required_workflow_gates_follow_the_owner_config" {
       tolist(github_organization_ruleset.openhands_review[0].conditions[0].ref_name[0].include) == tolist(["~DEFAULT_BRANCH", "refs/heads/main", "refs/heads/develop"]) &&
       tolist(one(github_organization_ruleset.openhands_review[0].conditions[0].repository_property[0].include).property_values) == tolist(["public"]) &&
       one(github_organization_ruleset.openhands_review[0].rules[0].required_workflows[0].required_workflow).path == ".github/workflows/openhands-review.yml" &&
-      one(github_organization_ruleset.openhands_review[0].bypass_actors).actor_type == "OrganizationAdmin"
+      length(github_organization_ruleset.openhands_review[0].bypass_actors) == length(local.universal_bypass_actors) + 1 &&
+      length([for actor in github_organization_ruleset.openhands_review[0].bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.bypass_mode == "pull_request"]) == 1 &&
+      length([for actor in github_organization_ruleset.openhands_review[0].bypass_actors : actor if actor.actor_type == "Integration" && contains(local.rulesets_defaults.universal_bypass_app_ids, actor.actor_id) && actor.bypass_mode == "pull_request"]) == length(local.universal_bypass_actors)
     )
     error_message = "openhands_review must require the org workflow on public default, main, and develop PRs at the configured enforcement, with the admin bypass."
   }
@@ -384,9 +386,9 @@ run "required_workflow_gates_follow_the_owner_config" {
       one(github_organization_ruleset.main_source_gate[0].rules[0].required_workflows[0].required_workflow).repository_id == 1 &&
       one(github_organization_ruleset.main_source_gate[0].rules[0].required_workflows[0].required_workflow).path == ".github/workflows/main-source-gate.yml" &&
       one(github_organization_ruleset.main_source_gate[0].rules[0].required_workflows[0].required_workflow).ref == "refs/heads/main" &&
-      length(github_organization_ruleset.main_source_gate[0].bypass_actors) == 0
+      length(github_organization_ruleset.main_source_gate[0].bypass_actors) == length(local.universal_bypass_actors)
     )
-    error_message = "main_source_gate must require the org workflow on gitflow main PRs without a bypass."
+    error_message = "main_source_gate must require the org workflow on gitflow main PRs with the shared pull-request bypass."
   }
 }
 
@@ -788,8 +790,9 @@ run "event_forwarder_is_independently_opted_in" {
       one(github_organization_ruleset.event_forwarder[0].rules[0].required_workflows[0].required_workflow).repository_id == 1 &&
       one(github_organization_ruleset.event_forwarder[0].rules[0].required_workflows[0].required_workflow).path == ".github/workflows/github-event-forwarder.yml" &&
       one(github_organization_ruleset.event_forwarder[0].rules[0].required_workflows[0].required_workflow).ref == "refs/heads/main" &&
-      one(github_organization_ruleset.event_forwarder[0].bypass_actors).actor_type == "OrganizationAdmin" &&
-      one(github_organization_ruleset.event_forwarder[0].bypass_actors).bypass_mode == "pull_request"
+      length(github_organization_ruleset.event_forwarder[0].bypass_actors) == length(local.universal_bypass_actors) + 1 &&
+      length([for actor in github_organization_ruleset.event_forwarder[0].bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.bypass_mode == "pull_request"]) == 1 &&
+      length([for actor in github_organization_ruleset.event_forwarder[0].bypass_actors : actor if actor.actor_type == "Integration" && contains(local.rulesets_defaults.universal_bypass_app_ids, actor.actor_id) && actor.bypass_mode == "pull_request"]) == length(local.universal_bypass_actors)
     )
     error_message = "The event-forwarder rule must independently target every repository and branch, require the selected owner's caller at main, default to evaluate, and retain the org-admin bypass."
   }
@@ -847,16 +850,16 @@ run "merge_gate_strict_exempts_only_listed_apps" {
 
   assert {
     condition = (
-      length(github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors) == 1 &&
-      toset([for actor in github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == toset([tonumber(data.github_app.renovate.id)])
+      length(github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors) == length(setunion(toset([tonumber(data.github_app.renovate.id)]), toset(local.rulesets_defaults.universal_bypass_app_ids))) &&
+      toset([for actor in github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == setunion(toset([tonumber(data.github_app.renovate.id)]), toset(local.rulesets_defaults.universal_bypass_app_ids))
     )
-    error_message = "The strict ruleset must bypass only the Renovate app when the fixture has no automation app config."
+    error_message = "The strict ruleset must retain Renovate and include the shared pull-request bypass."
   }
 
   assert {
     condition = (
       github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].strict_required_status_checks_policy == false &&
-      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in local.rulesets_defaults.merge_gate.bypass_app_ids : "Integration:${id}:pull_request"]))])
+      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in distinct(concat(local.rulesets_defaults.merge_gate.bypass_app_ids, local.rulesets_defaults.universal_bypass_app_ids)) : "Integration:${id}:pull_request"]))])
     )
     error_message = "The existing merge gate must keep strict off and let only org admins and the configured merge-gate apps bypass it, in pull request mode."
   }
@@ -958,7 +961,7 @@ run "merge_hold_ruleset_follows_the_owner_config" {
       github_organization_ruleset.merge_hold[0].rules[0].required_status_checks[0].strict_required_status_checks_policy == false &&
       github_organization_ruleset.merge_hold[0].rules[0].required_status_checks[0].do_not_enforce_on_create == true &&
       [for check in github_organization_ruleset.merge_hold[0].rules[0].required_status_checks[0].required_check : check.context] == ["merge-hold"] &&
-      [for actor in github_organization_ruleset.merge_hold[0].bypass_actors : "${actor.actor_type}/${actor.bypass_mode}"] == ["OrganizationAdmin/pull_request"]
+      toset([for actor in github_organization_ruleset.merge_hold[0].bypass_actors : "${actor.actor_type}/${actor.bypass_mode}"]) == toset(concat(["OrganizationAdmin/pull_request"], [for actor in local.universal_bypass_actors : "${actor.actor_type}/${actor.bypass_mode}"]))
     )
     error_message = "merge-hold.yml must set the ruleset's enforcement, repositories, the merge-hold context and the admin bypass."
   }
@@ -1027,9 +1030,9 @@ run "default_branch_merge_restriction_uses_owner_repos_and_bypass_apps" {
 
   assert {
     condition = (
-      length(github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors) == 3 &&
-      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 2 &&
-      toset([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == toset([1, 2]) &&
+      length(github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors) == 3 + length(local.universal_bypass_actors) &&
+      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 2 + length(local.universal_bypass_actors) &&
+      toset([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == toset(concat([1, 2], local.rulesets_defaults.universal_bypass_app_ids)) &&
       length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == null && actor.bypass_mode == "pull_request"]) == 1
     )
     error_message = "The canary ruleset must allow both configured apps and OrganizationAdmin to bypass through pull requests only."
@@ -1290,7 +1293,7 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
   assert {
     condition = (
       length(github_organization_ruleset.org_merge_gate) > 0 &&
-      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in local.rulesets_defaults.merge_gate.bypass_app_ids : "Integration:${id}:pull_request"]))]) &&
+      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in distinct(concat(local.rulesets_defaults.merge_gate.bypass_app_ids, local.rulesets_defaults.universal_bypass_app_ids)) : "Integration:${id}:pull_request"]))]) &&
       length(github_organization_ruleset.org_merge_gate_strict) == 0
     )
     error_message = "An owner with merge-gate.yml must get the merge gate with only the admin and configured app bypass even without org extras, and no strict ruleset."
