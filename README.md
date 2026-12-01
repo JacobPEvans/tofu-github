@@ -191,8 +191,7 @@ key.
 - **A reachable Terrakube workspace.** State, locking, and remote
   execution come from the homelab Terrakube instance; the `tofu-github`
   workspace is
-  defined as code in the platform repo. The platform is deliberately
-  not-24/7 — power its node on for off-hours work.
+  defined as code in the platform repo. The platform runs 24/7.
 
 - **One-time login per machine** (no keychain, no stored passwords). The
   `TF_CLOUD_*` coordinates (`TF_CLOUD_HOSTNAME`, `TF_CLOUD_ORGANIZATION`,

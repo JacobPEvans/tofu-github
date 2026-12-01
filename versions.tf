@@ -31,9 +31,8 @@ terraform {
   # (Terrakube's native flow; no team token — consumers use the platform's own
   # run flows, not a stored CI credential).
   #
-  # The platform is deliberately not-24/7 (control-plane doctrine) — if
-  # init/plan can't reach the host, power the node on first. Use
-  # `tofu init -backend=false` for validation-only runs.
+  # The platform runs 24/7; if init/plan can't reach the host, treat it as an
+  # outage. Use `tofu init -backend=false` for validation-only runs.
   cloud {
     workspaces {
     }
