@@ -4,4 +4,5 @@ repos:
   - nix-ai
   - nix-herdr
   - nix-openwhispr
+  - nix-sheprd
   - jpe-nix-inputs-pins
