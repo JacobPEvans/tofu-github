@@ -26,10 +26,9 @@ template) and drive autonomous runs with Terrakube's scheduler. There is
 deliberately NO CI plan/apply workflow — the platform's native flows cover
 both phases (ci-gate.yml still validates offline).
 
-**Availability window**: the platform is deliberately not-24/7 (its node
-powers off nightly). If `tofu` can't reach the hostname, power the node on;
-never start an apply near the nightly shutdown. Operations details:
-iac-platform's `docs/runbook.md`.
+**Availability**: the platform runs 24/7. If `tofu` can't reach the hostname,
+treat it as an outage, not a schedule. Operations details: iac-platform's
+`docs/runbook.md`.
 
 **Enforcement defaults.** Each ruleset's `<name>_enforcement` variable default
 is set in `variables.tf`. Most rulesets default to `active`.

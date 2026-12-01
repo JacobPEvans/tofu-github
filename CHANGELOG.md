@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.115.0](https://github.com/JacobPEvans/tofu-github/compare/v1.114.0...v1.115.0) (2026-12-01)
+
+
+### Features
+
+* **jpe-nix:** add the nix-sheprd repository ([#678](https://github.com/JacobPEvans/tofu-github/issues/678)) ([718e734](https://github.com/JacobPEvans/tofu-github/commit/718e7343f9f73b7e2839df516db1dc1d8617cfc8))
+
+
+### Bug Fixes
+
+* **docs:** state that the Terrakube platform runs 24/7 ([#677](https://github.com/JacobPEvans/tofu-github/issues/677)) ([86810e4](https://github.com/JacobPEvans/tofu-github/commit/86810e471fab88f72901420ed223e43c048db792))
+
 ## [1.114.0](https://github.com/JacobPEvans/tofu-github/compare/v1.113.0...v1.114.0) (2026-11-30)
 
 
