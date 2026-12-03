@@ -12,3 +12,8 @@ output "node_id" {
   description = "Provider-assigned GraphQL node id of the managed repo."
   value       = github_repository.this.node_id
 }
+
+output "actions_access_level" {
+  description = "The managed GitHub Actions access level, or null when the live setting is unmanaged."
+  value       = one(github_actions_repository_access_level.this[*].access_level)
+}

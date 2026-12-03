@@ -142,3 +142,16 @@ moved {
   from = github_repository_dependabot_security_updates.this
   to   = github_repository_dependabot_security_updates.this[0]
 }
+
+# The access level for GitHub Actions workflows that live outside this
+# repository (Settings -> Actions -> General -> Access). A private
+# repository needs it so other repositories can call its reusable
+# workflows. Unset (var.actions_access_level = null) leaves the live
+# setting unmanaged: the count drops to 0 and the resource stays out of
+# the configuration.
+resource "github_actions_repository_access_level" "this" {
+  count = var.actions_access_level == null ? 0 : 1
+
+  repository   = github_repository.this.name
+  access_level = var.actions_access_level
+}
