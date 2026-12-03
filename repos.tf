@@ -92,6 +92,8 @@ module "repo_settings" {
   # Optional — absent fork_of passes null so existing repos retain today's
   # github_repository arguments.
   fork_of = try(each.value.fork_of, null)
+  # Optional, like fork_of.
+  actions_access_level = try(each.value.actions_access_level, null)
 }
 
 moved {

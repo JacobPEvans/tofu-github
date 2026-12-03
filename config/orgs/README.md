@@ -12,3 +12,5 @@ Required workflow gates are enabled by `config/orgs/<github_owner>/required-work
 
 Default-branch merge restrictions use `config/orgs/<github_owner>/merge-restriction.yml` with a `repos` list.
 The ruleset is created only when that list is non-empty.
+
+A `repos` entry may set `actions_access_level` to manage the repository's GitHub Actions access level.
