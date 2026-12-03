@@ -85,3 +85,13 @@ variable "fork_of" {
     error_message = "fork_of must be in the form <owner>/<repo> with non-empty owner and repo."
   }
 }
+
+variable "actions_access_level" {
+  description = "Optional access level for GitHub Actions workflows outside this repository: none, user, organization or enterprise. Unset leaves the live setting unmanaged."
+  type        = string
+  default     = null
+  validation {
+    condition     = var.actions_access_level == null ? true : contains(["none", "user", "organization", "enterprise"], var.actions_access_level)
+    error_message = "actions_access_level must be none, user, organization or enterprise."
+  }
+}
