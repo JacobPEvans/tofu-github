@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.117.0](https://github.com/JacobPEvans/tofu-github/compare/v1.116.0...v1.117.0) (2026-12-04)
+
+
+### Features
+
+* **appinspect:** set per-repo AppInspect excluded tags from private overrides ([#671](https://github.com/JacobPEvans/tofu-github/issues/671)) ([ef9338d](https://github.com/JacobPEvans/tofu-github/commit/ef9338dba11ac4c081c09cc17161746dadcf053d))
+
 ## [1.116.0](https://github.com/JacobPEvans/tofu-github/compare/v1.115.0...v1.116.0) (2026-12-03)
 
 
