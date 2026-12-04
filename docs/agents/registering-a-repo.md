@@ -32,7 +32,9 @@ holding `enabled: true`, and reads
 `infrastructure/tofu-github/private-overrides-<github_owner>`. An entry there
 for a repo that does not exist yet creates it, as a `repos.yml` entry does.
 Optional `merge_gate` entries there carry check contexts for the outer
-repository key.
+repository key. An optional `appinspect_excluded_tags` string (space-separated
+AppInspect tags) sets that repository's `APPINSPECT_EXCLUDED_TAGS` variable,
+which the shared AppInspect workflow passes as `--excluded-tags`.
 
 The full creation-to-registration path lives in the org `.github` repo's
 `AGENTS.md` under **New repo checklist** — that is the canonical standard and

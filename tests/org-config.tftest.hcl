@@ -69,6 +69,7 @@ mock_provider "vault" {
               "topics": [],
               "visibility": "private",
               "main_from_renovate_preset": true,
+              "appinspect_excluded_tags": " cloud ",
               "merge_gate": { "gate": { "context": "gate / Merge Gate" } }
             },
             "example-b": {
@@ -637,6 +638,15 @@ run "org_opt_in_reads_its_own_private_repo_overrides" {
   assert {
     condition     = length(setintersection(toset(keys(local.repos)), toset(["example-a", "example-b"]))) == 2
     error_message = "Private overrides read through the org opt-in must be merged into the org's repos."
+  }
+
+  assert {
+    condition = (
+      keys(github_actions_variable.appinspect_excluded_tags) == ["example-a"] &&
+      github_actions_variable.appinspect_excluded_tags["example-a"].variable_name == "APPINSPECT_EXCLUDED_TAGS" &&
+      github_actions_variable.appinspect_excluded_tags["example-a"].value == "cloud"
+    )
+    error_message = "AppInspect excluded tags must come from a private override, trimmed, one variable per repo that sets them."
   }
 }
 
