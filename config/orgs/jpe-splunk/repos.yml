@@ -2,6 +2,7 @@
 repos:
   Jacobs_Alerts_for_Homelab:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app with cross-cutting alerts and KPIs for one private homelab."
     topics:
@@ -10,6 +11,7 @@ repos:
 
   Jacobs_App_for_LiteLLM:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for LiteLLM router searches and alerts."
     topics:
@@ -19,6 +21,7 @@ repos:
 
   Jacobs_App_for_vLLM:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for vLLM serving."
     topics:
@@ -28,6 +31,7 @@ repos:
 
   Jacobs_Telemetry_Flow_App:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for the Cribl telemetry flow."
     topics:
@@ -37,6 +41,7 @@ repos:
 
   Jacobs_App_for_OpenBao:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for OpenBao searches and alerts."
     topics:
@@ -46,6 +51,7 @@ repos:
 
   Jacobs_App_for_Dify:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for Dify."
     topics:
@@ -55,6 +61,7 @@ repos:
 
   Jacobs_App_for_Proxmox:
     visibility: public
+    main_from_renovate_preset: true
     gitflow: false
     description: "Splunk app for Proxmox searches and alerts."
     topics:
