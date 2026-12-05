@@ -42,6 +42,7 @@ merge_gate:
         - iac-platform
         - nix-ai-open-harness
         - nix-claude-code
+        - nix-darwin
         - nix-devenv
         - nix-hermes
         - nix-home
@@ -62,7 +63,6 @@ merge_gate:
         - ansible-proxmox
         - ansible-proxmox-ai
         - ansible-proxmox-apps
-        - nix-darwin
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:
