@@ -76,6 +76,7 @@ repos:
   # job's repository-scoped token can read it from any repo.
   pr-agent-settings:
     visibility: public
+    main_from_renovate_preset: true
     description: "Org-wide PR-Agent defaults: the review checklist every repository starts from"
     topics:
       - ai

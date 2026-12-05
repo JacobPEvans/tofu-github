@@ -28,37 +28,41 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
+        - .agents
         - .github
+        - ai-assistant-instructions
         - ai-workflows
+        - ai-workflows-testing
         - claude-code-best-practice
         - claude-code-routines
         - docs
         - grafana-dashboards
         - homelab-wall
+        - homelab-wall-feed
         - iac-platform
         - nix-ai-open-harness
         - nix-claude-code
         - nix-devenv
         - nix-hermes
+        - nix-home
         - nix-pi
         - nix-pxe-bootstrap
         - nixos-ai
+        - openbao-plugin-secrets-proxmox
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
+        - tofu-proxmox
+        - tofu-runs-on
         - tofu-splunk-aws
         - tofu-unifi
     bare:
       context: "Merge Gate"
       repos:
-        - ai-assistant-instructions
         - ansible-proxmox
         - ansible-proxmox-ai
         - ansible-proxmox-apps
         - nix-darwin
-        - nix-home
-        - tofu-proxmox
-        - tofu-runs-on
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:

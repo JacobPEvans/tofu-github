@@ -1,0 +1,11 @@
+# Required-check inventory for this owner. The listing rules are in the header
+# of config/orgs/jpe-nix/merge-gate.yml.
+merge_gate:
+  requires_private_repos: false
+  contexts:
+    gate:
+      context: "gate / Merge Gate"
+      repos:
+        - .agents
+        - .github
+        - splunk-acs-config
