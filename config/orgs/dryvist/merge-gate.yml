@@ -47,6 +47,7 @@ merge_gate:
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
+        - tofu-runs-on
         - tofu-splunk-aws
         - tofu-unifi
     bare:
@@ -59,7 +60,6 @@ merge_gate:
         - nix-darwin
         - nix-home
         - tofu-proxmox
-        - tofu-runs-on
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:
