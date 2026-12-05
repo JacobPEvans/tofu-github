@@ -47,6 +47,7 @@ merge_gate:
         - nix-devenv
         - nix-hermes
         - nix-home
+        - nix-openwhispr
         - nix-pi
         - nix-pxe-bootstrap
         - nixos-ai
