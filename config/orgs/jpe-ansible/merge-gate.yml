@@ -19,6 +19,7 @@ merge_gate:
       repos:
         - .github
         - ansible-nautobot
+        - ansible-productivity-apps
         - ansible-splunk
         - homelab-contracts
     bare:
