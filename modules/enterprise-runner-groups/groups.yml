@@ -1,0 +1,13 @@
+# Enterprise self-hosted runner groups, visible to every organization.
+# A group that omits restricted_to_workflows runs only its selected_workflows.
+runner_groups:
+  - name: pr-agent
+    allows_public_repositories: true
+    selected_workflows:
+      - JacobPEvans/.github-ai/.github/workflows/pr-agent.yml@refs/tags/v1
+  - name: runners-public
+    allows_public_repositories: true
+    restricted_to_workflows: false
+  - name: runners-private
+    allows_public_repositories: false
+    restricted_to_workflows: false
