@@ -201,8 +201,25 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(local.merge_gate_contexts) == 0 && length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
+    condition     = length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
     error_message = "Absent optional org files must disable their opt-in policies."
+  }
+
+  assert {
+    condition = (
+      length(local.merge_gate_contexts) == 1 &&
+      local.merge_gate_contexts["gate"].context == "gate / Merge Gate" &&
+      local.merge_gate_contexts["gate"].repos == tolist([
+        ".agents",
+        ".github",
+        "azure-pipelines-splunk-apps",
+        "splunk-homelab-alerts",
+        "splunk-homelab-dashboards",
+        "tofu-aws-bedrock",
+      ]) &&
+      length(github_organization_ruleset.org_merge_gate) == 1
+    )
+    error_message = "JacobPEvans must require the gate context for its configured public repositories."
   }
 
   assert {
@@ -609,6 +626,42 @@ run "private_merge_gate_repos_share_one_gate" {
       local.merge_gate_contexts["gate"].context == "gate / Merge Gate"
     )
     error_message = "OpenBao repo metadata and merge-gate contexts must be merged into org config."
+  }
+}
+
+run "owner_without_merge_gate_file_has_no_ruleset" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-private"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  override_data {
+    target = data.vault_kv_secret_v2.private_repo_overrides
+    values = {
+      data_json = <<-JSON
+        {"private_repo_overrides": {}}
+      JSON
+    }
+  }
+
+  assert {
+    condition = (
+      !fileexists("${path.module}/config/orgs/${var.github_owner}/merge-gate.yml") &&
+      length(local.merge_gate_contexts) == 0 &&
+      length(github_organization_ruleset.org_merge_gate) == 0
+    )
+    error_message = "An owner without merge-gate.yml must not get a merge-gate ruleset."
   }
 }
 
