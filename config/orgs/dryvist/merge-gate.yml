@@ -28,6 +28,7 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
+        - .agents
         - .github
         - ai-workflows
         - claude-code-best-practice

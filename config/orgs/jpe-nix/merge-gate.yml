@@ -18,7 +18,11 @@ merge_gate:
       context: "gate / Merge Gate"
       repos:
         - .github
+        - nix-claude-code
+        - nix-devenv
         - nix-herdr
+        - nix-pi
+        - nix-sheprd
     bare:
       context: "Merge Gate"
       repos:
