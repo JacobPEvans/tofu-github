@@ -201,8 +201,30 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(local.merge_gate_contexts) == 0 && length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
+    condition     = length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
     error_message = "Absent optional org files must disable their opt-in policies."
+  }
+
+  assert {
+    condition     = github_organization_ruleset.org_major_tags.target == "tag"
+    error_message = "Every organization gets the major tag ruleset."
+  }
+
+  assert {
+    condition = (
+      length(local.merge_gate_contexts) == 1 &&
+      local.merge_gate_contexts["gate"].context == "gate / Merge Gate" &&
+      local.merge_gate_contexts["gate"].repos == tolist([
+        ".agents",
+        ".github",
+        "azure-pipelines-splunk-apps",
+        "splunk-homelab-alerts",
+        "splunk-homelab-dashboards",
+        "tofu-aws-bedrock",
+      ]) &&
+      length(github_organization_ruleset.org_merge_gate) == 1
+    )
+    error_message = "JacobPEvans must require the gate context for its configured public repositories."
   }
 
   assert {
@@ -609,6 +631,42 @@ run "private_merge_gate_repos_share_one_gate" {
       local.merge_gate_contexts["gate"].context == "gate / Merge Gate"
     )
     error_message = "OpenBao repo metadata and merge-gate contexts must be merged into org config."
+  }
+}
+
+run "owner_without_merge_gate_file_has_no_ruleset" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-private"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  override_data {
+    target = data.vault_kv_secret_v2.private_repo_overrides
+    values = {
+      data_json = <<-JSON
+        {"private_repo_overrides": {}}
+      JSON
+    }
+  }
+
+  assert {
+    condition = (
+      !fileexists("${path.module}/config/orgs/${var.github_owner}/merge-gate.yml") &&
+      length(local.merge_gate_contexts) == 0 &&
+      length(github_organization_ruleset.org_merge_gate) == 0
+    )
+    error_message = "An owner without merge-gate.yml must not get a merge-gate ruleset."
   }
 }
 
@@ -1293,6 +1351,19 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
     }
   }
 
+  override_data {
+    target = data.github_actions_organization_variables.org
+    values = {
+      variables = [{
+        name       = "GH_ACTION_RELEASE_PLEASE_APP_ID"
+        value      = "1"
+        visibility = "all"
+        created_at = "2026-01-01T00:00:00Z"
+        updated_at = "2026-01-01T00:00:00Z"
+      }]
+    }
+  }
+
   override_resource {
     target = github_organization_custom_properties.family
     values = {
@@ -1307,5 +1378,24 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
       length(github_organization_ruleset.org_merge_gate_strict) == 0
     )
     error_message = "An owner with merge-gate.yml must get the merge gate with only the admin and configured app bypass even without org extras, and no strict ruleset."
+  }
+
+  assert {
+    condition = (
+      github_organization_ruleset.org_major_tags.name == "org-major-tags" &&
+      github_organization_ruleset.org_major_tags.target == "tag" &&
+      github_organization_ruleset.org_major_tags.enforcement == "active" &&
+      github_organization_ruleset.org_major_tags.conditions[0].ref_name[0].include == tolist(["refs/tags/v[0-9]", "refs/tags/v[0-9][0-9]"]) &&
+      length(github_organization_ruleset.org_major_tags.conditions[0].ref_name[0].exclude) == 0 &&
+      github_organization_ruleset.org_major_tags.conditions[0].repository_name[0].include == tolist(["~ALL"]) &&
+      length(github_organization_ruleset.org_major_tags.conditions[0].repository_name[0].exclude) == 0 &&
+      github_organization_ruleset.org_major_tags.rules[0].creation &&
+      github_organization_ruleset.org_major_tags.rules[0].update &&
+      github_organization_ruleset.org_major_tags.rules[0].deletion &&
+      length(github_organization_ruleset.org_major_tags.bypass_actors) == 1 + length(local.release_app_ids) &&
+      length([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == local.rulesets_defaults.organization_admin_actor_id && actor.bypass_mode == "always"]) == 1 &&
+      toset([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor.actor_id if actor.actor_type == "Integration" && actor.bypass_mode == "always"]) == toset(local.release_app_ids)
+    )
+    error_message = "The org tag ruleset must protect only one- and two-digit major tags across all repositories, with only the release App and OrganizationAdmin allowed to bypass."
   }
 }
