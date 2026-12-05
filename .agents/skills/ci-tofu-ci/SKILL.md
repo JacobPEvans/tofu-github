@@ -3,7 +3,7 @@ name: ci-tofu-ci
 description: Fix a failing OpenTofu CI check (tofu fmt/validate, tflint) in the CI Gate of dryvist/tofu-github.
 triggers:
   - OpenTofu CI
-  - shared-gate / OpenTofu CI / OpenTofu
+  - gate / OpenTofu CI / OpenTofu
   - tflint
   - tofu fmt
   - tofu validate
@@ -16,8 +16,8 @@ triggers:
 `tofu validate -no-color` in the repository root; `tflint --config
 .tflint.hcl --init && tflint --config .tflint.hcl -f compact` with this
 repo's own `.tflint.hcl`. Job `OpenTofu` in `_tofu-ci.yml`, check name
-`shared-gate / OpenTofu CI / OpenTofu`, called by
-`.github/workflows/ci-gate.yml` (`shared-gate` job); runs on `**.tf`,
+`gate / OpenTofu CI / OpenTofu`, called by
+`.github/workflows/ci-gate.yml` (`gate` job); runs on `**.tf`,
 `**.tfvars`, `.terraform.lock.hcl`, `.tflint.hcl`, `tests/**`, `config/**`.
 
 ## Reproduce locally

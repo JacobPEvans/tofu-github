@@ -3,7 +3,7 @@ name: ci-markdown-lint
 description: Fix a failing Markdown Lint check (markdownlint-cli2) in the CI Gate of dryvist/tofu-github.
 triggers:
   - Markdown Lint
-  - shared-gate / Markdown Lint / Lint
+  - gate / Markdown Lint / Lint
   - markdownlint
   - markdownlint-cli2
 ---
@@ -15,8 +15,8 @@ markdownlint-cli2 over the `.md` files this PR adds or modifies, with the org
 config from `JacobPEvans/.github` (this repo ships no `.markdownlint*` file):
 MD013 line length 160, strict, for prose, headings and code; every other rule
 at markdownlint defaults. `CHANGELOG.md` is excluded. Check name on the PR:
-`shared-gate / Markdown Lint / Lint` — the `Lint` job in `_markdown-lint.yml`,
-called by `.github/workflows/ci-gate.yml` (`shared-gate` job); runs on
+`gate / Markdown Lint / Lint` — the `Lint` job in `_markdown-lint.yml`,
+called by `.github/workflows/ci-gate.yml` (`gate` job); runs on
 `**.md` and `.markdownlint*` path changes.
 
 ## Reproduce locally

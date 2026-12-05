@@ -3,7 +3,7 @@ name: ci-zizmor
 description: Fix a failing Workflow Security (zizmor) check in the CI Gate of dryvist/tofu-github.
 triggers:
   - Workflow Security (zizmor)
-  - shared-gate / Workflow Security (zizmor) / Workflow Security (zizmor)
+  - gate / Workflow Security (zizmor) / Workflow Security (zizmor)
   - zizmor
 ---
 # Workflow Security (zizmor)
@@ -13,8 +13,8 @@ triggers:
 zizmor security audit of `.github/workflows`, with the org policy fetched
 from `JacobPEvans/.github`, persona regular, minimum severity and confidence
 medium — the `zizmor` job in `_zizmor.yml`, check name
-`shared-gate / Workflow Security (zizmor) / Workflow Security (zizmor)`,
-called by `.github/workflows/ci-gate.yml` (`shared-gate` job). Runs on every
+`gate / Workflow Security (zizmor) / Workflow Security (zizmor)`,
+called by `.github/workflows/ci-gate.yml` (`gate` job). Runs on every
 pull request, whatever paths changed.
 
 ## Reproduce locally

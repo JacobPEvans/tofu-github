@@ -3,7 +3,7 @@ name: ci-file-size
 description: Fix a failing File Size check in the CI Gate of dryvist/tofu-github (org byte limits on .md, .nix and .tf files).
 triggers:
   - File Size
-  - shared-gate / File Size / Check
+  - gate / File Size / Check
   - check-file-sizes
   - file-size
 ---
@@ -15,8 +15,8 @@ Byte size of every `.md`, `.nix` and `.tf` file, against org defaults from the
 shared workflow repository named in the `uses:` line of `.github/workflows/ci-gate.yml`
 (`configs/file-size-defaults.yml`): warn at 6 KB, fail
 above 12 KB; `CHANGELOG.md` is exempt. Check name on the PR:
-`shared-gate / File Size / Check` — the `Check` job in `_file-size.yml`,
-called by `.github/workflows/ci-gate.yml` (`shared-gate` job); runs when the
+`gate / File Size / Check` — the `Check` job in `_file-size.yml`,
+called by `.github/workflows/ci-gate.yml` (`gate` job); runs when the
 PR touches markdown, nix or terraform paths.
 
 ## Reproduce locally
