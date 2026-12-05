@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.118.0](https://github.com/JacobPEvans/tofu-github/compare/v1.117.0...v1.118.0) (2026-12-05)
+
+
+### Features
+
+* **repos:** create main from the preset branch ([#693](https://github.com/JacobPEvans/tofu-github/issues/693)) ([208b451](https://github.com/JacobPEvans/tofu-github/commit/208b45115f235721799a2ee2590dcd6d6983a3fc))
+* **rulesets:** require the merge gate in the repositories that report it ([#688](https://github.com/JacobPEvans/tofu-github/issues/688)) ([a49dc3e](https://github.com/JacobPEvans/tofu-github/commit/a49dc3e3492c77e0fa983ca8143ab0ae43284752))
+* **rulesets:** require the merge gate in the repositories that report it ([#691](https://github.com/JacobPEvans/tofu-github/issues/691)) ([c4a9c8d](https://github.com/JacobPEvans/tofu-github/commit/c4a9c8d9ef8490c2ca1690aa77a32c32333d4a8e))
+* **rulesets:** require the shared gate check in tofu-runs-on ([#690](https://github.com/JacobPEvans/tofu-github/issues/690)) ([6470726](https://github.com/JacobPEvans/tofu-github/commit/64707262f513772382996b05128f463c9c908554))
+
 ## [1.117.0](https://github.com/JacobPEvans/tofu-github/compare/v1.116.0...v1.117.0) (2026-12-04)
 
 
