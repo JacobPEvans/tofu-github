@@ -3,7 +3,7 @@ name: ci-dependency-review
 description: Fix a failing Dependency Review check in the CI Gate of dryvist/tofu-github (new dependency vulnerabilities at moderate severity or higher).
 triggers:
   - Dependency Review
-  - shared-gate / Dependency Review
+  - gate / Dependency Review
   - dependency-review-action
 ---
 # Dependency Review
@@ -13,8 +13,8 @@ triggers:
 Differential vulnerability scan of the PR's dependency changes via
 `actions/dependency-review-action` with `fail-on-severity: moderate` — the
 inline `dependency-review` job in `_ci-gate.yml`, check name
-`shared-gate / Dependency Review`, called by `.github/workflows/ci-gate.yml`
-(`shared-gate` job). It runs on every pull request of this public repo,
+`gate / Dependency Review`, called by `.github/workflows/ci-gate.yml`
+(`gate` job). It runs on every pull request of this public repo,
 whatever paths changed, and fails when the diff adds a dependency version
 with a known vulnerability of moderate severity or higher.
 

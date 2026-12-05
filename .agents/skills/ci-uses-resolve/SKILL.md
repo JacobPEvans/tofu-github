@@ -3,7 +3,7 @@ name: ci-uses-resolve
 description: Fix a failing Uses Resolve check in the CI Gate of dryvist/tofu-github (unresolvable reusable workflow references or org pin policy findings).
 triggers:
   - Uses Resolve
-  - shared-gate / Uses Resolve
+  - gate / Uses Resolve
   - ci-gate-uses-resolve
 ---
 # Uses Resolve
@@ -16,7 +16,7 @@ Every `uses:` in `.github/workflows/*.yml` resolves: a local
 ref via the GitHub API. It also enforces org pin policy: `flake.nix` inputs
 from org flakes need `?ref=v<major>`, `.envrc` must not `use flake` a remote
 org flake, and `requirements.yml` org git sources must not pin a branch.
-The `uses-resolve` job in `_ci-gate.yml` (check `shared-gate / Uses Resolve`),
+The `uses-resolve` job in `_ci-gate.yml` (check `gate / Uses Resolve`),
 via `.github/workflows/ci-gate.yml`, runs on every pull request.
 
 ## Reproduce locally
