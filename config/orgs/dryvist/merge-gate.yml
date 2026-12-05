@@ -42,6 +42,7 @@ merge_gate:
         - iac-platform
         - nix-ai-open-harness
         - nix-claude-code
+        - nix-codex
         - nix-darwin
         - nix-devenv
         - nix-hermes
@@ -50,6 +51,7 @@ merge_gate:
         - nix-pxe-bootstrap
         - nixos-ai
         - openbao-plugin-secrets-proxmox
+        - packer-proxmox
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
