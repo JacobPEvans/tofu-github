@@ -31,6 +31,7 @@ merge_gate:
         - .agents
         - .github
         - ai-workflows
+        - ai-workflows-testing
         - claude-code-best-practice
         - claude-code-routines
         - docs
@@ -42,6 +43,7 @@ merge_gate:
         - nix-claude-code
         - nix-devenv
         - nix-hermes
+        - nix-home
         - nix-pi
         - nix-pxe-bootstrap
         - nixos-ai
@@ -49,6 +51,7 @@ merge_gate:
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
+        - tofu-proxmox
         - tofu-runs-on
         - tofu-splunk-aws
         - tofu-unifi
@@ -60,8 +63,6 @@ merge_gate:
         - ansible-proxmox-ai
         - ansible-proxmox-apps
         - nix-darwin
-        - nix-home
-        - tofu-proxmox
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:
