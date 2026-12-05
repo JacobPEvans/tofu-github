@@ -21,6 +21,7 @@ merge_gate:
         - nix-agy
         - nix-ai
         - nix-claude-code
+        - nix-darwin
         - nix-devenv
         - nix-herdr
         - nix-pi

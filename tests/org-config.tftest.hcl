@@ -221,6 +221,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
         "splunk-homelab-alerts",
         "splunk-homelab-dashboards",
         "tofu-aws-bedrock",
+        "tofu-github",
       ]) &&
       length(github_organization_ruleset.org_merge_gate) == 1
     )
