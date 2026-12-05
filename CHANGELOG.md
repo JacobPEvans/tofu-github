@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.119.0](https://github.com/JacobPEvans/tofu-github/compare/v1.118.0...v1.119.0) (2026-12-05)
+
+
+### Features
+
+* **rulesets:** move ansible-splunk to the merge gate ([#696](https://github.com/JacobPEvans/tofu-github/issues/696)) ([bcd1373](https://github.com/JacobPEvans/tofu-github/commit/bcd13733d9ac40cf5f3880a9b28858bde904d1f2))
+* **rulesets:** move nix-darwin to the merge gate ([#694](https://github.com/JacobPEvans/tofu-github/issues/694)) ([add8e97](https://github.com/JacobPEvans/tofu-github/commit/add8e97b5e256f6ec047db470c5a5be8d055324b))
+* **rulesets:** require the merge gate in four more repositories ([#698](https://github.com/JacobPEvans/tofu-github/issues/698)) ([9d943c1](https://github.com/JacobPEvans/tofu-github/commit/9d943c19467f8a8169e3efef731f5521d108369c))
+* **rulesets:** require the merge gate in prometheus-homelab-rules ([#699](https://github.com/JacobPEvans/tofu-github/issues/699)) ([2f08122](https://github.com/JacobPEvans/tofu-github/commit/2f08122229883e07fbd7b6dfb3557db7caaa7af2))
+
 ## [1.118.0](https://github.com/JacobPEvans/tofu-github/compare/v1.117.0...v1.118.0) (2026-12-05)
 
 
