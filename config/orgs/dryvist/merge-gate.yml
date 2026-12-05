@@ -42,13 +42,18 @@ merge_gate:
         - iac-platform
         - nix-ai-open-harness
         - nix-claude-code
+        - nix-codex
+        - nix-darwin
         - nix-devenv
         - nix-hermes
         - nix-home
+        - nix-openwhispr
         - nix-pi
         - nix-pxe-bootstrap
         - nixos-ai
         - openbao-plugin-secrets-proxmox
+        - packer-proxmox
+        - prometheus-homelab-rules
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
@@ -62,7 +67,6 @@ merge_gate:
         - ansible-proxmox
         - ansible-proxmox-ai
         - ansible-proxmox-apps
-        - nix-darwin
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:
