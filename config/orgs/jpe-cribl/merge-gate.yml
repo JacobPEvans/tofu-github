@@ -17,9 +17,12 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
+        - cc-edge-ai-transcript-shared-io
         - cc-edge-claude-code-io
         - cc-edge-codex-io
+        - cc-edge-macos-diagnostic-reports-io
         - cc-edge-macos-firewall-io
+        - cc-edge-macos-power-thermal-io
         - cc-edge-macos-process-telemetry-io
         - cc-edge-macos-unified-logs-io
         - cc-edge-macos-ws-monitor-io
@@ -31,3 +34,4 @@ merge_gate:
         - cc-stream-macos-fanout-io
         - cc-stream-openrouter-rest-io
         - cc-stream-pack-template
+        - cc-stream-ubiquiti-firewall-io
