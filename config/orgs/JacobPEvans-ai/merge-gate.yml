@@ -22,8 +22,8 @@ merge_gate:
         - claude-code-plugins
         - merge-flow-fixture
         - merge-flow-fixture-consumer
+        - mlx-benchmarks
         - pr-automation-fixture
     bare:
       context: "Merge Gate"
-      repos:
-        - mlx-benchmarks
+      repos: []

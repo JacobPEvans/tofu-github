@@ -19,6 +19,7 @@ merge_gate:
       repos:
         - .github
         - nix-agy
+        - nix-ai
         - nix-claude-code
         - nix-devenv
         - nix-herdr
@@ -26,5 +27,4 @@ merge_gate:
         - nix-sheprd
     bare:
       context: "Merge Gate"
-      repos:
-        - nix-ai
+      repos: []

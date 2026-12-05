@@ -18,11 +18,11 @@ merge_gate:
       context: "gate / Merge Gate"
       repos:
         - .github
+        - ansible-nautobot
         - homelab-contracts
     bare:
       context: "Merge Gate"
       repos:
         - ansible-ai-agents
-        - ansible-nautobot
         - ansible-secrets-management
         - ansible-splunk
