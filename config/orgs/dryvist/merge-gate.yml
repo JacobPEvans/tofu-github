@@ -53,6 +53,7 @@ merge_gate:
         - nixos-ai
         - openbao-plugin-secrets-proxmox
         - packer-proxmox
+        - prometheus-homelab-rules
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates
