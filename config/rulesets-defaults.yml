@@ -4,6 +4,9 @@
 # Apps that may bypass every ruleset by pull request.
 universal_bypass_app_ids: [5274352]
 
+# GitHub's ruleset actor identifier for the organization administrator role.
+organization_admin_actor_id: 1
+
 # Consumed by github_organization_ruleset.org_push_protection. Native GitHub
 # push rules — enforced at the git layer without any workflow involvement.
 push_protection:

@@ -80,3 +80,41 @@ resource "github_organization_ruleset" "org_merge_gate" {
     }
   }
 }
+
+# Only the release App and organization admins create, move or delete major tags.
+resource "github_organization_ruleset" "org_major_tags" {
+  name        = "org-major-tags"
+  target      = "tag"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/tags/v[0-9]", "refs/tags/v[0-9][0-9]"]
+      exclude = []
+    }
+    repository_name {
+      include = ["~ALL"]
+      exclude = []
+    }
+  }
+
+  rules {
+    creation = true
+    update   = true
+    deletion = true
+  }
+
+  bypass_actors {
+    actor_id    = local.rulesets_defaults.organization_admin_actor_id
+    actor_type  = "OrganizationAdmin"
+    bypass_mode = "always"
+  }
+  dynamic "bypass_actors" {
+    for_each = toset(local.release_app_ids)
+    content {
+      actor_id    = bypass_actors.value
+      actor_type  = "Integration"
+      bypass_mode = "always"
+    }
+  }
+}
