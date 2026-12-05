@@ -17,6 +17,7 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
+        - .github
         - homelab-contracts
     bare:
       context: "Merge Gate"

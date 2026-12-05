@@ -36,6 +36,7 @@ merge_gate:
         - docs
         - grafana-dashboards
         - homelab-wall
+        - homelab-wall-feed
         - iac-platform
         - nix-ai-open-harness
         - nix-claude-code
@@ -44,6 +45,7 @@ merge_gate:
         - nix-pi
         - nix-pxe-bootstrap
         - nixos-ai
+        - openbao-plugin-secrets-proxmox
         - python-template
         - raycast-smart-issue
         - tofu-aws-templates

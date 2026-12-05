@@ -18,6 +18,7 @@ merge_gate:
       context: "gate / Merge Gate"
       repos:
         - .github
+        - nix-agy
         - nix-claude-code
         - nix-devenv
         - nix-herdr
