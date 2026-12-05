@@ -30,6 +30,7 @@ merge_gate:
       repos:
         - .agents
         - .github
+        - ai-assistant-instructions
         - ai-workflows
         - ai-workflows-testing
         - claude-code-best-practice
@@ -58,7 +59,6 @@ merge_gate:
     bare:
       context: "Merge Gate"
       repos:
-        - ai-assistant-instructions
         - ansible-proxmox
         - ansible-proxmox-ai
         - ansible-proxmox-apps
