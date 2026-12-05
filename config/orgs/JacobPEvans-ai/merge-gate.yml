@@ -17,10 +17,13 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
+        - .agents
+        - .github
         - claude-code-plugins
         - merge-flow-fixture
         - merge-flow-fixture-consumer
+        - mlx-benchmarks
+        - pr-automation-fixture
     bare:
       context: "Merge Gate"
-      repos:
-        - mlx-benchmarks
+      repos: []
