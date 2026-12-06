@@ -43,3 +43,6 @@ with `-var <name>_enforcement=disabled` without a code change.
 update a branch other than `main`. Set it as a Terrakube workspace variable
 (a list of numeric app IDs) before the first plan. Leaving an app out stops its
 branch pushes and PR updates on the next apply; add its ID and re-apply.
+
+When `config/orgs/<owner>/pr-reconcile.yml` sets `claude_bot_app_id`, that App
+also gets an `always` bypass on the `required_signatures` ruleset.

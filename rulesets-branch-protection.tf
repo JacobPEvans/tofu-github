@@ -139,7 +139,14 @@ resource "github_organization_ruleset" "required_signatures" {
   }
 
   dynamic "bypass_actors" {
-    for_each = local.universal_bypass_actors
+    for_each = concat(
+      [for actor_id in local.required_signatures_bypass_app_ids : {
+        actor_id    = actor_id
+        actor_type  = "Integration"
+        bypass_mode = "always"
+      }],
+      [for actor in local.universal_bypass_actors : actor if !contains(local.required_signatures_bypass_app_ids, actor.actor_id)],
+    )
     content {
       actor_id    = bypass_actors.value.actor_id
       actor_type  = bypass_actors.value.actor_type

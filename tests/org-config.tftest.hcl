@@ -161,6 +161,22 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
+      length([
+        for actor in github_organization_ruleset.required_signatures.bypass_actors : actor
+        if actor.actor_id == tonumber(local.pr_reconcile_config.claude_bot_app_id) &&
+        actor.actor_type == "Integration" &&
+        actor.bypass_mode == "always"
+      ]) == 1 &&
+      length([
+        for actor in github_organization_ruleset.required_signatures.bypass_actors : actor
+        if actor.actor_id == tonumber(local.pr_reconcile_config.claude_bot_app_id)
+      ]) == 1
+    )
+    error_message = "The PR fixer App must have exactly one always-mode Integration bypass on required_signatures."
+  }
+
+  assert {
+    condition = (
       length(github_actions_variable.pr_reconcile_ci_fix_workflow) == 1 &&
       github_actions_variable.pr_reconcile_ci_fix_workflow[0].repository == local.pr_reconcile_config.sweep_repository &&
       github_actions_variable.pr_reconcile_ci_fix_workflow[0].variable_name == "PR_RECONCILE_CI_FIX_WORKFLOW" &&
@@ -732,6 +748,18 @@ run "placeholder_org_disables_org_specific_extras" {
   assert {
     condition     = local.org == "example-org"
     error_message = "The selected org must come from the workspace owner."
+  }
+
+  assert {
+    condition = (
+      length(github_organization_ruleset.required_signatures.bypass_actors) == length(local.universal_bypass_actors) &&
+      toset([
+        for actor in github_organization_ruleset.required_signatures.bypass_actors : "${actor.actor_id}:${actor.actor_type}:${actor.bypass_mode}"
+        ]) == toset([
+        for actor in local.universal_bypass_actors : "${actor.actor_id}:${actor.actor_type}:${actor.bypass_mode}"
+      ])
+    )
+    error_message = "Without pr-reconcile.yml, required_signatures must keep only the universal bypass actors."
   }
 
   assert {
