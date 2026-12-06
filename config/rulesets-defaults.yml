@@ -4,6 +4,9 @@
 # Apps that may bypass every ruleset by pull request.
 universal_bypass_app_ids: [5274352]
 
+# Apps that may push unsigned commits to non-protected branches.
+signature_bypass_app_ids: [2956476]
+
 # GitHub's ruleset actor identifier for the organization administrator role.
 organization_admin_actor_id: 1
 
@@ -41,12 +44,10 @@ branch_protection:
   # config/commit-message-pattern.txt (see locals.tf) so local commit-msg
   # hooks can read the same single copy.
 
-  # Merge methods allowed on PRs. All merge methods are enabled
-  # so contributors can choose the appropriate one for their change.
+  # Protected default branches accept squash merges only. Git-flow main has a
+  # separate merge-commit-only rule for promotion.
   allowed_merge_methods:
-    - merge
     - squash
-    - rebase
 
 # Consumed by github_repository_ruleset.merge_queue in merge-queue.tf, one
 # ruleset per repository with `merge_tier: hot` in the selected org's repos.yml.
