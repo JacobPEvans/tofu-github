@@ -63,17 +63,18 @@ Quality gate on every default branch: required signatures, branch name
 pattern, strict Conventional Commits regex, PR thread resolution. **No
 bypass** — applies to everyone including org admins.
 
-Pull requests into default branches are squash-only. Git-flow `develop` is
-also squash-only; Git-flow `main` remains merge-commit-only.
+Pull requests into default branches outside upstream-fork repositories are
+squash-only. Git-flow `develop` is also squash-only; Git-flow `main` remains
+merge-commit-only.
 
 ### Required signatures
 
 The imported `required_signatures` ruleset covers non-protected refs outside
 upstream forks and keeps the PR fixer App bypass there. An active companion
-ruleset requires signatures on every default branch plus `main` and `develop`,
-with only the filtered universal bypass actors. Upstream-fork refs outside
-default, `main`, and `develop` remain outside signature enforcement because
-their commits cannot be signed by this organization.
+ruleset requires signatures on protected default branches plus `main` and
+`develop`, excluding upstream-fork repositories, with only the filtered
+universal bypass actors. Upstream-fork refs remain outside signature
+enforcement because their commits cannot be signed by this organization.
 
 ### Branch commit subjects
 

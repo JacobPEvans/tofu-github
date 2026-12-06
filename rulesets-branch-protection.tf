@@ -1,12 +1,12 @@
-# Org-wide branch-protection — quality rules on the default branch of every
-# repo not covered by the git-flow rulesets.
+# Org-wide branch-protection — quality rules on default branches not covered
+# by the git-flow or upstream-fork rulesets.
 #
 # Reverse-engineered from the pre-Terraform "main" org ruleset plus new
 # directives: Conventional Commits enforcement and PR
 # thread resolution. The shared App can bypass these rules through pull
-# requests, while direct pushes remain subject to the rules. Protected-branch
-# signatures are also enforced by required_signatures_protected_branches, whose
-# bypass list omits the PR fixer App even if an org's universal actor list names it.
+# requests, while direct pushes remain subject to the rules. The companion
+# required_signatures_protected_branches rule enforces signatures on protected
+# refs except upstream forks, whose upstream history is unsigned.
 # Review-count enforcement lives in org_review_gate so its actors do not
 # change the rules in this ruleset.
 #
@@ -46,9 +46,9 @@ resource "restapi_object" "org_branch_protection" {
       # Git-flow repos are excluded: their default branch is develop. Their main and
       # develop protection comes from the org-gitflow-* rulesets below instead.
       # Upstream forks are excluded from this combined quality ruleset because
-      # their commit subjects do not follow the org's format. The protected-ref
-      # signature ruleset still covers their default branch, and upstream-forks.tf
-      # supplies its other default-branch protections.
+      # their commit subjects do not follow the org's format. They are also
+      # excluded from protected-ref signature enforcement; upstream-forks.tf
+      # supplies their default-branch protections instead.
       repository_property = {
         include = []
         exclude = [
@@ -156,9 +156,10 @@ resource "github_organization_ruleset" "required_signatures" {
   }
 }
 
-# Required signatures on every default branch plus the shared main/develop
-# protected refs. This rule is always active and excludes the PR fixer App from
-# its bypass actors even if an org's universal actor list includes that App.
+# Required signatures on protected default branches, excluding upstream forks,
+# plus the shared main/develop protected refs. This rule is always active and
+# excludes the PR fixer App from its bypass actors even if an org's universal
+# actor list includes that App.
 resource "github_organization_ruleset" "required_signatures_protected_branches" {
   name        = "org-required-signatures-protected-branches"
   target      = "branch"
@@ -168,6 +169,13 @@ resource "github_organization_ruleset" "required_signatures_protected_branches" 
     ref_name {
       include = ["~DEFAULT_BRANCH", "refs/heads/main", "refs/heads/develop"]
       exclude = []
+    }
+    repository_property {
+      exclude = [{
+        name            = github_organization_custom_properties.upstream_fork.property_name
+        property_values = ["true"]
+        source          = "custom"
+      }]
     }
   }
 

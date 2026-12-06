@@ -82,10 +82,11 @@ gitflow:
 # (upstream-forks.tf) for repos opted in via `upstream_fork: true` in
 # the selected org's repos.yml.
 upstream_fork:
-  # Default branches accept squash merges only, including upstream forks. This
-  # flattens upstream PR history rather than retaining upstream commit ancestry.
+  # Merge commits only: an upstream sync must keep upstream's commits as
+  # ancestors, or the next sync re-applies them and conflicts. Squash or rebase
+  # would rewrite them into org-authored copies.
   allowed_merge_methods:
-    - squash
+    - merge
 
 # Shared organization Actions permissions. Keep workflows read-only by default,
 # allow all actions, and do not require SHA pinning because first-party refs use

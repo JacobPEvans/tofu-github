@@ -45,7 +45,9 @@ update a branch other than `main`. Set it as a Terrakube workspace variable
 branch pushes and PR updates on the next apply; add its ID and re-apply.
 
 When `config/orgs/<owner>/pr-reconcile.yml` sets `claude_bot_app_id`, that App
-gets an `always` signature bypass only on non-protected branches; default,
-`main`, and `develop` branches require signatures with no bypass for that App.
-Pull requests into default branches and `develop` allow squash merges only;
-Git-flow `main` retains its merge-commit-only promotion rule.
+gets an `always` signature bypass only on non-protected branches; protected
+default, `main`, and `develop` branches require signatures with no bypass for
+that App, except upstream-fork repositories, which are excluded from signature
+enforcement. The squash-only rule covers default branches outside upstream-fork
+repositories and Git-flow `develop`; Git-flow `main` retains its
+merge-commit-only promotion rule.

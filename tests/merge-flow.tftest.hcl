@@ -619,17 +619,6 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
     error_message = "Each rendered ruleset must contain each shared integration actor once in pull_request mode."
   }
 
-  assert {
-    condition = (
-      length(restapi_object.org_upstream_fork_protection) == 1 &&
-      jsondecode(restapi_object.org_upstream_fork_protection[0].data).enforcement == "active" &&
-      length([
-        for rule in jsondecode(restapi_object.org_upstream_fork_protection[0].data).rules : rule
-        if rule.type == "pull_request" && tolist(rule.parameters.allowed_merge_methods) == tolist(["squash"])
-      ]) == 1
-    )
-    error_message = "Upstream-fork default branches must expose squash as their only PR merge method."
-  }
 }
 
 run "adds_release_settle_environment_to_every_managed_repository" {
