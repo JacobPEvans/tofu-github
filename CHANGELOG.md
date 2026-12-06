@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.122.0](https://github.com/JacobPEvans/tofu-github/compare/v1.121.0...v1.122.0) (2026-12-06)
+
+
+### Features
+
+* require the merge gate on two newly gated repositories ([#710](https://github.com/JacobPEvans/tofu-github/issues/710)) ([1b5945f](https://github.com/JacobPEvans/tofu-github/commit/1b5945fd64f20bd833dff2a207107766795079ef))
+
 ## [1.121.0](https://github.com/JacobPEvans/tofu-github/compare/v1.120.0...v1.121.0) (2026-12-05)
 
 
