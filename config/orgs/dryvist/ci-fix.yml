@@ -29,13 +29,6 @@ repositories:
   iac-platform:
     repo_context: OpenTofu configuration for platform services
     ci_structure: CI Gate aggregates the repository's lint, test and contract checks.
-  nix-darwin:
-    repo_context: Nix flakes configuration for macOS and Linux systems
-    ci_structure: ci-gate.yml (orchestrator calling _nix-validate, _nix-build, _markdown-lint, _file-size, _claude-settings)
-    extra_tools: Bash(nix:*)
-  nix-devenv:
-    repo_context: Nix development shells and shared pre-commit hooks
-    ci_structure: CI Gate aggregates the repository's lint, test and contract checks.
   nix-home:
     repo_context: Nix home-manager modules for cross-platform dev environment (git, zsh, VS Code, tmux)
     ci_structure: ci-gate.yml (dorny/paths-filter + nix-check + markdown-lint + alls-green gate)
