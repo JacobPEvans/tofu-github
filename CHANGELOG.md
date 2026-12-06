@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.121.0](https://github.com/JacobPEvans/tofu-github/compare/v1.120.0...v1.121.0) (2026-12-05)
+
+
+### Features
+
+* **merge-gate:** require the gate on three more public repos ([#707](https://github.com/JacobPEvans/tofu-github/issues/707)) ([1070342](https://github.com/JacobPEvans/tofu-github/commit/1070342a94ad10f01c64f8920ac9176bb79a214c))
+* **merge-gate:** require the shared gate context on two dryvist Ansible repos ([#708](https://github.com/JacobPEvans/tofu-github/issues/708)) ([9dfe1f2](https://github.com/JacobPEvans/tofu-github/commit/9dfe1f25778e30855563eceb0e5987a851f381e4))
+
 ## [1.120.0](https://github.com/JacobPEvans/tofu-github/compare/v1.119.0...v1.120.0) (2026-12-05)
 
 

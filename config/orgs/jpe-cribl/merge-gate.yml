@@ -35,3 +35,4 @@ merge_gate:
         - cc-stream-openrouter-rest-io
         - cc-stream-pack-template
         - cc-stream-ubiquiti-firewall-io
+        - cc-stream-ubiquiti-firewall-splunk-io

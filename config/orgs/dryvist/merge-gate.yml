@@ -33,6 +33,8 @@ merge_gate:
         - ai-assistant-instructions
         - ai-workflows
         - ai-workflows-testing
+        - ansible-proxmox
+        - ansible-proxmox-apps
         - claude-code-best-practice
         - claude-code-routines
         - docs
@@ -64,9 +66,7 @@ merge_gate:
     bare:
       context: "Merge Gate"
       repos:
-        - ansible-proxmox
         - ansible-proxmox-ai
-        - ansible-proxmox-apps
     docs-secret-scan:
       context: "gitleaks (redacted)"
       repos:
