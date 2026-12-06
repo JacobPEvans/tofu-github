@@ -4,6 +4,9 @@
 # Apps that may bypass every ruleset by pull request.
 universal_bypass_app_ids: [5274352]
 
+# Apps that may push unsigned commits to non-protected branches.
+signature_bypass_app_ids: [2956476]
+
 # GitHub's ruleset actor identifier for the organization administrator role.
 organization_admin_actor_id: 1
 

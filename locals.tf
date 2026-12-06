@@ -46,11 +46,7 @@ locals {
   merge_hold_enforcement    = local.merge_hold_config == null ? null : local.merge_hold_config.enforcement
   merge_hold_repos          = local.merge_hold_config == null ? [] : local.merge_hold_config.repos
   pr_reconcile_config       = try(yamldecode(file("${local.org_config_dir}/pr-reconcile.yml")), null)
-  required_signatures_bypass_app_ids = (
-    try(local.pr_reconcile_config.claude_bot_app_id, null) == null
-    ? []
-    : [tonumber(local.pr_reconcile_config.claude_bot_app_id)]
-  )
+  required_signatures_bypass_app_ids = try(local.rulesets_defaults.signature_bypass_app_ids, [])
   protected_signature_bypass_actors = [
     for actor in local.universal_bypass_actors : actor
     if !contains(local.required_signatures_bypass_app_ids, actor.actor_id)
