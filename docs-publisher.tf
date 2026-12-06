@@ -57,7 +57,7 @@ resource "restapi_object" "docs_publisher" {
         actor_type  = "Integration"
         bypass_mode = "pull_request"
       }],
-      [for actor in local.universal_bypass_actors : actor if !contains(local.docs_publisher_bypass_app_ids, actor.actor_id)],
+      [for actor in local.universal_bypass_actors : actor if !contains(local.docs_publisher_bypass_app_ids, coalesce(actor.actor_id, 0))],
     )
   })
 }

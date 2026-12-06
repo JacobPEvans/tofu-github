@@ -11,13 +11,17 @@ locals {
   ]
 
   rulesets_defaults = yamldecode(file("${path.module}/config/rulesets-defaults.yml"))
-  universal_bypass_actors = [
-    for actor_id in local.rulesets_defaults.universal_bypass_app_ids : {
+  # Every managed branch ruleset lets org admins and the universal Apps merge
+  # a pull request past it. OrganizationAdmin has no actor_id; the API reads it
+  # back as null.
+  universal_bypass_actors = concat(
+    [{ actor_id = null, actor_type = "OrganizationAdmin", bypass_mode = "pull_request" }],
+    [for actor_id in local.rulesets_defaults.universal_bypass_app_ids : {
       actor_id    = actor_id
       actor_type  = "Integration"
       bypass_mode = "pull_request"
-    }
-  ]
+    }],
+  )
   central          = yamldecode(file("${path.module}/config/central.yml"))
   ruleset_imports  = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
   actions_defaults = local.rulesets_defaults.actions

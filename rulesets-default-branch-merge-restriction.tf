@@ -37,16 +37,10 @@ resource "github_organization_ruleset" "org_default_branch_merge_restriction" {
     }
   }
 
-  bypass_actors {
-    actor_id    = null
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
-  }
-
   dynamic "bypass_actors" {
     for_each = [
       for actor in local.universal_bypass_actors : actor
-      if !contains(var.merge_bypass_app_ids, actor.actor_id)
+      if !contains(var.merge_bypass_app_ids, coalesce(actor.actor_id, 0))
     ]
     content {
       actor_id    = bypass_actors.value.actor_id
