@@ -598,3 +598,60 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
     error_message = "Each rendered ruleset must contain each shared integration actor once in pull_request mode."
   }
 }
+
+run "adds_release_settle_environment_to_every_managed_repository" {
+  command = plan
+
+  variables {
+    github_owner              = "example-org"
+    dryvist_org_extras        = false
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["first-repo", "second-repo"]
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["first-repo", "second-repo"]
+    }
+  }
+
+  override_data {
+    target = data.github_tree.ci_gate
+    values = {
+      entries = [{
+        mode = "100644"
+        path = ".github/workflows/ci.yml"
+        sha  = "no-gate-workflow"
+        size = 1
+        type = "blob"
+      }]
+    }
+  }
+
+  override_data {
+    target = data.github_repository_file.ci_gate
+    values = {
+      content = "name: CI\non: pull_request\njobs:\n  nix:\n    uses: example-org/.github/.github/workflows/_ci-gate.yml@v1\n"
+    }
+  }
+
+  assert {
+    condition = (
+      length(github_repository_environment.release_settle) == 2 &&
+      github_repository_environment.release_settle["first-repo"].environment == "release-settle" &&
+      github_repository_environment.release_settle["first-repo"].wait_timer == 5 &&
+      github_repository_environment.release_settle["first-repo"].can_admins_bypass == true &&
+      github_repository_environment.release_settle["second-repo"].environment == "release-settle" &&
+      github_repository_environment.release_settle["second-repo"].wait_timer == 5
+    )
+    error_message = "Every managed repository, gate job id or not, must get the release-settle environment with a five-minute wait that admins can bypass."
+  }
+}
