@@ -177,7 +177,7 @@ variable "merge_gate_strict_enforcement" {
 }
 
 variable "org_upstream_fork_protection_enforcement" {
-  description = "For upstream_fork=true, default branch requires PRs and merge commits; deletion and force-push are forbidden."
+  description = "For upstream_fork=true, default branch requires pull requests; squash merges are allowed, and deletion and force-push are forbidden."
   type        = string
   default     = "active"
 

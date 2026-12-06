@@ -45,9 +45,10 @@ resource "restapi_object" "org_branch_protection" {
       }
       # Git-flow repos are excluded: their default branch is develop. Their main and
       # develop protection comes from the org-gitflow-* rulesets below instead.
-      # Upstream forks are excluded: upstream history cannot satisfy the signature
-      # and commit-format rules. org-upstream-fork-protection (upstream-forks.tf)
-      # covers their default branch instead.
+      # Upstream forks are excluded from this combined quality ruleset because
+      # their commit subjects do not follow the org's format. The protected-ref
+      # signature ruleset still covers their default branch, and upstream-forks.tf
+      # supplies its other default-branch protections.
       repository_property = {
         include = []
         exclude = [

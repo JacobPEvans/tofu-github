@@ -1,13 +1,13 @@
 # Upstream forks.
 #
 # A repo opts in with `upstream_fork: true` in the selected per-org repos.yml.
-# Such a repo is a fork of a third-party project whose default branch merges
-# the upstream default branch on a schedule. Upstream commits are authored outside the org:
-# they are mostly unsigned and do not follow Conventional Commits, so the
-# org's signature and commit-format rulesets would reject every sync. Those
-# rulesets exclude this property, and the ruleset below keeps the rest of the
-# default-branch protection: changes arrive by pull request, merge commits
-# only, and the branch cannot be deleted or force-pushed.
+# Such a repo is a fork of a third-party project whose default branch tracks
+# upstream on a schedule. The all-branch signature and commit-format rulesets
+# exclude upstream forks, but the protected-ref signature rule still covers
+# their default branch. Default-branch PRs use squash merges, which flatten
+# upstream history instead of retaining its commit ancestry. This ruleset keeps
+# the other default-branch protections: PRs are required, and the branch cannot
+# be deleted or force-pushed.
 locals {
   upstream_fork_repos = [for name, cfg in local.repos : name if try(cfg.upstream_fork, false)]
 }

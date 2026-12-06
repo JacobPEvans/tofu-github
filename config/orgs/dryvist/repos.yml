@@ -53,10 +53,10 @@
 #   upstream_fork: Optional, defaults to false. Set true on a fork that tracks a
 #                third-party upstream default branch. Upstream history is
 #                authored outside the org and cannot carry the org's commit
-#                signatures or Conventional Commit messages, so upstream-forks.tf
-#                binds the repo to org-upstream-fork-protection instead of the
-#                signature and commit-format rulesets. Changes the org makes on
-#                the fork still arrive by pull request.
+#                signatures or Conventional Commit messages. Non-default refs
+#                stay outside the all-branch signature and commit-format rulesets;
+#                the protected-ref signature rule covers the default branch, and
+#                its PR merges flatten upstream history by squash.
 # An entry naming a repo that does not exist yet CREATES it — no flag, no
 # ceremony. repos.tf derives adopt-vs-create by intersecting this inventory
 # with the live org listing, so an entry reads the same whether the repo
@@ -404,8 +404,8 @@ repos:
       - raycast-extension
       - typescript
 
-  # Fork of a third-party project: fixes land here as upstream-shaped pull
-  # requests, and upstream's default branch is merged in on a schedule.
+  # Fork of a third-party project: fixes and scheduled upstream updates arrive
+  # as pull requests, and its default-branch rule uses squash merges.
   token-meter:
     visibility: public
     description: "Open-source, local-first AI coding agent usage and cost dashboard for Claude Code, Codex, Cursor, OpenCode, Kiro, and Pi."
