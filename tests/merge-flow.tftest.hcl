@@ -140,6 +140,27 @@ run "green_and_topic_rulesets_protect_shared_branches" {
     )
     error_message = "The green-branch ruleset must cover refs/heads/green on every repository, block force pushes and deletion, and include the shared pull-request bypass."
   }
+
+  assert {
+    condition = (
+      jsondecode(restapi_object.org_branch_protection.data).enforcement == "active" &&
+      jsondecode(restapi_object.org_gitflow_develop.data).enforcement == "active" &&
+      jsondecode(restapi_object.org_gitflow_main.data).enforcement == "active" &&
+      length([
+        for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule
+        if rule.type == "pull_request" && tolist(rule.parameters.allowed_merge_methods) == tolist(["squash"])
+      ]) == 1 &&
+      length([
+        for rule in jsondecode(restapi_object.org_gitflow_develop.data).rules : rule
+        if rule.type == "pull_request" && tolist(rule.parameters.allowed_merge_methods) == tolist(["squash"])
+      ]) == 1 &&
+      length([
+        for rule in jsondecode(restapi_object.org_gitflow_main.data).rules : rule
+        if rule.type == "pull_request" && tolist(rule.parameters.allowed_merge_methods) == tolist(["merge"])
+      ]) == 1
+    )
+    error_message = "Default and develop branch PRs must be squash-only while Git-flow main keeps its merge-commit-only promotion rule."
+  }
 }
 
 run "merge_queue_ruleset_per_hot_repository" {
@@ -597,6 +618,7 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
     )
     error_message = "Each rendered ruleset must contain each shared integration actor once in pull_request mode."
   }
+
 }
 
 run "adds_release_settle_environment_to_every_managed_repository" {

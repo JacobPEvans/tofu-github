@@ -55,7 +55,7 @@ variable "org_branch_protection_enforcement" {
 }
 
 variable "required_signatures_enforcement" {
-  description = "Org-wide required-signatures rule covers every branch."
+  description = "Controls signature enforcement on non-protected branches; protected refs remain active."
   type        = string
   default     = "active"
 
@@ -88,7 +88,7 @@ variable "org_gitflow_base_enforcement" {
 }
 
 variable "org_gitflow_main_enforcement" {
-  description = "Git-flow main applies only to local.gitflow_repos: PRs (no direct pushes), merge commits only, thread resolution, and Conventional-Commits-or-merge messages; signatures are enforced by org-gitflow-base and org-wide rulesets."
+  description = "Git-flow main applies only to local.gitflow_repos: PRs (no direct pushes), merge commits only, thread resolution, and Conventional-Commits-or-merge messages; signatures are enforced by org-gitflow-base and the protected-branch signature ruleset."
   type        = string
   default     = "active"
 

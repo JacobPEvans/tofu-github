@@ -43,3 +43,12 @@ with `-var <name>_enforcement=disabled` without a code change.
 update a branch other than `main`. Set it as a Terrakube workspace variable
 (a list of numeric app IDs) before the first plan. Leaving an app out stops its
 branch pushes and PR updates on the next apply; add its ID and re-apply.
+
+Each App in `signature_bypass_app_ids`
+(`config/rulesets-defaults.yml`) gets an `always` signature bypass only on
+non-protected branches, in every organization; protected default, `main`, and
+`develop` branches require signatures with no bypass for those Apps, except
+upstream-fork repositories, which are excluded from signature enforcement. The
+squash-only rule covers default branches outside upstream-fork repositories and
+Git-flow `develop`; Git-flow `main` retains its merge-commit-only promotion
+rule.

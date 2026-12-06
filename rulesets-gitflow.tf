@@ -29,7 +29,7 @@ resource "github_organization_ruleset" "org_gitflow_base" {
   }
 
   dynamic "bypass_actors" {
-    for_each = local.universal_bypass_actors
+    for_each = local.protected_signature_bypass_actors
     content {
       actor_id    = bypass_actors.value.actor_id
       actor_type  = bypass_actors.value.actor_type
@@ -46,7 +46,7 @@ resource "github_organization_ruleset" "org_gitflow_base" {
 # direct pushes), merge-commit the sole merge method so release/hotfix history is
 # preserved, PR threads must resolve, and commit messages match the
 # Conventional-Commits-or-merge pattern. Signatures are enforced by
-# org_gitflow_base (and the org-wide all-branch ruleset).
+# org_gitflow_base and org-required-signatures-protected-branches.
 # These repos are excluded from org_branch_protection
 # above, so this is their main-branch policy in full.
 removed {
