@@ -40,12 +40,12 @@ locals {
   merge_restriction_config = try(yamldecode(file("${local.org_config_dir}/merge-restriction.yml")), {
     repos = []
   })
-  docs_publisher            = try(yamldecode(file("${local.org_config_dir}/docs-publisher.yml")), {})
-  required_workflows_config = try(yamldecode(file("${local.org_config_dir}/required-workflows.yml")), {})
-  merge_hold_config         = try(yamldecode(file("${local.org_config_dir}/merge-hold.yml")), null)
-  merge_hold_enforcement    = local.merge_hold_config == null ? null : local.merge_hold_config.enforcement
-  merge_hold_repos          = local.merge_hold_config == null ? [] : local.merge_hold_config.repos
-  pr_reconcile_config       = try(yamldecode(file("${local.org_config_dir}/pr-reconcile.yml")), null)
+  docs_publisher                     = try(yamldecode(file("${local.org_config_dir}/docs-publisher.yml")), {})
+  required_workflows_config          = try(yamldecode(file("${local.org_config_dir}/required-workflows.yml")), {})
+  merge_hold_config                  = try(yamldecode(file("${local.org_config_dir}/merge-hold.yml")), null)
+  merge_hold_enforcement             = local.merge_hold_config == null ? null : local.merge_hold_config.enforcement
+  merge_hold_repos                   = local.merge_hold_config == null ? [] : local.merge_hold_config.repos
+  pr_reconcile_config                = try(yamldecode(file("${local.org_config_dir}/pr-reconcile.yml")), null)
   required_signatures_bypass_app_ids = try(local.rulesets_defaults.signature_bypass_app_ids, [])
   protected_signature_bypass_actors = [
     for actor in local.universal_bypass_actors : actor
