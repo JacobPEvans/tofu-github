@@ -51,6 +51,10 @@ locals {
     ? []
     : [tonumber(local.pr_reconcile_config.claude_bot_app_id)]
   )
+  protected_signature_bypass_actors = [
+    for actor in local.universal_bypass_actors : actor
+    if !contains(local.required_signatures_bypass_app_ids, actor.actor_id)
+  ]
 
   org_merge_gate_contexts = try(yamldecode(file("${local.org_config_dir}/merge-gate.yml")).merge_gate.contexts, {})
   # An org whose gates include private repos fails its plan when the private overrides are missing.
