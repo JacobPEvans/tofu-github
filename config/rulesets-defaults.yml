@@ -41,12 +41,10 @@ branch_protection:
   # config/commit-message-pattern.txt (see locals.tf) so local commit-msg
   # hooks can read the same single copy.
 
-  # Merge methods allowed on PRs. All merge methods are enabled
-  # so contributors can choose the appropriate one for their change.
+  # Protected default branches accept squash merges only. Git-flow main has a
+  # separate merge-commit-only rule for promotion.
   allowed_merge_methods:
-    - merge
     - squash
-    - rebase
 
 # Consumed by github_repository_ruleset.merge_queue in merge-queue.tf, one
 # ruleset per repository with `merge_tier: hot` in the selected org's repos.yml.
@@ -84,11 +82,10 @@ gitflow:
 # (upstream-forks.tf) for repos opted in via `upstream_fork: true` in
 # the selected org's repos.yml.
 upstream_fork:
-  # Merge commits only: an upstream sync must keep upstream's commits as
-  # ancestors, or the next sync re-applies them and conflicts. Squash or rebase
-  # would rewrite them into org-authored copies.
+  # Default branches accept squash merges only, including upstream forks. This
+  # flattens upstream PR history rather than retaining upstream commit ancestry.
   allowed_merge_methods:
-    - merge
+    - squash
 
 # Shared organization Actions permissions. Keep workflows read-only by default,
 # allow all actions, and do not require SHA pinning because first-party refs use

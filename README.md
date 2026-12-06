@@ -17,6 +17,7 @@ once, and each workspace selects one organization and its own configuration.
 | `github_organization_ruleset.org_push_protection` | [Push protection](#push-protection) | `rulesets-push-protection.tf` |
 | `restapi_object.org_branch_protection` | [Branch protection](#branch-protection) | `rulesets-branch-protection.tf` |
 | `github_organization_ruleset.required_signatures` | [Required signatures](#required-signatures) | `rulesets-branch-protection.tf` |
+| `github_organization_ruleset.required_signatures_protected_branches` | [Required signatures](#required-signatures) | `rulesets-branch-protection.tf` |
 | `github_organization_ruleset.commit_subject_branches` | [Branch commit subjects](#branch-commit-subjects) | `rulesets-branch-protection.tf` |
 | `restapi_object.org_review_gate` | [Review gate](#review-gate) | `rulesets-branch-protection.tf` |
 | `restapi_object.org_automerge_manual` | [Manual-repo approval](#manual-repo-approval) | `automerge.tf` |
@@ -62,10 +63,17 @@ Quality gate on every default branch: required signatures, branch name
 pattern, strict Conventional Commits regex, PR thread resolution. **No
 bypass** — applies to everyone including org admins.
 
+Pull requests into default branches are squash-only. Git-flow `develop` is
+also squash-only; Git-flow `main` remains merge-commit-only.
+
 ### Required signatures
 
-Extends required signatures to every branch. Imported from the live
-org ruleset without narrowing its all-branch coverage.
+The imported `required_signatures` ruleset covers non-protected refs outside
+upstream forks and keeps the PR fixer App bypass there. An active companion
+ruleset requires signatures on every default branch plus `main` and `develop`,
+with only the filtered universal bypass actors. Upstream-fork refs outside
+default, `main`, and `develop` remain outside signature enforcement because
+their commits cannot be signed by this organization.
 
 ### Branch commit subjects
 
@@ -130,7 +138,7 @@ that optional file:
 - `org_automerge_manual` ← the live manual-repository ruleset
 - `docs_publisher` ← the live documentation-publisher ruleset
 - `org_upstream_fork_protection` ← the live upstream-fork ruleset
-- `required_signatures` ← the live all-branch signature ruleset
+- `required_signatures` ← the live signature ruleset; its address and import stay stable
 
 Org Actions variables and secrets are configured in the secret manager and
 synced to GitHub; this root does not manage them (`ai-variables.tf`). CodeQL
