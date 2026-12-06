@@ -218,6 +218,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
         ".agents",
         ".github",
         "azure-pipelines-splunk-apps",
+        "prometheus-sql-exporter-collectors",
         "splunk-homelab-alerts",
         "splunk-homelab-dashboards",
         "tofu-aws-bedrock",
