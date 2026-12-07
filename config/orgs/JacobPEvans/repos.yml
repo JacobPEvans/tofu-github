@@ -1,5 +1,25 @@
 # Per-repo overrides for JacobPEvans repositories managed by tofu-github.
 repos:
+  azure-pipelines-splunk-apps:
+    visibility: public
+    gitflow: false
+    description: "Shared Azure Pipelines templates and Python tools for packaging, validating and deploying Splunk Cloud apps"
+    topics:
+      - azure-pipelines
+      - splunk
+      - splunk-app
+      - splunk-cloud
+      - appinspect
+      - release-automation
+  glance-homelab-pages:
+    visibility: public
+    gitflow: false
+    description: "Glance dashboard pages for homelab services"
+    topics:
+      - glance
+      - dashboard
+      - homelab
+      - self-hosted
   prometheus-sql-exporter-collectors:
     visibility: public
     description: "sql_exporter collector definitions for the homelab Prometheus stack"
@@ -8,3 +28,57 @@ repos:
       - observability
       - prometheus
       - sql-exporter
+
+  splunk-homelab-alerts:
+    visibility: public
+    gitflow: false
+    description: "Splunk app providing the zammad custom alert action and the delivery defaults homelab detectors inherit"
+    topics:
+      - splunk
+      - splunk-app
+      - alerting
+      - alert-actions
+      - zammad
+  splunk-homelab-dashboards:
+    visibility: public
+    gitflow: false
+    description: "Splunk app providing homelab dashboards for storage capacity, drive health, and node resources"
+    topics:
+      - splunk
+      - splunk-app
+      - dashboard-studio
+      - storage-monitoring
+      - smart-monitoring
+  splunk-homelab-indexes:
+    visibility: public
+    gitflow: false
+    description: "Splunk app providing the homelab's index and HEC input definitions"
+    topics:
+      - splunk
+      - splunk-app
+      - splunk-indexes
+      - hec
+  splunk-homelab-wall:
+    visibility: public
+    gitflow: false
+    description: "Splunk app providing the homelab wall display dashboards"
+    topics:
+      - splunk
+      - splunk-app
+      - dashboard-studio
+      - wall-display
+
+  tofu-github:
+    visibility: public
+    gitflow: true
+    description: "OpenTofu-managed GitHub org governance for dryvist: rulesets, required workflows, and org/repo settings as code."
+    topics:
+      - github
+      - github-api
+      - governance
+      - infrastructure-as-code
+      - opentofu
+      - policy-as-code
+      - repository-management
+      - terraform
+    homepage_url: https://docs.jacobpevans.com/infrastructure/repos/tofu-github

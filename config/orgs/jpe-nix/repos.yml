@@ -4,7 +4,9 @@ repos:
     visibility: public
     gitflow: false
     description: "Community defaults for composable Nix flakes."
-    topics: []
+    topics:
+      - community-health-files
+      - organization-defaults
 
   nix-herdr:
     visibility: public
@@ -48,3 +50,146 @@ repos:
       - nix
       - nix-flakes
       - ollama
+    homepage_url: https://docs.jacobpevans.com/nix/nix-ai
+
+  nix-agy:
+    visibility: public
+    gitflow: true
+    description: "Antigravity (agy) CLI configuration as a Nix module (interactive and autonomous profiles)"
+    topics:
+      - nix
+      - home-manager
+      - nix-flakes
+      - antigravity-cli
+      - ai-agents
+
+  nix-ai-open-harness:
+    visibility: public
+    gitflow: false
+    description: "Declarative local-LLM fallback harness for Crush and MiMoCode"
+    topics:
+      - nix
+      - home-manager
+      - nix-darwin
+      - local-llm
+      - crush
+      - mimo-code
+
+  nix-claude-code:
+    visibility: public
+    gitflow: true
+    description: "Declarative Claude Code in Nix — plugins, marketplaces, skills, hooks, MCP, and permissions as composable home-manager modules. Reproducible on macOS and Linux."
+    topics:
+      - agents
+      - ai
+      - ai-cli
+      - anthropic
+      - claude-code
+      - declarative
+      - flake-parts
+      - home-manager
+      - home-manager-module
+      - mcp
+      - nix
+      - nix-darwin
+      - nix-flake
+      - nix-flakes
+      - reproducible
+      - skills
+    homepage_url: https://docs.jacobpevans.com/nix/nix-claude-code
+
+  nix-codex:
+    visibility: public
+    gitflow: true
+    description: "Codex CLI configuration as a Nix module (interactive and autonomous profiles)"
+    topics:
+      - nix
+      - home-manager
+      - nix-flakes
+      - codex-cli
+      - ai-agents
+
+  nix-darwin:
+    visibility: public
+    gitflow: true
+    description: "Flakes-based nix-darwin config for macOS — system packages, networking, security, and home-manager orchestration via Nix"
+    topics:
+      - darwin
+      - declarative
+      - home-manager
+      - infrastructure-as-code
+      - macos
+      - macos-configuration
+      - nix
+      - nix-darwin
+      - nix-flakes
+      - reproducible
+    homepage_url: https://docs.jacobpevans.com/nix/nix-darwin
+
+  nix-devenv:
+    visibility: public
+    gitflow: true
+    description: "Reusable dev shells in Nix — Terraform, Ansible, Kubernetes, AI/ML, and more, one nix develop away"
+    topics:
+      - declarative
+      - developer-tools
+      - development-environment
+      - devenv
+      - direnv
+      - flake-templates
+      - nix
+      - nix-develop
+      - nix-flakes
+      - reproducible
+    homepage_url: https://docs.jacobpevans.com/nix/nix-devenv
+
+  nix-hermes:
+    visibility: public
+    gitflow: true
+    description: "Shared content bundle (skills + SOUL persona) for the Hermes autonomous agent"
+    topics:
+      - nix
+      - nix-flakes
+      - hermes-agent
+      - agent-skills
+
+  nix-home:
+    visibility: public
+    gitflow: true
+    description: "Cross-platform dev environment in Nix — git, zsh, VS Code, tmux, declared once, reproduced everywhere"
+    topics:
+      - cross-platform
+      - developer-tools
+      - dotfiles
+      - git-config
+      - home-manager
+      - nix
+      - nix-flakes
+      - tmux
+      - vscode
+      - zsh
+    homepage_url: https://docs.jacobpevans.com/nix/nix-home
+
+  nix-pxe-bootstrap:
+    visibility: public
+    gitflow: true
+    description: "NixOS-on-Pi netboot.xyz + Proxmox auto-installer for unattended bare-metal install"
+    topics:
+      - nixos
+      - pxe
+      - netboot-xyz
+      - raspberry-pi
+      - proxmox
+      - unattended-install
+
+  nixos-ai:
+    visibility: public
+    gitflow: false
+    description: "NixOS system configurations for AI workloads (LLM inference hosts, ROCm/CUDA, model serving)"
+    topics:
+      - nixos
+      - nix-flakes
+      - llm-inference
+      - model-serving
+      - rocm
+      - cuda

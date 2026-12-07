@@ -1,0 +1,12 @@
+# Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
+repos:
+  openbao-plugin-secrets-openrouter:
+    visibility: public
+    gitflow: false
+    description: "OpenBao secrets engine plugin that provisions and manages OpenRouter API credentials"
+    topics:
+      - openbao
+      - openbao-plugin
+      - secrets-engine
+      - openrouter
+      - api-keys
