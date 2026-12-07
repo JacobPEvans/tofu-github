@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.127.1](https://github.com/JacobPEvans/tofu-github/compare/v1.127.0...v1.127.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **rulesets:** accept the null OrganizationAdmin actor in the signature bypass filter ([#735](https://github.com/JacobPEvans/tofu-github/issues/735)) ([da95e34](https://github.com/JacobPEvans/tofu-github/commit/da95e34244a0e2dbd734831bff58cc3270d2c367))
+
 ## [1.127.0](https://github.com/JacobPEvans/tofu-github/compare/v1.126.2...v1.127.0) (2026-12-07)
 
 
