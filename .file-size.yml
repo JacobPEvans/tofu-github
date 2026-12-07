@@ -1,0 +1,7 @@
+# Repo-specific override: tflint's terraform_standard_module_structure keeps
+# every root-module variable in variables.tf, which is past the 12KB org error
+# default.
+extended:
+  limit: 16384
+  files:
+    - variables
