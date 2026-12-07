@@ -146,7 +146,7 @@ resource "github_organization_ruleset" "required_signatures" {
         actor_type  = "Integration"
         bypass_mode = "always"
       }],
-      [for actor in local.universal_bypass_actors : actor if !contains(local.required_signatures_bypass_app_ids, actor.actor_id)],
+      local.protected_signature_bypass_actors,
     )
     content {
       actor_id    = bypass_actors.value.actor_id
