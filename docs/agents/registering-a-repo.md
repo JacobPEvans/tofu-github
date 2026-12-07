@@ -5,7 +5,7 @@ time and brings each repo under `module.repo_settings` (merge methods,
 auto-merge, branch deletion, Dependabot, the public-only secret-scanning
 block). The public `.github` organization-defaults repo and private
 `.github-private` members-only profile repo are always managed, creating them
-if missing. An unlisted repo inherits its live description, topics and
+if missing. An unlisted repo inherits its live description, topics, homepage and
 visibility, and is git-flow when its default branch is `develop`. A new repo
 is adopted on the next apply.
 
@@ -18,7 +18,7 @@ also add its name to the enterprise-level main-source gate repository list.
 
 `config/orgs/<github_owner>/repos.yml` holds per-repo overrides only. List a
 repo to override the enumerated values (an entry replaces them wholesale), to
-set `gitflow`, `family`, or `upstream_fork`, to keep an archived repo managed,
+set `homepage_url`, `gitflow`, `family`, or `upstream_fork`, to keep an archived repo managed,
 or to create a repo that does not exist yet. `family` is optional and stays
 unset unless a value is supplied. The file is optional when the org has no
 overrides.

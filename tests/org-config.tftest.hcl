@@ -1477,3 +1477,32 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
     error_message = "The org tag ruleset must protect only one- and two-digit major tags across all repositories, with only the release App and OrganizationAdmin allowed to bypass."
   }
 }
+
+run "repos_yml_homepage_url_reaches_repository_settings" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = []
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  assert {
+    condition     = module.repo_settings["sample"].homepage_url == "https://example.com/fixture"
+    error_message = "A repos.yml homepage_url must reach the repository's homepage_url."
+  }
+}

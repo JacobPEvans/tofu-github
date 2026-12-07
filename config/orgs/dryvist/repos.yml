@@ -1,8 +1,8 @@
 # Per-repo overrides for the repository settings this config manages.
 #
 # Every unarchived org repo is governed whether or not it is listed here (see
-# repos.tf): an unlisted repo inherits its live description, topics and
-# visibility, and is git-flow when its default branch is develop. An entry
+# repos.tf): an unlisted repo inherits its live description, topics, homepage
+# and visibility, and is git-flow when its default branch is develop. An entry
 # replaces those enumerated values wholesale, so list a repo only to override
 # them, to set a flag below, to keep an archived repo managed, or to create a
 # repo that does not exist yet.

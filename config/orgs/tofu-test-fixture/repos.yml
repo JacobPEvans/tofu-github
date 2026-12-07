@@ -3,6 +3,7 @@ repos:
   sample:
     visibility: public
     description: "Repository branch configuration test fixture"
+    homepage_url: https://example.com/fixture
     topics: []
     main_from_renovate_preset: true
     merge_tier: hot
