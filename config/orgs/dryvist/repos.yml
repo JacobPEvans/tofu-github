@@ -83,22 +83,6 @@ repos:
       - code-review
       - pr-agent
 
-  nix-darwin:
-    visibility: public
-    gitflow: true
-    description: "Flakes-based nix-darwin config for macOS — system packages, networking, security, and home-manager orchestration via Nix"
-    topics:
-      - darwin
-      - declarative
-      - home-manager
-      - infrastructure-as-code
-      - macos
-      - macos-configuration
-      - nix
-      - nix-darwin
-      - nix-flakes
-      - reproducible
-
   nix-home:
     visibility: public
     gitflow: true
@@ -114,44 +98,6 @@ repos:
       - tmux
       - vscode
       - zsh
-
-  nix-devenv:
-    visibility: public
-    gitflow: true
-    description: "Reusable dev shells in Nix — Terraform, Ansible, Kubernetes, AI/ML, and more, one nix develop away"
-    topics:
-      - declarative
-      - developer-tools
-      - development-environment
-      - devenv
-      - direnv
-      - flake-templates
-      - nix
-      - nix-develop
-      - nix-flakes
-      - reproducible
-
-  nix-claude-code:
-    visibility: public
-    gitflow: true
-    description: "Declarative Claude Code in Nix — plugins, marketplaces, skills, hooks, MCP, and permissions as composable home-manager modules. Reproducible on macOS and Linux."
-    topics:
-      - agents
-      - ai
-      - ai-cli
-      - anthropic
-      - claude-code
-      - declarative
-      - flake-parts
-      - home-manager
-      - home-manager-module
-      - mcp
-      - nix
-      - nix-darwin
-      - nix-flake
-      - nix-flakes
-      - reproducible
-      - skills
 
   nix-pxe-bootstrap:
     visibility: public
@@ -272,40 +218,6 @@ repos:
       - workflow-automation
     archived: true
 
-  # Public documentation site. Enrolled with a description and topics it did
-  # not previously carry — both were empty on GitHub, so this sets them rather
-  # than overwriting anything. Default branch is main; not git-flow.
-  docs:
-    visibility: public
-    description: "Source for the docs.jacobpevans.com documentation site — Mintlify, MDX + docs.json, portable to any MDX-aware generator"
-    topics:
-      - docs
-      - docs-as-code
-      - documentation
-      - documentation-site
-      - mdx
-      - mintlify
-      - nix
-      - technical-writing
-
-  # Create main from the existing Renovate branch and keep the repo trunk-based.
-  # Git-flow repos that were running the model out of band — `develop` was
-  # already their live default branch, set by hand, with nothing in this config
-  # describing it. That meant they took none of the shared git-flow wiring:
-  # no `gitflow` custom property, no git-flow ruleset pair, and no managed repo
-  # settings. Enrolling them here is what makes the model uniform — a change to
-  # the git-flow rules now reaches every git-flow repo, rather than the subset
-  # that happened to be listed.
-  #
-  # These entries change no live state on their own: `develop` already exists
-  # and is already the default on all five, so the branch and default-branch
-  # resources adopt what is there. Each therefore needs the one-shot `import`
-  # block in gitflow.tf documented above — `github_branch` only creates, and a
-  # create against an existing ref 422s.
-  #
-  # Descriptions are verbatim from the live repos so an apply shows no metadata
-  # diff. Topics are empty on all five today; `[]` preserves that rather than
-  # inventing tags.
   ansible-proxmox-ai:
     visibility: public
     gitflow: true
@@ -317,30 +229,11 @@ repos:
       - homelab
       - infrastructure-as-code
 
-  nix-agy:
-    visibility: public
-    gitflow: true
-    description: "Antigravity (agy) CLI configuration as a Nix module (interactive and autonomous profiles)"
-    topics: []
-
   nix-codex:
     visibility: public
     gitflow: true
     description: "Codex CLI configuration as a Nix module (interactive and autonomous profiles)"
     topics: []
-
-  # Trunk-based (branches off main), so no `gitflow`. Enrolling it enables
-  # Dependabot alerts, and with them the dependency graph its Dependency Review
-  # check needs.
-  nix-pi:
-    visibility: public
-    description: "Reference Nix flake template and Home Manager options for the pi coding agent"
-    topics:
-      - ai
-      - home-manager
-      - nix
-      - nix-flakes
-      - pi-coding-agent
 
   nix-hermes:
     visibility: public
@@ -348,42 +241,6 @@ repos:
     description: "Shared content bundle (skills + SOUL persona) for the Hermes autonomous agent"
     topics: []
 
-  # Cribl pack repositories live in the jpe-cribl organization. An entry here
-  # for a name that no longer exists in dryvist is planned as a create, which
-  # would make a new empty repository under a transferred name.
-
-  splunk-homelab-alerts:
-    visibility: public
-    description: "Splunk app providing the zammad custom alert action and the delivery defaults homelab detectors inherit"
-    topics: []
-
-  # Does not exist on GitHub yet, so this entry creates it.
-  splunk-homelab-indexes:
-    visibility: public
-    description: "Splunk app providing the homelab's index and HEC input definitions"
-    topics: []
-
-  # Does not exist on GitHub yet, so this entry creates it.
-  splunk-homelab-dashboards:
-    visibility: public
-    description: "Splunk app providing homelab dashboards for storage capacity, drive health, and node resources"
-    topics: []
-
-  # Does not exist on GitHub yet, so this entry creates it.
-  splunk-acs-config:
-    visibility: public
-    description: "Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens, allowlists, roles) as JSON files"
-    topics:
-      - azure-pipelines
-      - splunk
-      - splunk-cloud
-
-  # Enrolled 2026-08-22. These receive Renovate PRs but were unmanaged, so
-  # nothing held them to the module's repo-settings baseline and they had
-  # drifted away from it: raycast-smart-issue had merge commits disabled, and
-  # nix-openwhispr had both auto-merge and delete-branch-on-merge disabled.
-  # Descriptions, topics and visibility below mirror the live values, so
-  # enrolling changes settings and nothing else.
   nix-openwhispr:
     visibility: public
     description: "Reproducible Nix packaging and macOS lifecycle integration for OpenWhispr"
