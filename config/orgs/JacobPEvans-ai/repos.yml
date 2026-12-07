@@ -12,6 +12,10 @@ repos:
       - codex
       - hermes-agent
       - mcp
+  gpu-serving-recipes:
+    visibility: public
+    description: "Model serving recipes and reusable Ansible roles for GPU inference hosts"
+    topics: [ansible, inference, llm, vllm]
   merge-flow-fixture:
     visibility: public
     description: "Upstream test fixture for the merge queue, lanes and post-merge checks"
@@ -32,3 +36,7 @@ repos:
     fork_of: sierra-research/tau2-bench
     description: "Fork of tau2-bench with CLI flags to pin every model role"
     topics: [benchmark, llm-evaluation]
+  tf-homelab-llms:
+    visibility: public
+    description: "OpenTofu definitions for LLM serving guests"
+    topics: [llm, opentofu, proxmox]
