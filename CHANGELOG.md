@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.126.0](https://github.com/JacobPEvans/tofu-github/compare/v1.125.0...v1.126.0) (2026-12-07)
+
+
+### Features
+
+* add gpu-serving-recipes and tf-homelab-llms repositories ([#724](https://github.com/JacobPEvans/tofu-github/issues/724)) ([986818d](https://github.com/JacobPEvans/tofu-github/commit/986818db27dddba7e804625d1661ae082391b155))
+
 ## [1.125.0](https://github.com/JacobPEvans/tofu-github/compare/v1.124.0...v1.125.0) (2026-12-07)
 
 
