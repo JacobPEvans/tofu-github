@@ -29,10 +29,6 @@ repositories:
   iac-platform:
     repo_context: OpenTofu configuration for platform services
     ci_structure: CI Gate aggregates the repository's lint, test and contract checks.
-  nix-home:
-    repo_context: Nix home-manager modules for cross-platform dev environment (git, zsh, VS Code, tmux)
-    ci_structure: ci-gate.yml (dorny/paths-filter + nix-check + markdown-lint + alls-green gate)
-    extra_tools: Bash(nix:*)
   tofu-aws-templates:
     repo_context: OpenTofu AWS module templates (foundation/, modules/iam, modules/storage, examples/complete).
     ci_structure: 'ci.yml runs per-directory tofu init/validate/test plus a ''Format and Lint'' job: tofu fmt -check

@@ -83,22 +83,6 @@ repos:
       - code-review
       - pr-agent
 
-  nix-home:
-    visibility: public
-    gitflow: true
-    description: "Cross-platform dev environment in Nix — git, zsh, VS Code, tmux, declared once, reproduced everywhere"
-    topics:
-      - cross-platform
-      - developer-tools
-      - dotfiles
-      - git-config
-      - home-manager
-      - nix
-      - nix-flakes
-      - tmux
-      - vscode
-      - zsh
-
   nix-pxe-bootstrap:
     visibility: public
     gitflow: true
@@ -189,18 +173,6 @@ repos:
       - slash-commands
       - workflow-automation
 
-  # Archived: superseded by nixos-ai, which salvaged the generic modules
-  # (PR #7) ahead of this repo's archival. See nixos-ai's
-  # docs/adr/0001-consolidate-on-nixos-ai.md for the decision. The description
-  # below must match the live value exactly — an archived repo's description is
-  # read-only via the GitHub API, so the archival pointer lives in this comment,
-  # not in the description string.
-  nix-ai-server:
-    visibility: public
-    description: "NixOS bare-metal config for the dryvist AI host (server A, standalone)"
-    topics: []
-    archived: true
-
   # Archived: superseded by JacobPEvans/.github-ai.
   ai-workflows:
     visibility: public
@@ -228,18 +200,6 @@ repos:
       - automation
       - homelab
       - infrastructure-as-code
-
-  nix-codex:
-    visibility: public
-    gitflow: true
-    description: "Codex CLI configuration as a Nix module (interactive and autonomous profiles)"
-    topics: []
-
-  nix-hermes:
-    visibility: public
-    gitflow: true
-    description: "Shared content bundle (skills + SOUL persona) for the Hermes autonomous agent"
-    topics: []
 
   nix-openwhispr:
     visibility: public
