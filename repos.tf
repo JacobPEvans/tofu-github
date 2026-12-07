@@ -31,7 +31,7 @@ locals {
     ".github" = {
       visibility  = "public"
       description = "Organization defaults"
-      topics      = []
+      topics      = ["community-health-files", "organization-defaults"]
       gitflow     = false
     }
     ".github-private" = {
@@ -43,7 +43,7 @@ locals {
     ".agents" = {
       visibility  = "public"
       description = "Organization-wide agent skills"
-      topics      = []
+      topics      = ["agent-skills", "ai-agents"]
       gitflow     = false
     }
     }, {

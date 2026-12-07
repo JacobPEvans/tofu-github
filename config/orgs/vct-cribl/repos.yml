@@ -1,0 +1,56 @@
+# Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
+repos:
+  cc-edge-claude-code-otel:
+    visibility: public
+    gitflow: false
+    description: "Collects Claude Code telemetry from OpenTelemetry and/or session log sources via Cribl Edge, then forwards it to a Cribl Stream worker group for indexing, analysis, and search. Designed to support cost tracking, usage analysis, and operational visibility into Claude Code sessions."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - claude-code
+      - opentelemetry
+
+  cc-edge-copilot-otel:
+    visibility: public
+    gitflow: false
+    description: "Cribl Edge Pack that receives GitHub Copilot Chat native OpenTelemetry traces, metrics, and events via OTLP gRPC on port 4317"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - github-copilot
+      - opentelemetry
+
+  cc-edge-gemini-antigravity-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Edge Pack that collects Gemini CLI session logs, chat history, settings, and Antigravity IDE application logs, agent brain data, and annotations from the local filesystem, then forwards them to a Cribl Stream worker group for indexing, analysis, and search."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - gemini-cli
+      - antigravity
+
+  cc-edge-vscode-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Edge Pack that collects VS Code application logs, Copilot extension logs, user settings, and extension inventory from the local filesystem"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - vscode
+      - github-copilot
+
+  cc-stream-github-copilot-rest-io:
+    visibility: public
+    gitflow: false
+    description: "Collects GitHub Copilot usage metrics from the GitHub REST API at the org, team, and user level"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - github-copilot
+      - rest-collector

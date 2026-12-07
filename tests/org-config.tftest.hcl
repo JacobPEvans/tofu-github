@@ -245,7 +245,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = keys(local.repos) == ["prometheus-sql-exporter-collectors"] && length(local.ruleset_imports) == 0
+    condition     = keys(local.repos) == ["azure-pipelines-splunk-apps", "glance-homelab-pages", "prometheus-sql-exporter-collectors", "splunk-homelab-alerts", "splunk-homelab-dashboards", "splunk-homelab-indexes", "splunk-homelab-wall", "tofu-github"] && length(local.ruleset_imports) == 0
     error_message = "Repo data must come only from the owner's repos.yml, and org-specific imports must be skipped."
   }
 
@@ -285,7 +285,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
-      length(local.managed_repos) == 5 &&
+      length(local.managed_repos) == 12 &&
       local.managed_repos[".github"].visibility == "public" &&
       local.managed_repos[".github-private"].visibility == "private" &&
       local.managed_repos[".github-private"].description == "Members-only org profile and index" &&
@@ -299,7 +299,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(module.repo_settings) == 5
+    condition     = length(module.repo_settings) == 12
     error_message = "Every managed repository must receive the shared repository settings module."
   }
 

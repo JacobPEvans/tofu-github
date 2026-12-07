@@ -1,10 +1,58 @@
 # Per-repo overrides for jpe-ansible repositories managed by tofu-github.
 repos:
+  ansible-ai-agents:
+    visibility: public
+    gitflow: true
+    description: "Ansible collection for AI agent hosts"
+    topics:
+      - ansible
+      - ansible-collection
+      - ai-agents
+      - hermes-agent
+      - systemd
+  ansible-nautobot:
+    visibility: public
+    gitflow: true
+    description: "Ansible collection for Nautobot: server, sync, pre-flight and drift roles."
+    topics:
+      - ansible
+      - ansible-collection
+      - nautobot
+      - drift-detection
+      - molecule
   ansible-productivity-apps:
     visibility: public
     description: "Ansible project for productivity apps"
     topics:
       - ansible
+  ansible-secrets-management:
+    visibility: public
+    gitflow: true
+    description: "Ansible collection for OpenBao and Authelia"
+    topics:
+      - ansible
+      - ansible-collection
+      - openbao
+      - authelia
+      - secrets-management
+  ansible-splunk:
+    visibility: public
+    gitflow: false
+    description: "Ansible role for deploying and configuring Splunk Enterprise - includes HEC input, indexes, apps, and multi-disk storage with Doppler secrets integration"
+    topics:
+      - ansible
+      - automation
+      - devops
+      - enterprise
+      - infrastructure-as-code
+      - log-management
+      - logging
+      - monitoring
+      - observability
+      - security
+      - siem
+      - splunk
+    homepage_url: https://docs.jacobpevans.com/observability/repos/ansible-splunk
   ansible-youtrack:
     visibility: public
     gitflow: true
@@ -13,6 +61,16 @@ repos:
       - ansible
       - ansible-collection
       - youtrack
+  homelab-contracts:
+    visibility: public
+    gitflow: false
+    description: "Versioned JSON Schemas for the dryvist homelab inventory contract"
+    topics:
+      - json-schema
+      - inventory-contract
+      - ansible
+      - opentofu
+      - homelab
   tofu-semaphore:
     visibility: public
     description: "OpenTofu for the Semaphore UI object graph: projects, repositories, inventories, environments, templates, schedules and views."

@@ -1,5 +1,65 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
+  cc-edge-claude-code-io:
+    visibility: public
+    gitflow: false
+    description: "Collects Claude Code telemetry from OpenTelemetry and/or session log sources via Cribl Edge, then forwards it to a Cribl Stream worker group for indexing, analysis, and search."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - claude-code
+      - opentelemetry
+  cc-edge-codex-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Edge pack: OpenAI Codex CLI session transcript ingestion"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - codex-cli
+      - log-ingestion
+  cc-edge-pack-template:
+    visibility: public
+    gitflow: false
+    description: "Template repo for dryvist Cribl packs - reusable test/release workflows and scaffolding"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-edge
+      - repository-template
+      - reusable-workflows
+  cc-stream-macos-fanout-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Stream pack that derives macOS process, app launch, launchd and WindowServer metrics from Edge events"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - macos
+      - metrics
+  cc-stream-openrouter-rest-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Stream pack that polls OpenRouter usage, credit balance and key inventory with scheduled REST collectors"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - openrouter
+      - rest-collector
+  cc-stream-pack-template:
+    visibility: public
+    gitflow: false
+    description: "Template for Cribl Stream packs with real-container e2e testing"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - repository-template
+      - e2e-testing
   cc-stream-raw-event-archive-io:
     visibility: public
     description: "Cribl Stream pack: archive every original event, unmodified, to S3-compatible object storage"
@@ -9,6 +69,29 @@ repos:
       - cribl-pack
       - cribl-stream
       - object-storage
+  cc-stream-ubiquiti-firewall-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Stream pack that parses UniFi gateway firewall syslog into OCSF Network Activity, with optional CIM output."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - unifi
+      - syslog
+      - ocsf
+      - splunk-cim
+  cc-stream-ubiquiti-firewall-splunk-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Stream pack that sends UniFi firewall denies to Splunk in full and turns accepted flows into 60 s metrics."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - unifi
+      - splunk
+      - metrics
   # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
     visibility: public
