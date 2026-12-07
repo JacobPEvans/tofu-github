@@ -45,7 +45,7 @@ resource "github_organization_ruleset" "org_branch_write_restriction" {
   dynamic "bypass_actors" {
     for_each = [
       for actor in local.universal_bypass_actors : actor
-      if !contains(var.automation_bypass_app_ids, actor.actor_id)
+      if !contains(var.automation_bypass_app_ids, coalesce(actor.actor_id, 0))
     ]
     content {
       actor_id    = bypass_actors.value.actor_id

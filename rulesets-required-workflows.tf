@@ -151,11 +151,6 @@ resource "github_organization_ruleset" "ai_review" {
     }
   }
 
-  bypass_actors {
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
-  }
-
   dynamic "bypass_actors" {
     for_each = local.universal_bypass_actors
     content {
@@ -203,11 +198,6 @@ resource "github_organization_ruleset" "event_forwarder" {
         ref           = "refs/heads/main"
       }
     }
-  }
-
-  bypass_actors {
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
   }
 
   dynamic "bypass_actors" {
@@ -299,11 +289,6 @@ resource "github_organization_ruleset" "openhands_review" {
         ref           = "refs/heads/main"
       }
     }
-  }
-
-  bypass_actors {
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
   }
 
   dynamic "bypass_actors" {

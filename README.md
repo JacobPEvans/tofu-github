@@ -59,8 +59,8 @@ every repo, every ref. Thresholds + list live in
 ### Branch protection
 
 Quality gate on every default branch: required signatures, branch name
-pattern, strict Conventional Commits regex, PR thread resolution. **No
-bypass** — applies to everyone including org admins.
+pattern, strict Conventional Commits regex, PR thread resolution. Only the
+universal pull-request bypass applies (see below); direct pushes get none.
 
 ### Required signatures
 
@@ -167,9 +167,9 @@ the central label file named in `config/central.yml` by `data.tf` and
 applied by `labels.tf`; label sets are not stored in `config/`. Canonical text
 the org doesn't author — MIT LICENSE body, CODE_OF_CONDUCT, etc. — is fetched
 at apply time from a trustworthy upstream via `data "http"`, not committed as
-a local template. The `universal_bypass_app_ids` list in
-`config/rulesets-defaults.yml` applies pull-request bypass to every managed
-branch ruleset.
+a local template. Org admins and the `universal_bypass_app_ids` list in
+`config/rulesets-defaults.yml` get pull-request bypass on every managed
+branch ruleset, declared once as `local.universal_bypass_actors`.
 
 `private_repo_overrides` is read from the protected OpenBao KV v2 document at
 `secret/infrastructure/tofu-github/private-overrides` for orgs whose merge-gate config

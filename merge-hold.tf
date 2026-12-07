@@ -39,11 +39,6 @@ resource "github_organization_ruleset" "merge_hold" {
     }
   }
 
-  bypass_actors {
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
-  }
-
   dynamic "bypass_actors" {
     for_each = local.universal_bypass_actors
     content {
