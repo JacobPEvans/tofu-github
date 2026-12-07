@@ -70,7 +70,7 @@ resource "github_organization_ruleset" "org_merge_gate_strict" {
   dynamic "bypass_actors" {
     for_each = [
       for actor in local.universal_bypass_actors : actor
-      if !contains(local.merge_gate_strict_bypass_app_ids, actor.actor_id)
+      if !contains(local.merge_gate_strict_bypass_app_ids, coalesce(actor.actor_id, 0))
     ]
     content {
       actor_id    = bypass_actors.value.actor_id

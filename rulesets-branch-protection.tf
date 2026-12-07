@@ -298,11 +298,9 @@ resource "restapi_object" "org_review_gate" {
         allowed_merge_methods             = local.branch_protection_defaults.allowed_merge_methods
       })
     }]
-    # OrganizationAdmin is an ID-less actor type: the API reads actor_id back as null.
     bypass_actors = concat(
-      [{ actor_id = null, actor_type = "OrganizationAdmin", bypass_mode = "pull_request" }],
       [for actor_id in toset(local.release_app_ids) : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
-      [for actor in local.universal_bypass_actors : actor if !contains(toset(local.release_app_ids), actor.actor_id)],
+      [for actor in local.universal_bypass_actors : actor if !contains(toset(local.release_app_ids), coalesce(actor.actor_id, 0))],
     )
   })
 

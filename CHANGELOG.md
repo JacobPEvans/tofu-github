@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.126.2](https://github.com/JacobPEvans/tofu-github/compare/v1.126.1...v1.126.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **automerge:** only Claude-run agents bypass manual approval in dryvist ([#717](https://github.com/JacobPEvans/tofu-github/issues/717)) ([a487e06](https://github.com/JacobPEvans/tofu-github/commit/a487e06fd5e9a88e96dcbbad29f53d33770da95d))
+
 ## [1.126.1](https://github.com/JacobPEvans/tofu-github/compare/v1.126.0...v1.126.1) (2026-12-07)
 
 

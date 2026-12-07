@@ -572,7 +572,8 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
   assert {
     condition = (
       length(local.universal_bypass_actors) > 0 &&
-      alltrue([for actor in local.universal_bypass_actors : actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) &&
+      alltrue([for actor in local.universal_bypass_actors : actor.bypass_mode == "pull_request"]) &&
+      length([for actor in local.universal_bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == null]) == 1 &&
       alltrue([
         for actors in concat(
           [
@@ -616,7 +617,7 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
         ])
       ])
     )
-    error_message = "Each rendered ruleset must contain each shared integration actor once in pull_request mode."
+    error_message = "Each rendered ruleset must contain OrganizationAdmin and each shared integration actor once in pull_request mode."
   }
 
 }

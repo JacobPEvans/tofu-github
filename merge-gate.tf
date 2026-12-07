@@ -55,11 +55,8 @@ resource "github_organization_ruleset" "org_merge_gate" {
     }
   }
 
-  # Org admins and configured Apps may merge a pull request past the check.
-  bypass_actors {
-    actor_type  = "OrganizationAdmin"
-    bypass_mode = "pull_request"
-  }
+  # Configured Apps, plus the universal actors (org admins included), may merge
+  # a pull request past the check.
   dynamic "bypass_actors" {
     for_each = toset(local.rulesets_defaults.merge_gate.bypass_app_ids)
     content {
@@ -71,7 +68,7 @@ resource "github_organization_ruleset" "org_merge_gate" {
   dynamic "bypass_actors" {
     for_each = [
       for actor in local.universal_bypass_actors : actor
-      if !contains(local.rulesets_defaults.merge_gate.bypass_app_ids, actor.actor_id)
+      if !contains(local.rulesets_defaults.merge_gate.bypass_app_ids, coalesce(actor.actor_id, 0))
     ]
     content {
       actor_id    = bypass_actors.value.actor_id
