@@ -67,7 +67,7 @@ data "github_repositories" "existing" {
 }
 
 # Live metadata per enumerated repo, so enrolling a repo INHERITS its current
-# description, topics and visibility instead of blanking them on first apply.
+# description, topics, homepage and visibility instead of blanking them on first apply.
 data "github_repository" "enumerated" {
   for_each = toset(data.github_repositories.org.names)
   name     = each.value

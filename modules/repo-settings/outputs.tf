@@ -13,6 +13,11 @@ output "node_id" {
   value       = github_repository.this.node_id
 }
 
+output "homepage_url" {
+  description = "Homepage URL of the managed repo, as the provider reads it back."
+  value       = github_repository.this.homepage_url
+}
+
 output "actions_access_level" {
   description = "The managed GitHub Actions access level, or null when the live setting is unmanaged."
   value       = one(github_actions_repository_access_level.this[*].access_level)

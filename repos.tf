@@ -23,8 +23,8 @@ locals {
   ])
 
   # The set this config governs: the live org enumeration with the overrides
-  # merged over it. Enumerated repos inherit their live description, topics
-  # and visibility (so nothing is blanked) and derive git-flow from their
+  # merged over it. Enumerated repos inherit their live description, topics,
+  # homepage and visibility (so nothing is blanked) and derive git-flow from their
   # default branch (so no develop branch is cut on a trunk repo).
   # The org profile repos are always governed, so missing ones are created.
   managed_repos = merge({
@@ -77,9 +77,11 @@ module "repo_settings" {
   source   = "./modules/repo-settings"
   for_each = local.managed_repos
 
-  name            = each.key
-  description     = each.value.description
-  topics          = each.value.topics
+  name        = each.key
+  description = each.value.description
+  topics      = each.value.topics
+  # A repos.yml entry may set homepage_url; otherwise the live value is kept, so enrolment never blanks it.
+  homepage_url    = try(each.value.homepage_url, data.github_repository.enumerated[each.key].homepage_url, null)
   visibility      = each.value.visibility
   live_visibility = try(data.github_repository.enumerated[each.key].visibility, null)
   # Optional — most repos.yml entries omit this, which yamldecode simply drops
