@@ -26,9 +26,10 @@ resource "github_repository" "this" {
   # commits, Conventional Commits on every repo's default
   # branch). Checkov only detects per-repo branch_protection resources, not the
   # org rulesets that cover these repos — so this is a false negative for it.
-  name        = var.name
-  description = var.description
-  topics      = var.topics
+  name         = var.name
+  description  = var.description
+  topics       = var.topics
+  homepage_url = var.homepage_url
 
   # The provider types fork as a string. Only set the native fork arguments when the selected org config names an
   # upstream. Null keeps the pre-existing resource arguments unchanged.
@@ -102,8 +103,6 @@ resource "github_repository" "this" {
       license_template,
       # Template origin only matters at creation; the API read-back drops it.
       template,
-      # Homepage URL is per-repo and may be set manually; don't fight it.
-      homepage_url,
     ]
   }
 }

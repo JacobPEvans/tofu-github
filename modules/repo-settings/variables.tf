@@ -14,6 +14,12 @@ variable "topics" {
   default     = []
 }
 
+variable "homepage_url" {
+  description = "Repository homepage URL shown on GitHub. Null leaves it unset."
+  type        = string
+  default     = null
+}
+
 variable "visibility" {
   description = <<-EOT
     Repo visibility: "public" or "private". Drives the secret-scanning cost
