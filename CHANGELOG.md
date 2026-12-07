@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.128.0](https://github.com/JacobPEvans/tofu-github/compare/v1.127.1...v1.128.0) (2026-12-07)
+
+
+### Features
+
+* **repo-settings:** manage the repository homepage URL from repos.yml ([#738](https://github.com/JacobPEvans/tofu-github/issues/738)) ([9357d5e](https://github.com/JacobPEvans/tofu-github/commit/9357d5edca12f259716c18fef22bd5ef9824d9e2))
+
 ## [1.127.1](https://github.com/JacobPEvans/tofu-github/compare/v1.127.0...v1.127.1) (2026-12-07)
 
 
