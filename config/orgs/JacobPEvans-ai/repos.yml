@@ -12,24 +12,75 @@ repos:
       - codex
       - hermes-agent
       - mcp
+  claude-code-plugins:
+    visibility: public
+    gitflow: false
+    description: "Claude Code plugin marketplace: commands, skills, agents and hooks for coding, review and automation workflows"
+    topics:
+      - ai-tools
+      - anthropic
+      - automation
+      - claude
+      - claude-code
+      - claude-plugins
+      - development-tools
+      - hooks
+      - marketplace
+      - plugins
+      - validation
+      - webfetch
+    homepage_url: https://docs.jacobpevans.com/ai-development/claude-code-plugins
   gpu-serving-recipes:
     visibility: public
     description: "Model serving recipes and reusable Ansible roles for GPU inference hosts"
     topics: [ansible, inference, llm, vllm]
+  llm-prompt-evals:
+    visibility: public
+    gitflow: true
+    description: "promptfoo evaluation harness for the dryvist LLM prompt catalog (ai-llm-prompts)"
+    topics:
+      - promptfoo
+      - llm-evals
+      - prompt-engineering
+      - litellm
+    homepage_url: https://docs.jacobpevans.com/automation/repos/llm-prompt-evals
   merge-flow-fixture:
     visibility: public
     description: "Upstream test fixture for the merge queue, lanes and post-merge checks"
-    topics: []
+    topics:
+      - test-fixture
+      - merge-queue
+      - reusable-workflows
+      - github-actions
     merge_tier: standard
   merge-flow-fixture-consumer:
     visibility: public
     description: "Consumer test fixture for commit pins and cross-repository topic branches"
-    topics: []
+    topics:
+      - test-fixture
+      - reusable-workflows
+      - dependency-pinning
+      - github-actions
     merge_tier: standard
+  mlx-benchmarks:
+    visibility: public
+    gitflow: false
+    description: "Benchmark harness for MLX and local LLMs on Apple Silicon (results: hf.co/datasets/JacobPEvans/mlx-benchmarks)"
+    topics:
+      - mlx
+      - apple-silicon
+      - llm-benchmarks
+      - lm-evaluation-harness
+      - huggingface-datasets
+    homepage_url: https://docs.jacobpevans.com/tools/mlx-benchmarks
   pr-automation-fixture:
     visibility: public
     description: "Test fixture for pull request automation"
-    topics: []
+    topics:
+      - test-fixture
+      - github-rulesets
+      - pull-requests
+      - github-actions
     allow_update_branch: true
   tau2-bench:
     visibility: public
