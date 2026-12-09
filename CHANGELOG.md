@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.130.1](https://github.com/JacobPEvans/tofu-github/compare/v1.130.0...v1.130.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **pr-reconcile:** drop the repository-level GH_APP_CLAUDE_BOT_ID copy ([#747](https://github.com/JacobPEvans/tofu-github/issues/747)) ([01880e3](https://github.com/JacobPEvans/tofu-github/commit/01880e3d4f10a3abb22fef616049d0392e7e08c8))
+
 ## [1.130.0](https://github.com/JacobPEvans/tofu-github/compare/v1.129.0...v1.130.0) (2026-12-09)
 
 
