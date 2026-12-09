@@ -151,6 +151,15 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
+      local.pr_reconcile_config.sweep_repository == ".github-ai" &&
+      length(github_actions_variable.pr_reconcile_owners) == 1 &&
+      github_actions_variable.pr_reconcile_owners[0].repository == local.pr_reconcile_config.sweep_repository
+    )
+    error_message = "The PR Reconcile owners variable must target the owner's sweep repository."
+  }
+
+  assert {
+    condition = (
       tolist(github_organization_ruleset.required_signatures.conditions[0].ref_name[0].include) == tolist(["~ALL"]) &&
       tolist(github_organization_ruleset.required_signatures.conditions[0].ref_name[0].exclude) == tolist(["~DEFAULT_BRANCH", "refs/heads/main", "refs/heads/develop"]) &&
       alltrue([
