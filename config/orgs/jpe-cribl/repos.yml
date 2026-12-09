@@ -92,6 +92,16 @@ repos:
       - unifi
       - splunk
       - metrics
+  cribl-app-template:
+    visibility: public
+    gitflow: false
+    description: "Bare-bones Cribl App Platform starter generated with @cribl/apps"
+    topics:
+      - cribl
+      - cribl-app
+      - cribl-edge
+      - cribl-stream
+      - repository-template
   # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
     visibility: public
