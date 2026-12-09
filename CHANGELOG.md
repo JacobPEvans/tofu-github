@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.130.0](https://github.com/JacobPEvans/tofu-github/compare/v1.129.0...v1.130.0) (2026-12-09)
+
+
+### Features
+
+* **repos:** add jpe-cribl/cribl-app-template ([#744](https://github.com/JacobPEvans/tofu-github/issues/744)) ([4206aa6](https://github.com/JacobPEvans/tofu-github/commit/4206aa61d69a353113d3a63f581f21bc807e610a))
+
 ## [1.129.0](https://github.com/JacobPEvans/tofu-github/compare/v1.128.0...v1.129.0) (2026-12-07)
 
 
