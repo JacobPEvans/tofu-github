@@ -154,6 +154,7 @@ repos:
       - typescript
   cc-stream-raw-event-archive-io:
     visibility: public
+    family: cribl
     description: "Cribl Stream pack: archive every original event, unmodified, to S3-compatible object storage"
     topics:
       - archive
@@ -191,6 +192,7 @@ repos:
       - typescript
   cribl-app-template:
     visibility: public
+    family: cribl
     gitflow: false
     description: "Bare-bones Cribl App Platform starter generated with @cribl/apps"
     topics:
