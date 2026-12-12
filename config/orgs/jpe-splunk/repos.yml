@@ -4,10 +4,15 @@ repos:
     visibility: public
     main_from_renovate_preset: true
     gitflow: false
-    description: "Splunk app with cross-cutting alerts and KPIs for one private homelab."
+    description: "Splunk app: provides shared alerts and KPI dashboards for homelab operations."
+    family: homelab
     topics:
       - splunk
       - splunk-app
+      - observability
+      - alerting
+      - dashboards
+      - homelab
 
   Jacobs_App_for_LiteLLM:
     visibility: public
@@ -53,11 +58,15 @@ repos:
     visibility: public
     main_from_renovate_preset: true
     gitflow: false
-    description: "Splunk app for Dify."
+    description: "Splunk app: explores Dify activity through dashboards, searches, and alerts."
+    family: ai
     topics:
       - dify
       - splunk
       - splunk-app
+      - observability
+      - dashboards
+      - analytics
 
   Jacobs_App_for_Proxmox:
     visibility: public
@@ -68,3 +77,27 @@ repos:
       - proxmox
       - splunk
       - splunk-app
+
+  .agents:
+    description: "Reusable agent skills for authoring and maintaining Splunk apps and workflows."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - splunk
+      - splunk-app
+      - skills
+    visibility: public
+
+  .github:
+    description: "Organization profile and community defaults for Splunk app and observability projects."
+    family: profile
+    gitflow: false
+    topics:
+      - community-health-files
+      - organization-defaults
+      - splunk
+      - splunk-app
+      - community
+    visibility: public
