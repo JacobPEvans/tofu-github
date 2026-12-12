@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.133.0](https://github.com/JacobPEvans/tofu-github/compare/v1.132.0...v1.133.0) (2026-12-12)
+
+
+### Features
+
+* **jpe-ansible:** require the merge gate on the platform and llm-serving collections ([#753](https://github.com/JacobPEvans/tofu-github/issues/753)) ([a6db16f](https://github.com/JacobPEvans/tofu-github/commit/a6db16fb76eaed49ed917e810606a8e2a3936d6f))
+
 ## [1.132.0](https://github.com/JacobPEvans/tofu-github/compare/v1.131.0...v1.132.0) (2026-12-12)
 
 

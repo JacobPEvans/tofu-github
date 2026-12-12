@@ -19,6 +19,8 @@ merge_gate:
       repos:
         - .agents
         - .github
+        - ansible-collection-llm-serving
+        - ansible-collection-platform
         - ansible-nautobot
         - ansible-productivity-apps
         - ansible-splunk
