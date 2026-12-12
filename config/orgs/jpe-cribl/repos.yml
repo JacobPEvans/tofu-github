@@ -203,6 +203,7 @@ repos:
       - repository-template
   # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
+    family: cribl
     visibility: public
     fork_of: criblpacks/cribl-ubiquiti-syslog
     description: "Unmodified fork of the Cribl Ubiquiti syslog pack (archived; install upstream releases)"
