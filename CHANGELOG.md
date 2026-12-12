@@ -6,6 +6,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.141.1](https://github.com/JacobPEvans/tofu-github/compare/v1.141.0...v1.141.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ai-untrusted:** select only live public unarchived repos ([#791](https://github.com/JacobPEvans/tofu-github/issues/791)) ([c6f2036](https://github.com/JacobPEvans/tofu-github/commit/c6f20365eb7aba853894e853b20bbbb42118c1e0))
+* **ai-untrusted:** select only live-enumerated public unarchived repos ([c6f2036](https://github.com/JacobPEvans/tofu-github/commit/c6f20365eb7aba853894e853b20bbbb42118c1e0))
+
+## [1.141.0](https://github.com/JacobPEvans/tofu-github/compare/v1.140.0...v1.141.0) (2026-12-12)
+
+
+### Features
+
+* **ai-untrusted:** default every public unarchived repo to sandbox-eligible ([#787](https://github.com/JacobPEvans/tofu-github/issues/787)) ([b87a17a](https://github.com/JacobPEvans/tofu-github/commit/b87a17ac2fccd2a5f518bdc4a944dc541a2d9945))
+
+## [1.140.0](https://github.com/JacobPEvans/tofu-github/compare/v1.139.0...v1.140.0) (2026-12-12)
+
+
+### Features
+
+* **merge-gate:** move openbao-plugin-secrets-proxmox to its new organization ([#784](https://github.com/JacobPEvans/tofu-github/issues/784)) ([0c3730c](https://github.com/JacobPEvans/tofu-github/commit/0c3730c04eda738b0bc2f3bfe2455af595e7886e))
+
+## [1.139.0](https://github.com/JacobPEvans/tofu-github/compare/v1.138.0...v1.139.0) (2026-12-12)
+
+
+### Features
+
+* **jpe-ansible:** allow sandbox agents on the .github repository ([#780](https://github.com/JacobPEvans/tofu-github/issues/780)) ([b3d267c](https://github.com/JacobPEvans/tofu-github/commit/b3d267c0f56c2c366556a7e693fd1f892e5123c0))
+
 ## [1.138.0](https://github.com/JacobPEvans/tofu-github/compare/v1.137.0...v1.138.0) (2026-12-12)
 
 

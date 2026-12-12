@@ -47,7 +47,12 @@ Repository settings cover every unarchived repo plus the always-managed public
 `.github` organization-defaults repo and private `.github-private` members-only
 profile repo. The optional `family` single-select property is unset unless a
 repo's selected `config/orgs/<github_owner>/repos.yml` entry supplies a value.
-The selected `config/orgs/<github_owner>/ai-untrusted.yml` lists repositories opted into lower-trust AI sandbox access.
+The selected `config/orgs/<github_owner>/ai-untrusted.yml` defaults
+`all_public` to true and opts managed repos into lower-trust AI sandbox
+access only while live-enumerated, live-public and live-unarchived;
+repos.yml is never a fallback. `repos` adds names when `all_public` is
+false; `exclude` removes names from either selection. Private and archived
+repos never get the property.
 
 ### Push protection
 
