@@ -2,11 +2,23 @@
 #
 # A repo is git-flow when its live default branch is develop, or when its
 # selected per-org repos.yml entry sets `gitflow: true` (which wins wholesale;
-# see repos.tf). local.gitflow_repos derives that set once, and all git-flow
-# consumers use it: the develop branch + default-branch switch below, and the
-# git-flow rulesets. Never a second list to keep in sync.
+# see repos.tf). Collection rules override that legacy flag for branch policy
+# and default-branch selection, while already-existing develop refs remain
+# managed without creating new ones.
 locals {
-  gitflow_repos = [for name, cfg in local.managed_repos : name if try(cfg.gitflow, false)]
+  # Collection rules take precedence over legacy per-repo gitflow flags. Keep
+  # already-existing develop refs managed below, but do not create new ones or
+  # make them the default branch.
+  gitflow_repos = [
+    for name, cfg in local.managed_repos : name
+    if try(cfg.gitflow, false) && !contains(local.collection_rule_repos, name)
+  ]
+  collection_existing_develop_repos = toset([
+    for name, branches in data.github_repository_branches.collection_rules : name
+    if contains(branches.branches[*].name, "develop")
+  ])
+  gitflow_branch_repos  = toset(concat(local.gitflow_repos, tolist(local.collection_existing_develop_repos)))
+  gitflow_default_repos = toset(concat(local.gitflow_repos, tolist(local.collection_rule_repos)))
   main_from_renovate_repos = [
     for name, cfg in local.managed_repos : name
     if try(cfg.main_from_renovate_preset, false) && try(cfg.visibility, "") == "public"
@@ -51,11 +63,20 @@ moved {
 # its ref alone. source_branch = main requires main to already exist (it does on
 # every pilot repo).
 resource "github_branch" "develop" {
-  for_each = toset(local.gitflow_repos)
+  for_each = local.gitflow_branch_repos
 
   repository    = each.value
   branch        = "develop"
   source_branch = "main"
+}
+
+# Existing collection develop branches remain untouched. They are adopted only
+# when they exist already, so the collection branch-creation ruleset cannot be
+# bypassed by Terraform creating a missing develop ref.
+import {
+  for_each = local.collection_existing_develop_repos
+  to       = github_branch.develop[each.key]
+  id       = "${each.key}:develop"
 }
 
 # Adopt a develop branch that already exists.
@@ -85,10 +106,10 @@ import {
 # the standard default-branch rulesets and binds develop-specific rules by
 # literal ref instead.
 resource "github_branch_default" "develop" {
-  for_each = toset(local.gitflow_repos)
+  for_each = local.gitflow_default_repos
 
   repository = each.value
-  branch     = github_branch.develop[each.key].branch
+  branch     = contains(local.collection_rule_repos, each.key) ? "main" : github_branch.develop[each.key].branch
 }
 
 # Adopt a default branch that is already develop, from the same live-org set
@@ -97,6 +118,17 @@ resource "github_branch_default" "develop" {
 import {
   for_each = toset([
     for name in local.gitflow_repos : name
+    if try(data.github_repository.enumerated[name].default_branch, "") == "develop"
+  ])
+  to = github_branch_default.develop[each.key]
+  id = each.key
+}
+
+# Preserve the default-branch resource address while moving collection repos
+# from the old develop default to main.
+import {
+  for_each = toset([
+    for name in local.collection_rule_repos : name
     if try(data.github_repository.enumerated[name].default_branch, "") == "develop"
   ])
   to = github_branch_default.develop[each.key]

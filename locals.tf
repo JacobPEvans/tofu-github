@@ -41,6 +41,15 @@ locals {
   ai_untrusted_config = try(yamldecode(file("${local.org_config_dir}/ai-untrusted.yml")), {
     repos = []
   })
+  collection_rules_config         = try(yamldecode(file("${local.org_config_dir}/collection-rules.yml")).collection_rules, null)
+  collection_rules_prefix         = try(local.collection_rules_config.repository_name_prefix, "ansible-collection-")
+  collection_rules_excluded_repos = toset(try(local.collection_rules_config.excluded_repos, []))
+  collection_rule_repos = toset([
+    for name in keys(local.managed_repos) : name
+    if local.collection_rules_config != null &&
+    startswith(name, local.collection_rules_prefix) &&
+    !contains(local.collection_rules_excluded_repos, name)
+  ])
   merge_restriction_config = try(yamldecode(file("${local.org_config_dir}/merge-restriction.yml")), {
     repos = []
   })
