@@ -1,67 +1,160 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
+  .agents:
+    description: "Agent skills and plugin metadata for Cribl pack development."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - claude-code
+      - cribl
+      - developer-tools
+      - marketplace
+    visibility: public
+  .github:
+    description: "Organization profile and community defaults for Cribl pack development."
+    family: profile
+    gitflow: false
+    topics:
+      - community-health-files
+      - organization-defaults
+      - github-actions
+      - ci-cd
+      - cribl
+    visibility: public
+  cc-edge-ai-transcript-shared-io:
+    description: "Cribl Edge pack: processes AI CLI session logs, normalizes events, and masks credential patterns."
+    family: cribl
+    gitflow: false
+    topics:
+      - ai
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - ai-agents
+      - telemetry
+      - data-masking
+      - typescript
+    visibility: public
   cc-edge-claude-code-io:
     visibility: public
     gitflow: false
-    description: "Collects Claude Code telemetry from OpenTelemetry and/or session log sources via Cribl Edge, then forwards it to a Cribl Stream worker group for indexing, analysis, and search."
+    description: "Cribl Edge starter pack: collects Claude Code session logs and OpenTelemetry data."
+    family: cribl
     topics:
-      - cribl
-      - cribl-pack
-      - cribl-edge
       - claude-code
       - opentelemetry
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - observability
+      - python
   cc-edge-codex-io:
     visibility: public
     gitflow: false
-    description: "Cribl Edge pack: OpenAI Codex CLI session transcript ingestion"
+    description: "Cribl Edge pack: ingests OpenAI Codex CLI session transcripts."
+    family: cribl
     topics:
-      - cribl
-      - cribl-pack
-      - cribl-edge
       - codex-cli
-      - log-ingestion
+      - ai-agents
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - telemetry
+      - typescript
   cc-edge-pack-template:
     visibility: public
     gitflow: false
-    description: "Template repo for dryvist Cribl packs - reusable test/release workflows and scaffolding"
+    description: "Template with reusable tests, release workflows, and scaffolding for Cribl Edge packs."
+    family: cribl
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - template
+      - github-actions
+      - typescript
+      - testing
+  cc-stream-apple-mlx-metrics:
+    description: "Cribl Stream pack: collects Apple MLX host metrics."
+    family: cribl
+    gitflow: false
     topics:
       - cribl
       - cribl-pack
-      - cribl-edge
-      - repository-template
-      - reusable-workflows
+      - cribl-stream
+      - mlx
+      - metrics
+      - observability
+      - typescript
+    visibility: public
+  cc-stream-cribl-edge-host-metrics:
+    description: "Cribl Stream pack: collects host metrics from Cribl Edge."
+    family: cribl
+    gitflow: false
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - metrics
+      - observability
+      - typescript
+    visibility: public
+  cc-stream-cribl-internal-telemetry:
+    description: "Cribl Stream pack: ingests platform telemetry and operational metrics."
+    family: cribl
+    gitflow: false
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - telemetry
+      - observability
+      - typescript
+    visibility: public
   cc-stream-macos-fanout-io:
     visibility: public
     gitflow: false
-    description: "Cribl Stream pack that derives macOS process, app launch, launchd and WindowServer metrics from Edge events"
+    description: "Cribl Stream pack: routes macOS telemetry to multiple event destinations."
+    family: cribl
     topics:
       - cribl
-      - cribl-pack
       - cribl-stream
+      - cribl-pack
       - macos
-      - metrics
+      - data-routing
+      - observability
+      - typescript
   cc-stream-openrouter-rest-io:
     visibility: public
     gitflow: false
-    description: "Cribl Stream pack that polls OpenRouter usage, credit balance and key inventory with scheduled REST collectors"
+    description: "Cribl Stream pack: queries the OpenRouter REST API and processes its responses."
+    family: cribl
     topics:
       - cribl
-      - cribl-pack
       - cribl-stream
+      - cribl-pack
       - openrouter
-      - rest-collector
+      - api
+      - observability
+      - typescript
   cc-stream-pack-template:
     visibility: public
     gitflow: false
-    description: "Template for Cribl Stream packs with real-container e2e testing"
+    description: "Template with real-container end-to-end testing for Cribl Stream packs."
+    family: cribl
     topics:
       - cribl
-      - cribl-pack
       - cribl-stream
-      - repository-template
-      - e2e-testing
+      - cribl-pack
+      - template
+      - integration-testing
+      - github-actions
+      - typescript
   cc-stream-raw-event-archive-io:
     visibility: public
+    family: cribl
     description: "Cribl Stream pack: archive every original event, unmodified, to S3-compatible object storage"
     topics:
       - archive
@@ -72,28 +165,34 @@ repos:
   cc-stream-ubiquiti-firewall-io:
     visibility: public
     gitflow: false
-    description: "Cribl Stream pack that parses UniFi gateway firewall syslog into OCSF Network Activity, with optional CIM output."
+    description: "Cribl Stream pack: parses UniFi gateway firewall syslog into OCSF Network Activity and can produce CIM output."
+    family: cribl
     topics:
       - cribl
-      - cribl-pack
       - cribl-stream
+      - cribl-pack
       - unifi
       - syslog
       - ocsf
-      - splunk-cim
+      - observability
+      - typescript
   cc-stream-ubiquiti-firewall-splunk-io:
     visibility: public
     gitflow: false
-    description: "Cribl Stream pack that sends UniFi firewall denies to Splunk in full and turns accepted flows into 60 s metrics."
+    description: "Cribl Stream pack: sends UniFi firewall denies to Splunk in full and converts accepted flows into 60-second metrics."
+    family: cribl
     topics:
       - cribl
-      - cribl-pack
       - cribl-stream
+      - cribl-pack
       - unifi
+      - syslog
       - splunk
       - metrics
+      - typescript
   cribl-app-template:
     visibility: public
+    family: cribl
     gitflow: false
     description: "Bare-bones Cribl App Platform starter generated with @cribl/apps"
     topics:
@@ -104,6 +203,7 @@ repos:
       - repository-template
   # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
+    family: cribl
     visibility: public
     fork_of: criblpacks/cribl-ubiquiti-syslog
     description: "Unmodified fork of the Cribl Ubiquiti syslog pack (archived; install upstream releases)"
@@ -113,3 +213,87 @@ repos:
       - cribl-stream
       - ubiquiti
     archived: true
+  cc-stream-secret-redaction-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Stream pack that masks credential patterns out of events, attached as a destination post-processing pipeline"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - data-masking
+      - log-management
+      - observability
+      - redaction
+      - security
+  cc-edge-macos-unified-logs-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS unified log processing"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-power-thermal-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS power, wired memory and thermal metrics"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-mlx-serving-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: local MLX model serving logs and metrics"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - mlx
+  cc-edge-macos-diagnostic-reports-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS crash, hang and diagnostic reports"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-ws-monitor-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS window-server stall monitor samples and captures"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-firewall-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS firewall logs"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-process-telemetry-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS process lifecycle and per-process telemetry"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos

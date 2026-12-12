@@ -1,0 +1,39 @@
+# Per-repo overrides for jpe-siem-observability repositories managed by tofu-github.
+repos:
+  homelab-wall-feed:
+    description: "Read-only gateway: serves observability data to a homelab dashboard."
+    family: homelab
+    gitflow: false
+    topics:
+      - nginx
+      - observability
+      - prometheus
+      - homelab
+      - api
+      - monitoring
+      - configuration
+    visibility: public
+
+  prometheus-homelab-rules:
+    description: "Prometheus rules: record metrics and alert on conditions across homelab services."
+    family: homelab
+    gitflow: false
+    topics:
+      - prometheus
+      - alerting
+      - monitoring
+      - observability
+      - yaml
+      - homelab
+      - metrics
+    visibility: public
+  grafana-dashboards:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Grafana-native dashboard JSON for the homelab Grafana stack"
+    topics:
+      - dashboards
+      - grafana
+      - homelab
+      - observability

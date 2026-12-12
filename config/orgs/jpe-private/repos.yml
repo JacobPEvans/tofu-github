@@ -1,0 +1,12 @@
+# Per-repo overrides for jpe-private repositories managed by tofu-github.
+repos:
+  .agents:
+    description: "Reusable agent skills with shared instructions for organization projects."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - prompt-engineering
+      - automation
+    visibility: public
