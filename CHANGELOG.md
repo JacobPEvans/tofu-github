@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.134.0](https://github.com/JacobPEvans/tofu-github/compare/v1.133.1...v1.134.0) (2026-12-12)
+
+
+### Features
+
+* **repos:** descriptions, topics and family for public repositories (part-2) ([#757](https://github.com/JacobPEvans/tofu-github/issues/757)) ([243ed91](https://github.com/JacobPEvans/tofu-github/commit/243ed910726f07f25c0b6011a8b7d375902634e1))
+
 ## [1.133.1](https://github.com/JacobPEvans/tofu-github/compare/v1.133.0...v1.133.1) (2026-12-12)
 
 
