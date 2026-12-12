@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.142.0](https://github.com/JacobPEvans/tofu-github/compare/v1.141.1...v1.142.0) (2026-12-12)
+
+
+### Features
+
+* **agent:** opencode-qwen run j-0ead63da74b3f727 ([9c543ba](https://github.com/JacobPEvans/tofu-github/commit/9c543ba39b3ce9251d3f071e98d2e028b696870d))
+* **jpe-ansible:** allow sandbox agents on the .github repository ([#779](https://github.com/JacobPEvans/tofu-github/issues/779)) ([9c543ba](https://github.com/JacobPEvans/tofu-github/commit/9c543ba39b3ce9251d3f071e98d2e028b696870d))
+
 ## [1.141.1](https://github.com/JacobPEvans/tofu-github/compare/v1.141.0...v1.141.1) (2026-12-12)
 
 
