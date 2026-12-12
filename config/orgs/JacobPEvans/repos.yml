@@ -1,25 +1,48 @@
 # Per-repo overrides for JacobPEvans repositories managed by tofu-github.
 repos:
+  .agents:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Reusable skills and guidance that help AI agents work consistently across software repositories."
+    topics:
+      - agent-skills
+      - ai-agents
+      - claude-code
+      - automation
+  .github:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Organization profile and community defaults for open source automation projects."
+    topics:
+      - community-health-files
+      - organization-defaults
+      - github-actions
+      - reusable-workflows
   azure-pipelines-splunk-apps:
     visibility: public
     gitflow: false
-    description: "Shared Azure Pipelines templates and Python tools for packaging, validating and deploying Splunk Cloud apps"
+    family: cloud
+    description: "Reusable Azure Pipelines templates and Python tools for packaging and deploying Splunk Cloud apps."
     topics:
+      - azure-devops
       - azure-pipelines
-      - splunk
       - splunk-app
-      - splunk-cloud
-      - appinspect
-      - release-automation
+      - ci-cd
+      - python
+      - deployment
   glance-homelab-pages:
     visibility: public
     gitflow: false
-    description: "Glance dashboard pages for homelab services"
+    family: homelab
+    description: "Page configuration for a Glance dashboard that groups homelab services and useful links."
     topics:
       - glance
       - dashboard
       - homelab
       - self-hosted
+      - configuration
   prometheus-sql-exporter-collectors:
     visibility: public
     description: "sql_exporter collector definitions for the homelab Prometheus stack"
@@ -32,41 +55,50 @@ repos:
   splunk-homelab-alerts:
     visibility: public
     gitflow: false
-    description: "Splunk app providing the zammad custom alert action and the delivery defaults homelab detectors inherit"
+    family: homelab
+    description: "Splunk app: provides a custom Zammad alert action and delivery defaults for homelab detectors."
     topics:
       - splunk
       - splunk-app
       - alerting
-      - alert-actions
-      - zammad
+      - observability
+      - homelab
+      - python
   splunk-homelab-dashboards:
     visibility: public
     gitflow: false
-    description: "Splunk app providing homelab dashboards for storage capacity, drive health, and node resources"
+    family: homelab
+    description: "Splunk app: provides dashboards for homelab storage capacity, drive health, and node resources."
     topics:
       - splunk
       - splunk-app
-      - dashboard-studio
-      - storage-monitoring
-      - smart-monitoring
+      - dashboards
+      - observability
+      - homelab
+      - python
   splunk-homelab-indexes:
     visibility: public
     gitflow: false
-    description: "Splunk app providing the homelab's index and HEC input definitions"
+    family: homelab
+    description: "Splunk app: provides index and HTTP Event Collector input definitions for homelab data."
     topics:
       - splunk
       - splunk-app
-      - splunk-indexes
+      - logging
+      - data-ingestion
       - hec
+      - homelab
   splunk-homelab-wall:
     visibility: public
     gitflow: false
-    description: "Splunk app providing the homelab wall display dashboards"
+    family: homelab
+    description: "A Splunk app that presents homelab infrastructure status on a shared wall display."
     topics:
       - splunk
       - splunk-app
-      - dashboard-studio
-      - wall-display
+      - dashboard
+      - observability
+      - homelab
 
   tofu-github:
     visibility: public
