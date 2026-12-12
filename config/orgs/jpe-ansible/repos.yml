@@ -1,40 +1,160 @@
 # Per-repo overrides for jpe-ansible repositories managed by tofu-github.
 repos:
+  .agents:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Agent skills and plugins for managing Ansible automation repositories."
+    topics:
+      - agent-skills
+      - ai-agents
+      - claude-code
+      - markdown
+  .github:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Organization profile and community defaults for Ansible automation projects."
+    topics:
+      - ansible
+      - community-health-files
+      - organization-defaults
+      - open-source
+      - github
   ansible-ai-agents:
     visibility: public
     gitflow: true
-    description: "Ansible collection for AI agent hosts"
+    family: ai
+    description: "Ansible collection: defines AI agent roster contracts and reusable Hermes runtime roles."
     topics:
       - ansible
       - ansible-collection
       - ai-agents
-      - hermes-agent
-      - systemd
+      - hermes
+      - automation
+      - jinja2
+  ansible-collection-ai-apps:
+    visibility: public
+    gitflow: true
+    family: ai
+    description: "Ansible collection: provides self-hosted AI application services."
+    topics:
+      - ansible
+      - ansible-collection
+      - ai
+      - self-hosted
+      - automation
+  ansible-collection-apps:
+    visibility: public
+    gitflow: true
+    family: homelab
+    description: "Ansible collection: provides self-hosted collaboration and dashboard apps."
+    topics:
+      - ansible
+      - ansible-collection
+      - self-hosted
+      - collaboration
+      - dashboard
+  ansible-collection-ci:
+    visibility: public
+    gitflow: true
+    family: cloud
+    description: "Ansible collection: provides roles for CI runners, agent sandboxes, and build caches."
+    topics:
+      - ansible
+      - ansible-collection
+      - ci
+      - continuous-integration
+      - automation
+  ansible-collection-hermes:
+    visibility: public
+    gitflow: true
+    family: ai
+    description: "Ansible collection: configures Hermes agent hosts and their egress policies."
+    topics:
+      - ansible
+      - ansible-collection
+      - ai-agents
+      - hermes
+      - network-security
+  ansible-collection-llm-router:
+    visibility: public
+    gitflow: true
+    family: ai
+    description: "Ansible collection: configures an LLM router and its cache."
+    topics:
+      - ansible
+      - ansible-collection
+      - llm
+      - ai
+      - model-routing
+      - caching
+  ansible-collection-llm-serving:
+    visibility: public
+    gitflow: true
+    family: ai
+    description: "Ansible collection: configures GPU and CPU model serving."
+    topics:
+      - ansible
+      - ansible-collection
+      - llm
+      - model-serving
+      - gpu
+      - python
+  ansible-collection-observability:
+    visibility: public
+    gitflow: true
+    family: homelab
+    description: "Ansible collection: configures metrics, logs, and status services."
+    topics:
+      - ansible
+      - ansible-collection
+      - observability
+      - monitoring
+      - automation
+  ansible-collection-platform:
+    visibility: public
+    gitflow: true
+    family: homelab
+    description: "Ansible collection: configures base platform services."
+    topics:
+      - ansible
+      - ansible-collection
+      - infrastructure-as-code
+      - platform-engineering
+      - jinja2
   ansible-nautobot:
     visibility: public
     gitflow: true
-    description: "Ansible collection for Nautobot: server, sync, pre-flight and drift roles."
+    family: homelab
+    description: "Ansible collection: manages Nautobot servers, data synchronization, preflight checks, and drift reporting."
     topics:
       - ansible
       - ansible-collection
       - nautobot
-      - drift-detection
-      - molecule
+      - network-automation
+      - jinja2
   ansible-productivity-apps:
     visibility: public
-    description: "Ansible project for productivity apps"
+    family: misc
+    description: "Ansible playbooks: configure productivity apps from declared settings."
     topics:
       - ansible
+      - automation
+      - productivity
+      - youtrack
+      - nix
   ansible-secrets-management:
     visibility: public
     gitflow: true
-    description: "Ansible collection for OpenBao and Authelia"
+    family: governance
+    description: "Ansible collection: manages OpenBao secrets, policies, and automated credential rotation."
     topics:
       - ansible
       - ansible-collection
       - openbao
-      - authelia
       - secrets-management
+      - jinja2
   ansible-splunk:
     visibility: public
     gitflow: false
@@ -64,13 +184,14 @@ repos:
   homelab-contracts:
     visibility: public
     gitflow: false
-    description: "Versioned JSON Schemas for the dryvist homelab inventory contract"
+    family: homelab
+    description: "Versioned JSON Schemas and tools to validate homelab inventory contracts."
     topics:
       - json-schema
-      - inventory-contract
       - ansible
-      - opentofu
+      - infrastructure-as-code
       - homelab
+      - automation
   tofu-semaphore:
     visibility: public
     description: "OpenTofu for the Semaphore UI object graph: projects, repositories, inventories, environments, templates, schedules and views."
