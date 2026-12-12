@@ -1656,3 +1656,69 @@ run "ai_untrusted_exclude_removes_a_public_repository" {
     error_message = "The exclude list removes a public repository from the all-public selection."
   }
 }
+
+run "ai_untrusted_never_selects_a_declared_repository_missing_from_the_live_enumeration" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-untrusted-live"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = []
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  assert {
+    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "missing-sample")
+    error_message = "A repository declared public in repos.yml but absent from the live enumeration is never selected."
+  }
+}
+
+run "ai_untrusted_never_selects_a_live_archived_repository_when_repos_yml_omits_archived" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-untrusted-live"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["live-archived-sample"]
+    }
+  }
+
+  override_data {
+    target = data.github_repository.enumerated
+    values = {
+      visibility = "public"
+      archived   = true
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  assert {
+    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "live-archived-sample")
+    error_message = "A live repository that is archived is never selected, even when its repos.yml entry omits the archived key."
+  }
+}
