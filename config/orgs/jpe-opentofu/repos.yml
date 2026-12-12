@@ -1,0 +1,24 @@
+# Per-repo overrides for jpe-opentofu repositories managed by tofu-github.
+repos:
+  .agents:
+    description: "Agent skills and plugins for OpenTofu infrastructure projects."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - opentofu
+      - markdown
+    visibility: public
+
+  .github:
+    description: "Organization profile and community defaults for OpenTofu infrastructure projects."
+    family: profile
+    gitflow: false
+    topics:
+      - opentofu
+      - community-health-files
+      - organization-defaults
+      - infrastructure-as-code
+      - open-source
+    visibility: public
