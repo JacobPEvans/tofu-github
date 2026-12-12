@@ -2,6 +2,9 @@
 # Opted-in repositories must contain no secrets.
 repos:
   - ansible-ai-agents
+  - ansible-collection-homebox
+  - ansible-collection-llm-serving
+  - ansible-collection-platform
   - ansible-nautobot
   - ansible-productivity-apps
   - ansible-splunk
