@@ -230,3 +230,34 @@ repos:
       - ai-agents
       - sandbox
       - security
+  nix-pi:
+    visibility: public
+    gitflow: false
+    family: nix
+    description: "Reference Nix flake template and Home Manager options for the pi coding agent"
+    topics:
+      - ai
+      - home-manager
+      - nix
+      - nix-flakes
+      - pi-coding-agent
+  nix-openwhispr:
+    visibility: public
+    gitflow: false
+    family: nix
+    description: "Reproducible Nix packaging and Home Manager, NixOS and nix-darwin modules for OpenWhispr"
+    topics:
+      - home-manager
+      - nix
+      - nix-flake
+      - openwhispr
+  jpe-nix-inputs-pins:
+    visibility: public
+    gitflow: false
+    family: nix
+    description: "Inputs-only flake: the soaked nixpkgs, home-manager and nix-darwin pins the jpe-nix estate follows"
+    topics:
+      - flake
+      - nix
+      - nixpkgs
+      - pins
