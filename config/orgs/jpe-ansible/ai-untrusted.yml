@@ -3,4 +3,5 @@
 # exclude removes names from either selection. Opted-in repositories contain
 # no secrets.
 all_public: true
-repos: []
+repos:
+  - .github
