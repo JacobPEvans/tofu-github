@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.141.0](https://github.com/JacobPEvans/tofu-github/compare/v1.140.0...v1.141.0) (2026-12-12)
+
+
+### Features
+
+* **ai-untrusted:** default every public unarchived repo to sandbox-eligible ([#787](https://github.com/JacobPEvans/tofu-github/issues/787)) ([b87a17a](https://github.com/JacobPEvans/tofu-github/commit/b87a17ac2fccd2a5f518bdc4a944dc541a2d9945))
+
 ## [1.140.0](https://github.com/JacobPEvans/tofu-github/compare/v1.139.0...v1.140.0) (2026-12-12)
 
 
