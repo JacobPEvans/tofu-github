@@ -70,13 +70,23 @@ repos:
     visibility: public
     gitflow: true
     family: ai
-    description: "Ansible collection: configures Hermes agent hosts and their egress policies."
+    description: "Ansible collection that deploys the Hermes agent, its web UI container and the Fabric watchdog"
     topics:
       - ansible
       - ansible-collection
       - ai-agents
       - hermes
       - network-security
+  ansible-collection-homebox:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection that installs and configures the Homebox inventory app"
+    topics:
+      - ansible
+      - ansible-collection
+      - homebox
+      - homelab
   ansible-collection-llm-router:
     visibility: public
     gitflow: true
