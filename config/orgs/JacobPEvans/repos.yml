@@ -114,3 +114,55 @@ repos:
       - repository-management
       - terraform
     homepage_url: https://docs.jacobpevans.com/infrastructure/repos/tofu-github
+  tofu-aws-bedrock:
+    visibility: public
+    gitflow: false
+    family: cloud
+    description: "Deploys an AI assistant API on AWS Bedrock with OpenTofu"
+    topics:
+      - ai
+      - api
+      - aws
+      - aws-lambda
+      - bedrock
+      - devops
+      - generative-ai
+      - infrastructure-as-code
+      - lambda
+      - llm
+      - opentofu
+      - serverless
+      - terraform
+      - terragrunt
+  docs:
+    visibility: public
+    gitflow: false
+    family: docs
+    description: "Source for the documentation site: Mintlify, MDX and docs.json, portable to any MDX-aware generator"
+    topics:
+      - docs
+      - docs-as-code
+      - documentation
+      - documentation-site
+      - mdx
+      - mintlify
+      - nix
+      - technical-writing
+  .github-ai:
+    visibility: public
+    gitflow: false
+    family: governance
+    description: "Reusable GitHub Actions workflows for AI pull request review and agent automation"
+    topics:
+      - ai
+      - github-actions
+      - reusable-workflows
+  jpe-ai-voice:
+    visibility: public
+    gitflow: false
+    family: ai
+    description: "Personal writing voice guide and Vale style for AI agents"
+    topics:
+      - ai-agents
+      - vale
+      - writing
