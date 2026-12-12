@@ -1,6 +1,7 @@
 # Repositories reachable by lower-trust AI sandbox agents. Private repositories never qualify.
 # Opted-in repositories must contain no secrets.
 repos:
+  - .github
   - ansible-ai-agents
   - ansible-collection-homebox
   - ansible-collection-llm-serving
