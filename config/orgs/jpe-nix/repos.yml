@@ -3,10 +3,14 @@ repos:
   .github:
     visibility: public
     gitflow: false
-    description: "Community defaults for composable Nix flakes."
+    family: profile
+    description: "Organization profile and community defaults for reusable Nix configuration projects."
     topics:
       - community-health-files
       - organization-defaults
+      - nix
+      - nix-flakes
+      - community
 
   nix-herdr:
     visibility: public
@@ -55,25 +59,28 @@ repos:
   nix-agy:
     visibility: public
     gitflow: true
-    description: "Antigravity (agy) CLI configuration as a Nix module (interactive and autonomous profiles)"
+    family: nix
+    description: "Nix module: configures Antigravity CLI with interactive and autonomous profiles."
     topics:
       - nix
-      - home-manager
       - nix-flakes
-      - antigravity-cli
+      - home-manager
       - ai-agents
+      - antigravity
+      - configuration-management
 
   nix-ai-open-harness:
     visibility: public
     gitflow: false
-    description: "Declarative local-LLM fallback harness for Crush and MiMoCode"
+    family: nix
+    description: "Declarative Nix harness: configures local LLM fallbacks for open AI coding agents."
     topics:
       - nix
-      - home-manager
-      - nix-darwin
+      - nix-flakes
+      - ai
+      - ai-agents
       - local-llm
-      - crush
-      - mimo-code
+      - developer-tools
 
   nix-claude-code:
     visibility: public
@@ -101,11 +108,12 @@ repos:
   nix-codex:
     visibility: public
     gitflow: true
-    description: "Codex CLI configuration as a Nix module (interactive and autonomous profiles)"
+    family: nix
+    description: "Nix module: configures Codex CLI with interactive and autonomous profiles."
     topics:
       - nix
-      - home-manager
       - nix-flakes
+      - home-manager
       - codex-cli
       - ai-agents
 
@@ -146,11 +154,13 @@ repos:
   nix-hermes:
     visibility: public
     gitflow: true
-    description: "Shared content bundle (skills + SOUL persona) for the Hermes autonomous agent"
+    family: nix
+    description: "Packages Nix-built skills and persona files for the Hermes autonomous agent."
     topics:
       - nix
       - nix-flakes
-      - hermes-agent
+      - python
+      - ai-agents
       - agent-skills
 
   nix-home:
@@ -173,23 +183,50 @@ repos:
   nix-pxe-bootstrap:
     visibility: public
     gitflow: true
-    description: "NixOS-on-Pi netboot.xyz + Proxmox auto-installer for unattended bare-metal install"
+    family: nix
+    description: "NixOS flake: automates network boot and Proxmox setup for unattended Raspberry Pi installations."
     topics:
+      - nix
       - nixos
-      - pxe
-      - netboot-xyz
-      - raspberry-pi
+      - netboot
       - proxmox
-      - unattended-install
+      - provisioning
+      - bare-metal
 
   nixos-ai:
     visibility: public
     gitflow: false
-    description: "NixOS system configurations for AI workloads (LLM inference hosts, ROCm/CUDA, model serving)"
+    family: nix
+    description: "NixOS configurations for AI workloads, including LLM inference and model serving."
     topics:
+      - nix
       - nixos
-      - nix-flakes
+      - ai
       - llm-inference
-      - model-serving
       - rocm
       - cuda
+      - model-serving
+
+  .agents:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Reusable agent skills for projects across the Nix configuration ecosystem."
+    topics:
+      - ai-agents
+      - agent-skills
+      - documentation
+      - nix
+      - skills
+
+  nix-agent-sandbox:
+    visibility: public
+    gitflow: false
+    family: nix
+    description: "Nix-built OCI runtime: provides controlled isolation for autonomous coding agents."
+    topics:
+      - nix
+      - containers
+      - ai-agents
+      - sandbox
+      - security
