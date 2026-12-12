@@ -1,0 +1,5 @@
+# Test fixture for private and archived repository filtering.
+all_public: false
+repos:
+  - private-sample
+  - archived-sample

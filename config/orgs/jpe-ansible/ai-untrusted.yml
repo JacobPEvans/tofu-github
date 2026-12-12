@@ -1,13 +1,6 @@
-# Repositories reachable by lower-trust AI sandbox agents. Private repositories never qualify.
-# Opted-in repositories must contain no secrets.
-repos:
-  - .github
-  - ansible-ai-agents
-  - ansible-collection-homebox
-  - ansible-collection-llm-serving
-  - ansible-collection-platform
-  - ansible-nautobot
-  - ansible-productivity-apps
-  - ansible-splunk
-  - ansible-youtrack
-  - homelab-contracts
+# Managed public, unarchived repositories are reachable by lower-trust AI
+# sandbox agents by default. Set all_public: false to select only listed repos;
+# exclude removes names from either selection. Opted-in repositories contain
+# no secrets.
+all_public: true
+repos: []

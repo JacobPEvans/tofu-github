@@ -1,0 +1,4 @@
+# Test fixture for the all_public opt-out behavior.
+all_public: false
+repos:
+  - public-sample
