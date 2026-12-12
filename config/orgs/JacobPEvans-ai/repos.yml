@@ -1,5 +1,26 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
+  .agents:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Reusable agent skills and guidance for consistent software work across AI coding tools."
+    topics:
+      - agent-skills
+      - ai-agents
+      - claude-code
+      - automation
+      - skills
+  .github:
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Organization profile and community defaults for AI-assisted software development."
+    topics:
+      - community-health-files
+      - organization-defaults
+      - github-actions
+      - reusable-workflows
   ai-agents:
     visibility: public
     description: "Source-of-truth agent skills and instructions, generated for multiple AI coding agents"
@@ -15,20 +36,17 @@ repos:
   claude-code-plugins:
     visibility: public
     gitflow: false
-    description: "Claude Code plugin marketplace: commands, skills, agents and hooks for coding, review and automation workflows"
+    family: ai
+    description: "Claude Code plugins for agent skills, automation, and development workflows."
     topics:
-      - ai-tools
-      - anthropic
-      - automation
-      - claude
+      - ai-agents
       - claude-code
       - claude-plugins
+      - automation
       - development-tools
       - hooks
       - marketplace
-      - plugins
-      - validation
-      - webfetch
+      - typescript
     homepage_url: https://docs.jacobpevans.com/ai-development/claude-code-plugins
   gpu-serving-recipes:
     visibility: public
@@ -37,56 +55,76 @@ repos:
   llm-prompt-evals:
     visibility: public
     gitflow: true
-    description: "promptfoo evaluation harness for the dryvist LLM prompt catalog (ai-llm-prompts)"
+    family: ai
+    description: "Evaluation harness for comparing large language model prompts against repeatable test cases."
     topics:
       - promptfoo
-      - llm-evals
+      - llm-evaluation
       - prompt-engineering
-      - litellm
+      - testing
+      - javascript
     homepage_url: https://docs.jacobpevans.com/automation/repos/llm-prompt-evals
   merge-flow-fixture:
     visibility: public
-    description: "Upstream test fixture for the merge queue, lanes and post-merge checks"
+    family: governance
+    description: "Tests merge queues, workflow lanes, and post-merge checks."
     topics:
-      - test-fixture
-      - merge-queue
-      - reusable-workflows
       - github-actions
+      - merge-queue
+      - continuous-integration
+      - testing
+      - workflow-automation
+      - shell
     merge_tier: standard
   merge-flow-fixture-consumer:
     visibility: public
-    description: "Consumer test fixture for commit pins and cross-repository topic branches"
+    family: governance
+    description: "Tests commit pins and topic branch use across repositories."
     topics:
-      - test-fixture
-      - reusable-workflows
-      - dependency-pinning
       - github-actions
+      - integration-testing
+      - commit-pinning
+      - opentofu
+      - nix-flakes
+      - ansible
     merge_tier: standard
   mlx-benchmarks:
     visibility: public
     gitflow: false
-    description: "Benchmark harness for MLX and local LLMs on Apple Silicon (results: hf.co/datasets/JacobPEvans/mlx-benchmarks)"
+    family: mlx
+    description: "Reproducible benchmarks for MLX and locally hosted language models on Apple Silicon."
     topics:
       - mlx
+      - machine-learning
+      - llm
+      - benchmarking
       - apple-silicon
-      - llm-benchmarks
-      - lm-evaluation-harness
-      - huggingface-datasets
+      - python
+      - performance
     homepage_url: https://docs.jacobpevans.com/tools/mlx-benchmarks
   pr-automation-fixture:
     visibility: public
-    description: "Test fixture for pull request automation"
+    family: governance
+    description: "A test fixture for pull request automation."
     topics:
-      - test-fixture
-      - github-rulesets
-      - pull-requests
       - github-actions
+      - automation
+      - testing
+      - ci
+      - pull-requests
+      - workflow-automation
     allow_update_branch: true
   tau2-bench:
     visibility: public
     fork_of: sierra-research/tau2-bench
-    description: "Fork of tau2-bench with CLI flags to pin every model role"
-    topics: [benchmark, llm-evaluation]
+    family: ai
+    description: "tau2-bench fork: adds CLI flags for pinning every model role."
+    topics:
+      - benchmark
+      - llm-evaluation
+      - llm
+      - ai-agents
+      - python
   tf-homelab-llms:
     visibility: public
     description: "OpenTofu definitions for LLM serving guests"
