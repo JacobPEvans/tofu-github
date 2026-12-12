@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.133.1](https://github.com/JacobPEvans/tofu-github/compare/v1.133.0...v1.133.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **jpe-ansible:** Hermes collection description and Homebox collection metadata ([#760](https://github.com/JacobPEvans/tofu-github/issues/760)) ([a468b2b](https://github.com/JacobPEvans/tofu-github/commit/a468b2bedbba709da81312c19244f0f10224a210))
+
 ## [1.133.0](https://github.com/JacobPEvans/tofu-github/compare/v1.132.0...v1.133.0) (2026-12-12)
 
 
