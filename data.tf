@@ -73,6 +73,18 @@ data "github_repository" "enumerated" {
   name     = each.value
 }
 
+# Check only configured collection repos that were previously marked git-flow.
+# Existing develop branches stay under their current create-only resource; a
+# missing branch is not added to that resource's for_each.
+data "github_repository_branches" "collection_rules" {
+  for_each = toset([
+    for name in local.collection_rule_repos : name
+    if try(local.managed_repos[name].gitflow, false) && contains(keys(data.github_repository.enumerated), name)
+  ])
+
+  repository = each.value
+}
+
 # The canonical label set, read at plan time from its central home so this
 # config carries no copy of it. labels.tf applies it to every
 # enumerated repo.

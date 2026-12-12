@@ -151,6 +151,15 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
+      local.pr_reconcile_config.sweep_repository == ".github-ai" &&
+      length(github_actions_variable.pr_reconcile_owners) == 1 &&
+      github_actions_variable.pr_reconcile_owners[0].repository == local.pr_reconcile_config.sweep_repository
+    )
+    error_message = "The PR Reconcile owners variable must target the owner's sweep repository."
+  }
+
+  assert {
+    condition = (
       tolist(github_organization_ruleset.required_signatures.conditions[0].ref_name[0].include) == tolist(["~ALL"]) &&
       tolist(github_organization_ruleset.required_signatures.conditions[0].ref_name[0].exclude) == tolist(["~DEFAULT_BRANCH", "refs/heads/main", "refs/heads/develop"]) &&
       alltrue([
@@ -235,8 +244,11 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = keys(local.repos) == ["azure-pipelines-splunk-apps", "glance-homelab-pages", "prometheus-sql-exporter-collectors", "splunk-homelab-alerts", "splunk-homelab-dashboards", "splunk-homelab-indexes", "splunk-homelab-wall", "tofu-github"] && length(local.ruleset_imports) == 0
-    error_message = "Repo data must come only from the owner's repos.yml, and org-specific imports must be skipped."
+    condition = (
+      keys(local.repos) == keys(local.repos_config.repos) &&
+      length(local.ruleset_imports) == 0
+    )
+    error_message = "Repo data must come only from the selected owner's repos.yml, and org-specific imports must be skipped."
   }
 
   assert {
@@ -275,13 +287,19 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
-      length(local.managed_repos) == 12 &&
+      alltrue([
+        for name in setunion(
+          toset([".github", ".github-private", ".agents"]),
+          toset(keys(data.github_repository.enumerated)),
+          toset(keys(local.repos_config.repos)),
+        ) : contains(keys(local.managed_repos), name)
+      ]) &&
       local.managed_repos[".github"].visibility == "public" &&
       local.managed_repos[".github-private"].visibility == "private" &&
       local.managed_repos[".github-private"].description == "Members-only org profile and index" &&
       !try(local.managed_repos[".github-private"].archived, false) &&
       local.managed_repos[".agents"].visibility == "public" &&
-      local.managed_repos[".agents"].description == "Organization-wide agent skills" &&
+      local.managed_repos[".agents"].description == local.repos_config.repos[".agents"].description &&
       !try(local.managed_repos[".agents"].archived, false) &&
       local.managed_repos["sample"].visibility == "public"
     )
@@ -289,7 +307,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(module.repo_settings) == 12
+    condition     = toset(keys(module.repo_settings)) == toset(keys(local.managed_repos))
     error_message = "Every managed repository must receive the shared repository settings module."
   }
 
@@ -298,12 +316,16 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
       github_organization_custom_properties.family.required == false &&
       github_organization_custom_properties.family.default_value == null &&
       toset(github_organization_custom_properties.family.allowed_values) == toset(local.family_values) &&
-      length(github_repository_custom_property.family) == 0 &&
+      toset(keys(github_repository_custom_property.family)) == toset(keys(local.family_repo_values)) &&
+      alltrue([
+        for name, family in local.family_repo_values :
+        github_repository_custom_property.family[name].property_value == toset([family])
+      ]) &&
       github_repository_custom_property.gitflow[".github-private"].property_value == toset(["false"]) &&
       github_repository_custom_property.gitflow[".agents"].property_value == toset(["false"]) &&
       github_repository_custom_property.ci_gate[".github-private"].property_value == toset(["false"])
     )
-    error_message = "Family must remain optional and unset until configured, while existing repo properties cover the private profile repo."
+    error_message = "Family remains optional, and configured repository families match the selected owner config."
   }
 
   assert {
