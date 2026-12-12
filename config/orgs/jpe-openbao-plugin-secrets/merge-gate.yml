@@ -7,3 +7,4 @@ merge_gate:
       context: "gate / Merge Gate"
       repos:
         - .github
+        - openbao-plugin-secrets-proxmox
