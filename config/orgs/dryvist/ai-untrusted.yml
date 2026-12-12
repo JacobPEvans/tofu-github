@@ -1,7 +1,6 @@
-# Repositories reachable by lower-trust AI sandbox agents. all_public opts in
-# every public, unarchived repository; listed repositories are added to that
-# set. Private repositories never qualify. Opted-in repositories must contain
+# Managed public, unarchived repositories are reachable by lower-trust AI
+# sandbox agents by default. Set all_public: false to select only listed repos;
+# exclude removes names from either selection. Opted-in repositories contain
 # no secrets.
 all_public: true
-repos:
-  - nix-agent-sandbox
+repos: []

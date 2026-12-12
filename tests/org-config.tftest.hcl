@@ -12,6 +12,7 @@ mock_provider "github" {
       repo_id        = 1
       topics         = []
       visibility     = "public"
+      archived       = false
     }
   }
 
@@ -1515,5 +1516,143 @@ run "repos_yml_homepage_url_reaches_repository_settings" {
   assert {
     condition     = module.repo_settings["sample"].homepage_url == "https://example.com/fixture"
     error_message = "A repos.yml homepage_url must reach the repository's homepage_url."
+  }
+}
+
+run "ai_untrusted_defaults_missing_config_to_public_unarchived" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-unconfigured-test"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["public-sample"]
+    }
+  }
+
+  assert {
+    condition     = contains(keys(github_repository_custom_property.ai_untrusted_ok), "public-sample")
+    error_message = "A missing AI-untrusted config defaults to all managed public repositories."
+  }
+}
+
+run "ai_untrusted_false_selects_only_the_synthetic_listed_repository" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-untrusted-optout"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["public-sample", "other-public"]
+    }
+  }
+
+  assert {
+    condition = (
+      toset(keys(github_repository_custom_property.ai_untrusted_ok)) == toset(["public-sample"])
+    )
+    error_message = "all_public false opts only listed public repositories into lower-trust AI sandbox access."
+  }
+}
+
+run "ai_untrusted_never_selects_a_named_private_repository" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-untrusted-safety"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["private-sample"]
+    }
+  }
+
+  override_data {
+    target = data.github_repository.enumerated
+    values = {
+      visibility = "private"
+      archived   = false
+    }
+  }
+
+  assert {
+    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "private-sample")
+    error_message = "A named repository receives the property only while its live visibility is public."
+  }
+}
+
+run "ai_untrusted_never_selects_a_named_archived_repository" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-untrusted-safety"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["archived-sample"]
+    }
+  }
+
+  override_data {
+    target = data.github_repository.enumerated
+    values = {
+      visibility = "public"
+      archived   = true
+    }
+  }
+
+  assert {
+    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "archived-sample")
+    error_message = "A named repository receives the property only while it is unarchived."
+  }
+}
+
+run "ai_untrusted_exclude_removes_a_public_repository" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["sample", "other-public"]
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = []
+    }
+  }
+
+  assert {
+    condition = (
+      !contains(keys(github_repository_custom_property.ai_untrusted_ok), "sample") &&
+      contains(keys(github_repository_custom_property.ai_untrusted_ok), "other-public")
+    )
+    error_message = "The exclude list removes a public repository from the all-public selection."
   }
 }

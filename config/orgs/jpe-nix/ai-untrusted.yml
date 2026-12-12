@@ -1,8 +1,6 @@
-# Repositories reachable by lower-trust AI sandbox agents. Private repositories never qualify.
-# Opted-in repositories must contain no secrets.
-repos:
-  - nix-ai
-  - nix-herdr
-  - nix-openwhispr
-  - nix-sheprd
-  - jpe-nix-inputs-pins
+# Managed public, unarchived repositories are reachable by lower-trust AI
+# sandbox agents by default. Set all_public: false to select only listed repos;
+# exclude removes names from either selection. Opted-in repositories contain
+# no secrets.
+all_public: true
+repos: []

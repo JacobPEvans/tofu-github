@@ -5,11 +5,6 @@ data "github_repositories" "org" {
   query = "org:${local.org} fork:true archived:false"
 }
 
-# Public unarchived repos, read only when ai-untrusted.yml opts every public repo in.
-data "github_repositories" "public" {
-  count = try(local.ai_untrusted_config.all_public, false) ? 1 : 0
-  query = "org:${local.org} is:public fork:true archived:false"
-}
 
 # Private repo metadata is read only for orgs whose merge-gate config requires
 # it or that opt in with private-overrides.yml; an opted-in org reads its own document.
