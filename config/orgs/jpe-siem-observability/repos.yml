@@ -27,3 +27,13 @@ repos:
       - homelab
       - metrics
     visibility: public
+  grafana-dashboards:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Grafana-native dashboard JSON for the homelab Grafana stack"
+    topics:
+      - dashboards
+      - grafana
+      - homelab
+      - observability

@@ -106,3 +106,12 @@ repos:
       - splunk-app
       - community
     visibility: public
+  splunk-acs-config:
+    visibility: public
+    gitflow: false
+    family: cloud
+    description: "Pull, document, compare and push Splunk Cloud ACS settings (indexes, HEC tokens, allowlists, roles) as JSON files"
+    topics:
+      - azure-pipelines
+      - splunk
+      - splunk-cloud

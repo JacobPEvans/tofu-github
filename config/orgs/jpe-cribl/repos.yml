@@ -213,3 +213,87 @@ repos:
       - cribl-stream
       - ubiquiti
     archived: true
+  cc-stream-secret-redaction-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Stream pack that masks credential patterns out of events, attached as a destination post-processing pipeline"
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - data-masking
+      - log-management
+      - observability
+      - redaction
+      - security
+  cc-edge-macos-unified-logs-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS unified log processing"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-power-thermal-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS power, wired memory and thermal metrics"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-mlx-serving-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: local MLX model serving logs and metrics"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - mlx
+  cc-edge-macos-diagnostic-reports-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS crash, hang and diagnostic reports"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-ws-monitor-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS window-server stall monitor samples and captures"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-firewall-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS firewall logs"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+  cc-edge-macos-process-telemetry-io:
+    visibility: public
+    gitflow: false
+    family: cribl
+    description: "Cribl Edge pack: macOS process lifecycle and per-process telemetry"
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
