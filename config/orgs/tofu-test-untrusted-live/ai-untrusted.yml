@@ -1,0 +1,5 @@
+# Test fixture for the live-enumeration-only ai-untrusted selection.
+all_public: false
+repos:
+  - missing-sample
+  - live-archived-sample

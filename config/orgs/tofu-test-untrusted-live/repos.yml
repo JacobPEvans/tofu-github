@@ -1,0 +1,12 @@
+# Test fixture for tests/org-config.tftest.hcl; not a managed organization.
+# Both entries declare visibility public and deliberately OMIT archived, so
+# selection must be decided by live data, never by these entries.
+repos:
+  missing-sample:
+    visibility: public
+    description: "Declared public but absent from the live enumeration"
+    topics: []
+  live-archived-sample:
+    visibility: public
+    description: "Present in the live enumeration but live-archived"
+    topics: []
