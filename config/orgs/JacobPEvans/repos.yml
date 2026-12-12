@@ -152,7 +152,7 @@ repos:
     visibility: public
     gitflow: false
     family: governance
-    description: "Enterprise-central AI workflows: PR-Agent review and agent automation"
+    description: "Reusable GitHub Actions workflows for AI pull request review and agent automation"
     topics:
       - ai
       - github-actions
