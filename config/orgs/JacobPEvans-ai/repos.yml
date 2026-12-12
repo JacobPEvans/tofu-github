@@ -129,3 +129,36 @@ repos:
     visibility: public
     description: "OpenTofu definitions for LLM serving guests"
     topics: [llm, opentofu, proxmox]
+  ai-assistant-instructions:
+    visibility: public
+    gitflow: true
+    family: ai
+    description: "Vendor-agnostic instructions and commands for consistent AI-assisted development across coding agents"
+    topics:
+      - agent-framework
+      - ai
+      - ai-orchestration
+      - claude-code
+      - claude-marketplace
+      - claude-skills
+      - development-tools
+      - gemini
+      - slash-commands
+      - workflow-automation
+  ai-cli-permissions:
+    visibility: public
+    gitflow: false
+    family: ai
+    description: "Tool-agnostic command permission policy for AI coding CLIs — one dataset, JSON Schema validated, rendered per tool"
+    topics:
+      - ai
+      - ai-agents
+      - ai-tools
+      - claude-code
+      - cli
+      - gemini-cli
+      - json-schema
+      - llm
+      - permissions
+      - policy-as-code
+      - security
