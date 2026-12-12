@@ -168,3 +168,25 @@ repos:
       - terraform
       - terraform-module
       - unifi
+  tf-terrakube:
+    visibility: public
+    gitflow: false
+    family: governance
+    description: "OpenTofu-managed Terrakube organization and workspace governance."
+    topics:
+      - infrastructure-as-code
+      - opentofu
+      - terraform
+      - terrakube
+      - workspace-management
+  tf-slack-apps:
+    visibility: public
+    gitflow: false
+    family: governance
+    description: "OpenTofu-managed Slack app manifests and configuration."
+    topics:
+      - infrastructure-as-code
+      - opentofu
+      - slack
+      - slack-apps
+      - terraform

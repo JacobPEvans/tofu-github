@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.136.0](https://github.com/JacobPEvans/tofu-github/compare/v1.135.0...v1.136.0) (2026-12-12)
+
+
+### Features
+
+* **repos:** declare tf-terrakube and tf-slack-apps in jpe-opentofu ([#770](https://github.com/JacobPEvans/tofu-github/issues/770)) ([abdf642](https://github.com/JacobPEvans/tofu-github/commit/abdf642c38b6d429046df452cf6fe400158d0c4c))
+
 ## [1.135.0](https://github.com/JacobPEvans/tofu-github/compare/v1.134.0...v1.135.0) (2026-12-12)
 
 
