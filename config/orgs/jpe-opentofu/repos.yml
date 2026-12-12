@@ -26,7 +26,7 @@ repos:
     visibility: public
     gitflow: false
     family: cloud
-    description: "Terraform IaC deploying jacobpevans.com static website to AWS. Provisions S3 (hosting), CloudFront (CDN), Route 53 (DNS), ACM SSL/TLS certificates for HTTPS security. Encrypted S3 backend state management. Uses community Terraform modules."
+    description: "Deploys the personal static website to AWS (S3, CloudFront, Route 53, ACM) with OpenTofu"
     topics:
       - acm
       - aws
