@@ -138,7 +138,7 @@ repos:
     visibility: public
     gitflow: false
     family: docs
-    description: "Source for the docs.jacobpevans.com documentation site — Mintlify, MDX + docs.json, portable to any MDX-aware generator"
+    description: "Source for the documentation site: Mintlify, MDX and docs.json, portable to any MDX-aware generator"
     topics:
       - docs
       - docs-as-code

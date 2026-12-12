@@ -133,7 +133,7 @@ repos:
     visibility: public
     gitflow: true
     family: ai
-    description: "A comprehensive, vendor-agnostic framework for consistent AI-assisted development workflows - standardized instructions and commands that work seamlessly across Claude, Gemini, Copilot, and local AI models. See also: https://github.com/JacobPEvans/claude-code-plugins"
+    description: "Vendor-agnostic instructions and commands for consistent AI-assisted development across coding agents"
     topics:
       - agent-framework
       - ai
