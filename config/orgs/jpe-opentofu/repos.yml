@@ -1,0 +1,170 @@
+# Per-repo overrides for jpe-opentofu repositories managed by tofu-github.
+repos:
+  .agents:
+    description: "Agent skills and plugins for OpenTofu infrastructure projects."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - opentofu
+      - markdown
+    visibility: public
+
+  .github:
+    description: "Organization profile and community defaults for OpenTofu infrastructure projects."
+    family: profile
+    gitflow: false
+    topics:
+      - opentofu
+      - community-health-files
+      - organization-defaults
+      - infrastructure-as-code
+      - open-source
+    visibility: public
+  tofu-static-website:
+    visibility: public
+    gitflow: false
+    family: cloud
+    description: "Deploys the personal static website to AWS (S3, CloudFront, Route 53, ACM) with OpenTofu"
+    topics:
+      - acm
+      - aws
+      - cdn
+      - cloudfront
+      - dns
+      - iac
+      - infrastructure-as-code
+      - personal-website
+      - route53
+      - s3
+      - ssl
+      - state-management
+      - static-website
+      - terraform
+      - terraform-modules
+  tofu-aws-static-website:
+    visibility: public
+    gitflow: false
+    family: cloud
+    description: "Terraform module automating secure static website deployment on AWS via CloudFront, S3, ACM, Route53. Supports basic sites, SPAs with 404-to-index routing, domain redirects. Enforces AWS security (AES256 encryption, TLS 1.2+, versioning, logging). Includes LocalStack integration for local testing and Terratest integration tests."
+    topics:
+      - acm
+      - aws
+      - cdn
+      - ci-cd
+      - cloudfront
+      - devops
+      - infrastructure-as-code
+      - localstack
+      - route53
+      - s3
+      - security
+      - spa
+      - ssl
+      - static-website
+      - terraform
+      - terraform-module
+      - terratest
+      - testing
+  tf-proxmox-modules:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu modules for the Proxmox state units (policy wrappers over bpg/proxmox)"
+    topics:
+      - homelab
+      - opentofu
+      - proxmox
+      - terrakube
+  tf-proxmox-infrastructure:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu state unit for a group of Proxmox guests"
+    topics:
+      - homelab
+      - opentofu
+      - proxmox
+      - terrakube
+  tf-proxmox-ai:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu state unit for a group of Proxmox guests"
+    topics:
+      - homelab
+      - opentofu
+      - proxmox
+      - terrakube
+  tf-proxmox-media:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu state unit for a group of Proxmox guests"
+    topics:
+      - homelab
+      - opentofu
+      - proxmox
+      - terrakube
+  tf-proxmox-logging:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu state unit for a group of Proxmox guests"
+    topics:
+      - homelab
+      - opentofu
+      - proxmox
+      - terrakube
+  tf-servarr:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu configuration for the servarr apps (devopsarr providers)"
+    topics:
+      - homelab
+      - opentofu
+      - terrakube
+  tf-aws-infra:
+    visibility: public
+    gitflow: false
+    family: cloud
+    description: "OpenTofu AWS support resources (S3, Route 53, IAM)"
+    topics:
+      - homelab
+      - opentofu
+      - terrakube
+  terraform-proxmox-pool:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu/Terraform module that manages Proxmox VE resource pools (bpg/proxmox provider)"
+    topics:
+      - bpg-proxmox
+      - opentofu
+      - proxmox
+      - terraform
+      - terraform-module
+  terraform-github-enterprise-runner-groups:
+    visibility: public
+    gitflow: false
+    family: governance
+    description: "OpenTofu/Terraform module that manages GitHub Enterprise Actions runner groups"
+    topics:
+      - github
+      - github-actions
+      - opentofu
+      - terraform
+      - terraform-module
+  terraform-unifi-network-config:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu/Terraform modules that manage UniFi Network configuration: networks, firewall, WLAN, VPN, DNS and more"
+    topics:
+      - networking
+      - opentofu
+      - terraform
+      - terraform-module
+      - unifi

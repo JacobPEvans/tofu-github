@@ -1,12 +1,35 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
+  .agents:
+    description: "Shared agent skills and reusable guidance for secrets-management projects."
+    family: profile
+    gitflow: false
+    topics:
+      - agent-skills
+      - ai-agents
+      - openbao
+      - secrets-management
+      - automation
+    visibility: public
+  .github:
+    description: "Organization profile and community defaults for secrets management integrations."
+    family: profile
+    gitflow: false
+    topics:
+      - community-health-files
+      - organization-defaults
+      - secrets-management
+      - openbao
+      - github
+    visibility: public
   openbao-plugin-secrets-openrouter:
     visibility: public
     gitflow: false
-    description: "OpenBao secrets engine plugin that provisions and manages OpenRouter API credentials"
+    description: "An OpenBao plugin for managing OpenRouter credentials."
+    family: cloud
     topics:
       - openbao
       - openbao-plugin
-      - secrets-engine
       - openrouter
-      - api-keys
+      - secrets-management
+      - vault-plugin
