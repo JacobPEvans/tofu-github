@@ -8,19 +8,25 @@ resource "github_organization_custom_properties" "ai_untrusted_ok" {
   values_editable_by = "org_actors"
 }
 
-# all_public defaults to true and selects every managed public, unarchived repo.
-# repos adds named repositories when all_public is false; exclude removes names
-# from either selection. Live metadata governs discovered repositories, and
-# repos.yml supplies metadata for archived and not-yet-created repositories.
+# all_public defaults to true and selects every managed repository the live
+# org enumeration returns. repos adds named repositories when all_public is
+# false; exclude removes names from either selection. Only live data selects:
+# a repository must be present in data.github_repository.enumerated (the
+# archived:false org search) with LIVE visibility public and LIVE archived
+# false. repos.yml is never a fallback for visibility or archived state, so
+# archived repositories — absent from that enumeration — and declared
+# repositories that do not exist yet are never selected. A repository an apply
+# creates gets its property on the next apply, once the enumeration returns it.
 locals {
   ai_untrusted_ok_repos = toset([
-    for name, cfg in local.managed_repos : name
+    for name, live in data.github_repository.enumerated : name
     if(
       try(local.ai_untrusted_config.all_public, true) ||
       contains(try(local.ai_untrusted_config.repos, []), name)
     ) &&
-    try(data.github_repository.enumerated[name].visibility, cfg.visibility) == "public" &&
-    !try(data.github_repository.enumerated[name].archived, try(cfg.archived, false)) &&
+    contains(keys(local.managed_repos), name) &&
+    live.visibility == "public" &&
+    !live.archived &&
     !contains(try(local.ai_untrusted_config.exclude, []), name)
   ])
 }
