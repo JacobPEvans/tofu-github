@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.145.0](https://github.com/JacobPEvans/tofu-github/compare/v1.144.0...v1.145.0) (2026-12-13)
+
+
+### Features
+
+* **jpe-opentofu:** declare tf-cloudflare as a public state stack ([#802](https://github.com/JacobPEvans/tofu-github/issues/802)) ([6d69c16](https://github.com/JacobPEvans/tofu-github/commit/6d69c167308b2380f68a87d3ba2b5dd014aeeea8))
+
 ## [1.144.0](https://github.com/JacobPEvans/tofu-github/compare/v1.143.0...v1.144.0) (2026-12-13)
 
 
