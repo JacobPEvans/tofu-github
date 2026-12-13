@@ -77,6 +77,17 @@ repos:
       - ai-agents
       - hermes
       - network-security
+  ansible-collection-home-assistant:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection that deploys Home Assistant Container and its companion services"
+    topics:
+      - ansible
+      - ansible-collection
+      - home-assistant
+      - homelab
+      - smart-home
   ansible-collection-homebox:
     visibility: public
     gitflow: false
