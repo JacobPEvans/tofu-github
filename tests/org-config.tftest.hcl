@@ -484,6 +484,106 @@ run "required_workflow_gates_follow_the_owner_config" {
   }
 }
 
+run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
+  command = plan
+
+  variables {
+    github_owner              = "jpe-ansible"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["ansible-ai-agents", "legacy"]
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["ansible-ai-agents", "legacy"]
+    }
+  }
+
+  override_data {
+    target = data.github_repository.enumerated
+    values = {
+      default_branch = "develop"
+      visibility     = "public"
+    }
+  }
+
+  assert {
+    condition = (
+      local.trunk_based_config.enabled &&
+      length(local.gitflow_repos) == 0 &&
+      toset(keys(github_repository_custom_property.gitflow)) == toset(["ansible-ai-agents", "legacy"]) &&
+      alltrue([
+        for property in values(github_repository_custom_property.gitflow) : property.property_value == toset(["false"])
+      ]) &&
+      alltrue([
+        for name in ["ansible-ai-agents", "legacy"] : github_branch_default.develop[name].branch == "main"
+      ]) &&
+      alltrue([
+        for name in ["ansible-ai-agents", "legacy"] : github_branch.develop[name].branch == "develop"
+      ])
+    )
+    error_message = "The owner trunk setting must clear gitflow on every adopted repository, make main the default, and preserve existing develop refs."
+  }
+
+  assert {
+    condition = (
+      length(github_organization_ruleset.main_source_gate) == 0 &&
+      length(github_organization_ruleset.disclosure_gate) == 1 &&
+      github_organization_ruleset.disclosure_gate[0].enforcement == "active" &&
+      one(github_organization_ruleset.disclosure_gate[0].rules[0].required_workflows[0].required_workflow).path == ".github/workflows/disclosure-gate.yml" &&
+      one(github_organization_ruleset.disclosure_gate[0].rules[0].required_workflows[0].required_workflow).ref == "refs/heads/main"
+    )
+    error_message = "jpe-ansible must disable its source gate while retaining the active disclosure gate on main."
+  }
+
+  assert {
+    condition = (
+      jsondecode(restapi_object.org_branch_protection.data).enforcement == "active" &&
+      tolist(jsondecode(restapi_object.org_branch_protection.data).conditions.ref_name.include) == tolist(["~DEFAULT_BRANCH"]) &&
+      length(jsondecode(restapi_object.org_branch_protection.data).conditions.repository_property.exclude) == 0 &&
+      length([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_signatures"]) == 1 &&
+      length([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_linear_history"]) == 1 &&
+      length([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "deletion"]) == 1 &&
+      length([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "non_fast_forward"]) == 1
+    )
+    error_message = "The jpe-ansible default-branch ruleset must actively require signatures and linear history and block deletion and force pushes."
+  }
+
+  assert {
+    condition = (
+      one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "pull_request"]).parameters.required_review_thread_resolution &&
+      tolist(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "pull_request"]).parameters.allowed_merge_methods) == tolist(["squash"]) &&
+      one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.strict_required_status_checks_policy &&
+      one(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.required_status_checks).context == "gate / Merge Gate" &&
+      one(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.required_status_checks).integration_id == one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id
+    )
+    error_message = "The jpe-ansible default-branch ruleset must require PRs with thread resolution, squash only, and the strict gate / Merge Gate check."
+  }
+
+  assert {
+    condition = (
+      length(jsondecode(restapi_object.org_branch_protection.data).bypass_actors) == 1 &&
+      jsondecode(restapi_object.org_branch_protection.data).bypass_actors[0].actor_type == "OrganizationAdmin" &&
+      jsondecode(restapi_object.org_branch_protection.data).bypass_actors[0].actor_id == null &&
+      jsondecode(restapi_object.org_branch_protection.data).bypass_actors[0].bypass_mode == "pull_request" &&
+      length([
+        for actor in jsondecode(restapi_object.org_branch_protection.data).bypass_actors : actor
+        if actor.actor_type == "Integration"
+      ]) == 0
+    )
+    error_message = "The jpe-ansible default-branch ruleset may include only the human OrganizationAdmin pull-request bypass."
+  }
+}
+
 run "derives_ci_gate_property_from_default_branch_workflow_call" {
   command = plan
 

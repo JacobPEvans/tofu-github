@@ -1,24 +1,39 @@
 # Git-flow pilot wiring.
 #
-# A repo is git-flow when its live default branch is develop, or when its
-# selected per-org repos.yml entry sets `gitflow: true` (which wins wholesale;
-# see repos.tf). Collection rules override that legacy flag for branch policy
-# and default-branch selection, while already-existing develop refs remain
-# managed without creating new ones.
+# A repo is git-flow when its selected per-org repos.yml entry sets
+# `gitflow: true`, or when its live default branch is develop. An owner-level
+# trunk-based setting overrides both signals. Collection rules override the
+# legacy flag for branch policy and default-branch selection.
 locals {
-  # Collection rules take precedence over legacy per-repo gitflow flags. Keep
-  # already-existing develop refs managed below, but do not create new ones or
-  # make them the default branch.
-  gitflow_repos = [
+  # Collection rules take precedence over legacy per-repo gitflow flags.
+  configured_gitflow_repos = [
     for name, cfg in local.managed_repos : name
     if try(cfg.gitflow, false) && !contains(local.collection_rule_repos, name)
   ]
+  # A trunk-based owner clears the gitflow policy signal, but the branch
+  # resource keeps its pre-migration key set so managed develop refs are not
+  # removed from state when the owner changes its default-branch policy.
+  gitflow_repos = local.trunk_based_config.enabled ? [] : local.configured_gitflow_repos
   collection_existing_develop_repos = toset([
     for name, branches in data.github_repository_branches.collection_rules : name
     if contains(branches.branches[*].name, "develop")
   ])
-  gitflow_branch_repos  = toset(concat(local.gitflow_repos, tolist(local.collection_existing_develop_repos)))
+  gitflow_branch_repos  = toset(concat(local.configured_gitflow_repos, tolist(local.collection_existing_develop_repos)))
   gitflow_default_repos = toset(concat(local.gitflow_repos, tolist(local.collection_rule_repos)))
+  trunk_based_default_repos = toset(concat(
+    [
+      for name, repo in data.github_repository.enumerated : name
+      if repo.default_branch != "main"
+    ],
+    [
+      for name in local.configured_gitflow_repos : name
+      if contains(keys(data.github_repository.enumerated), name)
+    ],
+    [
+      for name in local.collection_rule_repos : name
+      if !try(local.managed_repos[name].archived, false)
+    ],
+  ))
   main_from_renovate_repos = [
     for name, cfg in local.managed_repos : name
     if try(cfg.main_from_renovate_preset, false) && try(cfg.visibility, "") == "public"
@@ -98,18 +113,15 @@ import {
   id = "${each.key}:develop"
 }
 
-# Make develop the default branch on git-flow repos: new clones and new PRs
-# target the integration branch, while main is reserved for releases. The
-# reference to github_branch.develop makes this depend on the branch existing
-# first. Switching the default is what makes the org ~DEFAULT_BRANCH rulesets
-# follow develop — which is exactly why rulesets.tf excludes git-flow repos from
-# the standard default-branch rulesets and binds develop-specific rules by
-# literal ref instead.
+# Keep the resource address while selecting each repository's required default:
+# develop for git-flow, main for collection and trunk-based repositories.
 resource "github_branch_default" "develop" {
-  for_each = local.gitflow_default_repos
+  for_each = local.trunk_based_config.enabled ? local.trunk_based_default_repos : local.gitflow_default_repos
 
   repository = each.value
-  branch     = contains(local.collection_rule_repos, each.key) ? "main" : github_branch.develop[each.key].branch
+  branch = local.trunk_based_config.enabled ? "main" : (
+    contains(local.collection_rule_repos, each.key) ? "main" : github_branch.develop[each.key].branch
+  )
 }
 
 # Adopt a default branch that is already develop, from the same live-org set
@@ -127,7 +139,7 @@ import {
 # Preserve the default-branch resource address while moving collection repos
 # from the old develop default to main.
 import {
-  for_each = toset([
+  for_each = local.trunk_based_config.enabled ? toset([]) : toset([
     for name in local.collection_rule_repos : name
     if try(data.github_repository.enumerated[name].default_branch, "") == "develop"
   ])
