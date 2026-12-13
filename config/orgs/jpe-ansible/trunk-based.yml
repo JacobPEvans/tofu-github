@@ -1,0 +1,3 @@
+# Enforce trunk defaults and protections across every managed repository.
+# This takes precedence over per-repo gitflow values and live default branches.
+enabled: true

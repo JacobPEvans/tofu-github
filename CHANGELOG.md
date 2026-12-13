@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.144.0](https://github.com/JacobPEvans/tofu-github/compare/v1.143.0...v1.144.0) (2026-12-13)
+
+
+### Features
+
+* **jpe-ansible:** trunk-based branches with strict main protection ([#798](https://github.com/JacobPEvans/tofu-github/issues/798)) ([7a11503](https://github.com/JacobPEvans/tofu-github/commit/7a1150363df197d5c090c73c4922d6ef45c87563))
+
 ## [1.143.0](https://github.com/JacobPEvans/tofu-github/compare/v1.142.0...v1.143.0) (2026-12-12)
 
 

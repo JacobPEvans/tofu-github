@@ -3,10 +3,10 @@
 #
 # Reverse-engineered from the pre-Terraform "main" org ruleset plus new
 # directives: Conventional Commits enforcement and PR
-# thread resolution. The shared App can bypass these rules through pull
-# requests, while direct pushes remain subject to the rules. The companion
+# thread resolution. Existing owners use the shared App bypass for PRs;
+# trunk-based owners allow only the human org-admin role. The companion
 # required_signatures_protected_branches rule enforces signatures on protected
-# refs except upstream forks, whose upstream history is unsigned.
+# refs on legacy owners; trunk-based owners require signatures on every default branch.
 # Review-count enforcement lives in org_review_gate so its actors do not
 # change the rules in this ruleset.
 #
@@ -37,21 +37,17 @@ resource "restapi_object" "org_branch_protection" {
     name          = "org-branch-protection"
     target        = "branch"
     enforcement   = var.org_branch_protection_enforcement
-    bypass_actors = local.protected_signature_bypass_actors
+    bypass_actors = local.trunk_based_config.enabled ? local.trunk_based_bypass_actors : local.protected_signature_bypass_actors
     conditions = {
       ref_name = {
         include = ["~DEFAULT_BRANCH"]
         exclude = []
       }
-      # Git-flow repos are excluded: their default branch is develop. Their main and
-      # develop protection comes from the org-gitflow-* rulesets below instead.
-      # Upstream forks are excluded from this combined quality ruleset because
-      # their commit subjects do not follow the org's format. They are also
-      # excluded from protected-ref signature enforcement; upstream-forks.tf
-      # supplies their default-branch protections instead.
+      # Legacy owners exclude git-flow and upstream-fork repos. A trunk-based
+      # owner has no exclusions, so this ruleset covers every repository.
       repository_property = {
         include = []
-        exclude = [
+        exclude = local.trunk_based_config.enabled ? [] : [
           {
             name            = "gitflow"
             property_values = ["true"]
@@ -65,41 +61,68 @@ resource "restapi_object" "org_branch_protection" {
         ]
       }
     }
-    rules = [
-      { type = "required_signatures" },
-      {
-        type = "branch_name_pattern"
-        parameters = {
-          operator = local.branch_protection_defaults.branch_name_operator
-          pattern  = local.branch_protection_defaults.branch_name_pattern
-          negate   = false
-          name     = ""
-        }
-      },
-      {
-        type = "pull_request"
-        parameters = merge(local.pull_request_rule_base, {
-          required_approving_review_count   = 0
-          dismiss_stale_reviews_on_push     = false
-          require_code_owner_review         = false
-          require_last_push_approval        = false
-          required_review_thread_resolution = false
-          allowed_merge_methods             = local.branch_protection_defaults.allowed_merge_methods
-        })
-      },
-      {
-        type = "commit_message_pattern"
-        parameters = {
-          name     = "conventional-commits"
-          operator = "regex"
-          pattern  = local.commit_message_pattern
-          negate   = false
-        }
-      },
-      { type = "deletion" },
-      { type = "non_fast_forward" },
-    ]
+    rules = concat(
+      [
+        { type = "required_signatures" },
+        {
+          type = "branch_name_pattern"
+          parameters = {
+            operator = local.branch_protection_defaults.branch_name_operator
+            pattern  = local.branch_protection_defaults.branch_name_pattern
+            negate   = false
+            name     = ""
+          }
+        },
+        {
+          type = "pull_request"
+          parameters = merge(local.pull_request_rule_base, {
+            required_approving_review_count   = 0
+            dismiss_stale_reviews_on_push     = false
+            require_code_owner_review         = false
+            require_last_push_approval        = false
+            required_review_thread_resolution = local.trunk_based_config.enabled
+            allowed_merge_methods             = local.trunk_based_config.enabled ? ["squash"] : local.branch_protection_defaults.allowed_merge_methods
+          })
+        },
+        {
+          type = "commit_message_pattern"
+          parameters = {
+            name     = "conventional-commits"
+            operator = "regex"
+            pattern  = local.commit_message_pattern
+            negate   = false
+          }
+        },
+        { type = "deletion" },
+        { type = "non_fast_forward" },
+      ],
+      # slice keeps the tuple type in both cases; a conditional against [] cannot unify these object shapes.
+      slice([
+        { type = "required_linear_history" },
+        {
+          type = "required_status_checks"
+          parameters = {
+            do_not_enforce_on_create             = true
+            strict_required_status_checks_policy = true
+            required_status_checks = [{
+              # try(): slice evaluates both items even for orgs without a merge gate; the precondition guards trunk orgs.
+              context = try(local.merge_gate_contexts["gate"].context, null)
+              integration_id = try(one(
+                github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check
+              ).integration_id, null)
+            }]
+          }
+        },
+      ], 0, local.trunk_based_config.enabled ? 2 : 0),
+    )
   })
+
+  lifecycle {
+    precondition {
+      condition     = !local.trunk_based_config.enabled || try(local.merge_gate_contexts["gate"].context, null) == "gate / Merge Gate"
+      error_message = "trunk-based protection requires the configured gate context to be gate / Merge Gate."
+    }
+  }
 
   depends_on = [github_organization_custom_properties.gitflow]
 }
