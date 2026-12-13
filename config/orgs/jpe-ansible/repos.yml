@@ -213,8 +213,10 @@ repos:
       - infrastructure-as-code
       - homelab
       - automation
+  # Archived: empty repository; the Semaphore stack lives in jpe-opentofu/tf-semaphore.
   tofu-semaphore:
     visibility: public
+    archived: true
     description: "OpenTofu for the Semaphore UI object graph: projects, repositories, inventories, environments, templates, schedules and views."
     topics:
       - ansible
