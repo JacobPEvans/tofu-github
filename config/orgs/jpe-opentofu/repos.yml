@@ -22,6 +22,18 @@ repos:
       - infrastructure-as-code
       - open-source
     visibility: public
+  tf-cloudflare:
+    description: "OpenTofu state stack for Cloudflare tunnels, DNS records, Zero Trust Access and WAF rulesets."
+    family: cloud
+    gitflow: false
+    topics:
+      - cloudflare
+      - cloudflare-tunnel
+      - opentofu
+      - zero-trust
+      - infrastructure-as-code
+    visibility: public
+
   tofu-static-website:
     visibility: public
     gitflow: false
