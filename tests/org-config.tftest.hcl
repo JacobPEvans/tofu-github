@@ -1519,8 +1519,8 @@ run "unmanaged_repository_labels_are_not_read" {
   }
 
   assert {
-    condition     = toset(keys(github_issue_label.org)) == toset(["client/bug", "sample/bug"])
-    error_message = "Label resources must stay in the configuration for every enumerated repository."
+    condition     = keys(github_issue_labels.org) == ["sample"]
+    error_message = "A label set must exist for every enumerated repository whose labels are read, and none for unmanaged ones."
   }
 }
 

@@ -5,66 +5,56 @@
 # (data.github_repositories.org), so no repo name is written here and a
 # new repo is covered on the next apply.
 #
-# github_issue_label (not the authoritative github_issue_labels) so labels a
-# repo carries beyond the canonical set are left alone. An existing label with
-# the same name is updated in place.
+# One github_issue_labels per repo, so a plan reads each repo's labels in one
+# list call instead of one call per label. The resource is authoritative, so a
+# repo's set is the canonical labels plus every label the repo already carries
+# that is not canonical, kept with its current color and description.
 locals {
-  labels = yamldecode(data.github_repository_file.labels.content)
-
-  repo_labels = {
-    for pair in setproduct(data.github_repositories.org.names, local.labels) :
-    "${pair[0]}/${pair[1].name}" => {
-      repository  = pair[0]
-      name        = pair[1].name
-      color       = pair[1].color
-      description = pair[1].description
-    }
-  }
-}
-
-resource "github_issue_label" "org" {
-  for_each = local.repo_labels
-
-  repository  = each.value.repository
-  name        = each.value.name
-  color       = each.value.color
-  description = each.value.description
-}
-
-# Carries the state of the earlier per-repo label resource (same
-# "<repo>/<label>" keys) over to the org resource.
-moved {
-  from = github_issue_label.ai
-  to   = github_issue_label.org
+  labels          = yamldecode(data.github_repository_file.labels.content)
+  canonical_names = toset([for l in local.labels : lower(l.name)])
 }
 
 # The labels each repo already carries, read at plan time. A repository named
-# in var.unmanaged_repositories is not read.
+# in var.unmanaged_repositories is not read and gets no label resource.
 data "github_issue_labels" "existing" {
   for_each = setsubtract(data.github_repositories.org.names, var.unmanaged_repositories)
 
   repository = each.key
 }
 
-locals {
-  # Lower-cased: GitHub treats label names case-insensitively.
-  existing_label_names = {
-    for repo, d in data.github_issue_labels.existing :
-    repo => [for l in d.labels : lower(l.name)]
+resource "github_issue_labels" "org" {
+  for_each = data.github_issue_labels.existing
+
+  repository = each.key
+
+  dynamic "label" {
+    for_each = concat(
+      local.labels,
+      [for l in each.value.labels : l if !contains(local.canonical_names, lower(l.name))],
+    )
+    content {
+      name        = label.value.name
+      color       = label.value.color
+      description = label.value.description
+    }
   }
 }
 
-# github_issue_label create does not adopt an existing label (GitHub answers
-# 422 already_exists), so every desired label that already exists is imported
-# instead. Import id format: "<repository>:<name>". An import whose target is
-# already in state is a no-op; missing labels fall through to create. A
-# repository that is not read gets no import.
-import {
-  for_each = {
-    for k, v in local.repo_labels : k => v
-    if contains(lookup(local.existing_label_names, v.repository, []), lower(v.name))
-  }
+# Per-label state from github_issue_label.org leaves state without deleting
+# any live label; github_issue_labels.org adopts the same labels by import.
+removed {
+  from = github_issue_label.org
 
-  to = github_issue_label.org[each.key]
-  id = "${each.value.repository}:${each.value.name}"
+  lifecycle {
+    destroy = false
+  }
+}
+
+# Import id is the repository name. Only a repo that already carries labels has
+# anything to adopt; an import whose target is already in state is a no-op.
+import {
+  for_each = { for repo, d in data.github_issue_labels.existing : repo => d if length(d.labels) > 0 }
+
+  to = github_issue_labels.org[each.key]
+  id = each.key
 }
