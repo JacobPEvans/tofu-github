@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.147.2](https://github.com/JacobPEvans/tofu-github/compare/v1.147.1...v1.147.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **jpe-opentofu:** mark the three archived module repos archived ([#816](https://github.com/JacobPEvans/tofu-github/issues/816)) ([9770114](https://github.com/JacobPEvans/tofu-github/commit/9770114d561feed77f2dbeb7a6a2d8e7b741bd71))
+
 ## [1.147.1](https://github.com/JacobPEvans/tofu-github/compare/v1.147.0...v1.147.1) (2026-12-14)
 
 
