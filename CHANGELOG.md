@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.147.0](https://github.com/JacobPEvans/tofu-github/compare/v1.146.1...v1.147.0) (2026-12-14)
+
+
+### Features
+
+* **jpe-private:** read its own private overrides, keep .github private ([#810](https://github.com/JacobPEvans/tofu-github/issues/810)) ([1cc9a60](https://github.com/JacobPEvans/tofu-github/commit/1cc9a601b78679e4fb66f45fc7e3fa0e93f4670a))
+* **jpe-private:** read the org's own private overrides and keep .github private ([1cc9a60](https://github.com/JacobPEvans/tofu-github/commit/1cc9a601b78679e4fb66f45fc7e3fa0e93f4670a))
+
 ## [1.146.1](https://github.com/JacobPEvans/tofu-github/compare/v1.146.0...v1.146.1) (2026-12-13)
 
 
