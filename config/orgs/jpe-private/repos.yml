@@ -1,5 +1,12 @@
 # Per-repo overrides for jpe-private repositories managed by tofu-github.
 repos:
+  .github:
+    description: "Organization defaults"
+    gitflow: false
+    topics:
+      - community-health-files
+      - organization-defaults
+    visibility: private
   .agents:
     description: "Reusable agent skills with shared instructions for organization projects."
     family: profile
