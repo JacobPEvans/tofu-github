@@ -138,6 +138,16 @@ repos:
       - homelab
       - opentofu
       - terrakube
+  tf-smarthome:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu root for the home-automation guests and their per-guest settings"
+    topics:
+      - homelab
+      - opentofu
+      - terrakube
+      - smart-home
   tf-aws-infra:
     visibility: public
     gitflow: false
