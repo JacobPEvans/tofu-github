@@ -158,6 +158,7 @@ repos:
       - proxmox
       - terraform
       - terraform-module
+    archived: true
   terraform-github-enterprise-runner-groups:
     visibility: public
     gitflow: false
@@ -169,6 +170,7 @@ repos:
       - opentofu
       - terraform
       - terraform-module
+    archived: true
   terraform-unifi-network-config:
     visibility: public
     gitflow: false
@@ -180,6 +182,7 @@ repos:
       - terraform
       - terraform-module
       - unifi
+    archived: true
   tf-terrakube:
     visibility: public
     gitflow: false
