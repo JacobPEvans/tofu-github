@@ -176,6 +176,16 @@ repos:
       - openbao
       - secrets-management
       - jinja2
+  ansible-smarthome:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for the home-automation services, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - home-assistant
+      - smart-home
   ansible-splunk:
     visibility: public
     gitflow: false
