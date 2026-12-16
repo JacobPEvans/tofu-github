@@ -144,6 +144,27 @@ repos:
       - infrastructure-as-code
       - platform-engineering
       - jinja2
+  ansible-collection-twenty:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection that installs and configures Twenty CRM"
+    topics:
+      - ansible
+      - ansible-collection
+      - twenty
+      - crm
+      - homelab
+  ansible-homelab-apps:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab applications, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - self-hosted
+      - automation
   ansible-nautobot:
     visibility: public
     gitflow: true
