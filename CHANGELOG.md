@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.149.0](https://github.com/JacobPEvans/tofu-github/compare/v1.148.0...v1.149.0) (2026-12-16)
+
+
+### Features
+
+* **jpe-cribl:** manage the Dynatrace metrics pack repository ([#825](https://github.com/JacobPEvans/tofu-github/issues/825)) ([cbe8fbf](https://github.com/JacobPEvans/tofu-github/commit/cbe8fbf6a575c72fe9122fc5f84c43c05143053e))
+* **repos:** register application deployment and Twenty collection repositories ([#826](https://github.com/JacobPEvans/tofu-github/issues/826)) ([8b08d98](https://github.com/JacobPEvans/tofu-github/commit/8b08d98b9a9ce647dbbd6a860b7441088c483dde))
+
 ## [1.148.0](https://github.com/JacobPEvans/tofu-github/compare/v1.147.3...v1.148.0) (2026-12-14)
 
 
