@@ -253,6 +253,8 @@ repos:
     visibility: public
     gitflow: false
     family: cribl
+    codeql_languages:
+      - actions
     description: "Cribl Edge pack: macOS power, wired memory and thermal metrics"
     topics:
       - cribl
