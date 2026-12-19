@@ -36,11 +36,12 @@ resource "restapi_object" "codeql" {
   # The API adds languages, schedule, threat_model and timestamps to the response.
   ignore_server_additions = true
 
-  data = jsonencode({
+  # `codeql_languages` in repos.yml pins the analyzed set; default setup never drops a language whose code is gone.
+  data = jsonencode(merge({
     state       = "configured"
     query_suite = "default"
     runner_type = "standard"
-  })
+  }, try({ languages = local.repos[each.value].codeql_languages }, {})))
 }
 
 # Require CodeQL on merge targets only. Default setup scans the default branch
