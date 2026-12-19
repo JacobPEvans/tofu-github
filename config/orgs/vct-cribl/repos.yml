@@ -66,7 +66,7 @@ repos:
       - cribl-edge
       - macos
 
-  visicore-edge-the-mac-pack-gpu-io:
+  cc-edge-the-mac-pack-gpu-io:
     visibility: public
     gitflow: false
     description: "Cribl Edge pack: detailed Apple Silicon GPU and memory metrics for macOS, an extension to The Mac Pack."
