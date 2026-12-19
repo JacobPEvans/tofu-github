@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.152.0](https://github.com/JacobPEvans/tofu-github/compare/v1.151.0...v1.152.0) (2026-12-19)
+
+
+### Features
+
+* **code-scanning:** pin CodeQL to actions on the Power pack repo ([#841](https://github.com/JacobPEvans/tofu-github/issues/841)) ([1801b3b](https://github.com/JacobPEvans/tofu-github/commit/1801b3bc9c28aee7656ab5c42c434b95f6df7a63))
+
 ## [1.151.0](https://github.com/JacobPEvans/tofu-github/compare/v1.150.1...v1.151.0) (2026-12-19)
 
 
