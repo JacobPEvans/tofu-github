@@ -54,3 +54,26 @@ repos:
       - cribl-stream
       - github-copilot
       - rest-collector
+
+  .github-mac:
+    visibility: public
+    gitflow: false
+    description: "Reusable GitHub Actions workflows and scripts for testing Cribl Edge packs on macOS runners."
+    topics:
+      - github-actions
+      - ci-cd
+      - cribl
+      - cribl-edge
+      - macos
+
+  cc-edge-the-mac-pack-gpu-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Edge pack: detailed Apple Silicon GPU and memory metrics for macOS, an extension to The Mac Pack."
+    topics:
+      - cribl
+      - cribl-edge
+      - cribl-pack
+      - macos
+      - apple-silicon
+      - gpu
