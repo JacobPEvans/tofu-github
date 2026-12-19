@@ -162,3 +162,14 @@ repos:
       - permissions
       - policy-as-code
       - security
+  jpe-ai-delegation:
+    visibility: public
+    gitflow: false
+    family: ai
+    description: "Claude Code plugin that places delegated subagent work."
+    topics:
+      - ai-agents
+      - claude-code
+      - claude-plugins
+      - subagents
+      - delegation

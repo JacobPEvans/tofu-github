@@ -8,12 +8,15 @@ collection_rules:
   # A repo leaves this list only when its main branch holds its released content
   # and it reports the required check.
   excluded_repos:
+    - ansible-collection-agent-sandbox
     - ansible-collection-ai-apps
     - ansible-collection-apps
     - ansible-collection-ci
+    - ansible-collection-hatchet
     - ansible-collection-hermes
     - ansible-collection-homebox
     - ansible-collection-llm-router
     - ansible-collection-llm-serving
     - ansible-collection-observability
+    - ansible-collection-openhands
     - ansible-collection-platform

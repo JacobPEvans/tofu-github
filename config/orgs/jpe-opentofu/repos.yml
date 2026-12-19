@@ -148,6 +148,19 @@ repos:
       - opentofu
       - terrakube
       - self-hosted
+  tf-litellm:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu root for LiteLLM router keys, per-key limits and budgets."
+    topics:
+      - homelab
+      - opentofu
+      - litellm
+      - llm
+      - router-keys
+      - rate-limiting
+      - budgets
   tf-smarthome:
     visibility: public
     gitflow: false
