@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.150.1](https://github.com/JacobPEvans/tofu-github/compare/v1.150.0...v1.150.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** remove the push-time PR Reconcile caller the hub sweep replaces ([#833](https://github.com/JacobPEvans/tofu-github/issues/833)) ([b30c88d](https://github.com/JacobPEvans/tofu-github/commit/b30c88d21a109ad90737e45c3f8c0544ab0827d9))
+
 ## [1.150.0](https://github.com/JacobPEvans/tofu-github/compare/v1.149.0...v1.150.0) (2026-12-19)
 
 
