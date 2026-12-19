@@ -223,6 +223,9 @@ repos:
     visibility: public
     gitflow: false
     family: nix
+    codeql_languages:
+      - actions
+      - python
     description: "Nix-built OCI runtime: provides controlled isolation for autonomous coding agents."
     topics:
       - nix
