@@ -7,8 +7,11 @@ output streams back. The provider's GitHub token is minted from OpenBao on
 every run by an `ephemeral` resource in `providers.tf`: it never exists on dev
 machines, in CI config, in any keychain, or in state.
 
-Authentication (zero keychain, zero stored passwords):
-`tofu login "$TF_CLOUD_HOSTNAME"` once per machine (the Terrakube API FQDN
+Authentication (zero keychain, zero stored passwords). Agents never run or
+request a browser `tofu login`: they use the Terrakube team token from the
+secret store, and every plan, apply and state read runs through Terrakube.
+Procedure: the operator's `secrets` skill, section Terrakube (agents).
+Human-only: `tofu login "$TF_CLOUD_HOSTNAME"` once per machine (the Terrakube API FQDN
 comes from the environment — see `versions.tf`; browser → GitHub via dex;
 requires membership in the org's `terrakube-admins` team). Token lands in
 `~/.terraform.d/credentials.tfrc.json`. The `TF_CLOUD_*` coordinates
