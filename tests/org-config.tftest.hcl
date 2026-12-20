@@ -136,8 +136,8 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
     condition = (
       strcontains(file("${path.module}/merge-gate.tf"), "from = github_organization_ruleset.org_merge_gate_strict") &&
       alltrue([
-        for path in fileset(path.module, "*.tf") :
-        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${path}"))) == 0
+        for tf_file in fileset(path.module, "*.tf") :
+        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${tf_file}"))) == 0
       ])
     )
     error_message = "The retired strict merge-gate ruleset must stay in the removed block and out of the planned resources."
@@ -145,8 +145,8 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = alltrue([
-      for path in fileset(path.module, "*.tf") :
-      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${path}"))) == 0
+      for tf_file in fileset(path.module, "*.tf") :
+      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${tf_file}"))) == 0
     ])
     error_message = "The obsolete merge_gate_strict_enforcement variable must not be declared."
   }
