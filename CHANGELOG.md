@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.153.1](https://github.com/JacobPEvans/tofu-github/compare/v1.153.0...v1.153.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **rulesets:** stop requiring branches to be up to date ([#847](https://github.com/JacobPEvans/tofu-github/issues/847)) ([1c70ac8](https://github.com/JacobPEvans/tofu-github/commit/1c70ac83cb58984b0284752a0327446239cade74))
+
 ## [1.153.0](https://github.com/JacobPEvans/tofu-github/compare/v1.152.0...v1.153.0) (2026-12-19)
 
 

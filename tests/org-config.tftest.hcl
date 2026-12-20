@@ -127,6 +127,25 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
+    condition = (
+      strcontains(file("${path.module}/merge-gate.tf"), "from = github_organization_ruleset.org_merge_gate_strict") &&
+      alltrue([
+        for path in fileset(path.module, "*.tf") :
+        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${path}"))) == 0
+      ])
+    )
+    error_message = "The retired strict merge-gate ruleset must stay in the removed block and out of the planned resources."
+  }
+
+  assert {
+    condition = alltrue([
+      for path in fileset(path.module, "*.tf") :
+      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${path}"))) == 0
+    ])
+    error_message = "The obsolete merge_gate_strict_enforcement variable must not be declared."
+  }
+
+  assert {
     condition     = length(github_organization_ruleset.merge_hold) == 0
     error_message = "An owner without merge-hold.yml must not get the merge-hold ruleset."
   }
@@ -562,11 +581,20 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
     condition = (
       one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "pull_request"]).parameters.required_review_thread_resolution &&
       tolist(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "pull_request"]).parameters.allowed_merge_methods) == tolist(["squash"]) &&
-      one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.strict_required_status_checks_policy &&
+      !one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.strict_required_status_checks_policy &&
       one(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.required_status_checks).context == "gate / Merge Gate" &&
       one(one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.required_status_checks).integration_id == one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id
     )
-    error_message = "The jpe-ansible default-branch ruleset must require PRs with thread resolution, squash only, and the strict gate / Merge Gate check."
+    error_message = "The jpe-ansible default-branch ruleset must require PRs with thread resolution, squash only, and a non-strict gate / Merge Gate check."
+  }
+
+  assert {
+    condition = alltrue(concat(
+      [for ruleset in values(github_organization_ruleset.org_merge_gate) : !ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy],
+      [for ruleset in github_organization_ruleset.merge_hold : !ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy],
+      [!one([for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule if rule.type == "required_status_checks"]).parameters.strict_required_status_checks_policy],
+    ))
+    error_message = "No managed required status checks may require branches to be up to date."
   }
 
   assert {
@@ -801,6 +829,17 @@ run "private_merge_gate_repos_share_one_gate" {
     )
     error_message = "OpenBao repo metadata and merge-gate contexts must be merged into org config."
   }
+
+  assert {
+    condition = (
+      length(github_organization_ruleset.org_merge_gate) > 0 &&
+      alltrue([
+        for ruleset in values(github_organization_ruleset.org_merge_gate) :
+        ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy == false
+      ])
+    )
+    error_message = "Every private-repository merge-gate ruleset must allow merging without an up-to-date branch."
+  }
 }
 
 run "owner_without_merge_gate_file_has_no_ruleset" {
@@ -942,7 +981,6 @@ run "placeholder_org_disables_org_specific_extras" {
       length(github_actions_variable.iac_drift_enabled) == 0,
       length(github_organization_ruleset.org_copilot_review) == 0,
       length(github_organization_ruleset.org_merge_gate) == 0,
-      length(github_organization_ruleset.org_merge_gate_strict) == 0,
       length(github_repository_custom_property.upstream_fork) == 0,
       length(restapi_object.org_upstream_fork_protection) == 0,
       length(github_actions_runner_group.homelab) == 0,
@@ -1053,73 +1091,6 @@ run "event_forwarder_is_independently_opted_in" {
       length([for actor in github_organization_ruleset.event_forwarder[0].bypass_actors : actor if actor.actor_type == "Integration" && contains(local.rulesets_defaults.universal_bypass_app_ids, actor.actor_id) && actor.bypass_mode == "pull_request"]) == length(local.rulesets_defaults.universal_bypass_app_ids)
     )
     error_message = "The event-forwarder rule must independently target every repository and branch, require the selected owner's caller at main, default to evaluate, and retain the org-admin bypass."
-  }
-}
-
-run "merge_gate_strict_exempts_only_listed_apps" {
-  command = plan
-
-  variables {
-    github_owner              = "tofu-test-fixture"
-    dryvist_org_extras        = true
-    automation_bypass_app_ids = [1]
-    codeql_import_enabled     = false
-  }
-
-  override_data {
-    target = data.github_repositories.org
-    values = {
-      names = []
-    }
-  }
-
-  override_data {
-    target = data.github_repositories.existing
-    values = {
-      names = []
-    }
-  }
-
-  override_data {
-    target = data.github_repositories.public_for_codeql
-    values = {
-      names = []
-    }
-  }
-
-  assert {
-    condition = (
-      length(github_organization_ruleset.org_merge_gate_strict) == 1 &&
-      github_organization_ruleset.org_merge_gate_strict["gate"].enforcement == "evaluate" &&
-      github_organization_ruleset.org_merge_gate_strict["gate"].conditions[0].repository_name[0].include == local.merge_gate_contexts["gate"].repos &&
-      [for ref in github_organization_ruleset.org_merge_gate_strict["gate"].conditions[0].ref_name[0].include : ref] == ["refs/heads/main", "refs/heads/develop"]
-    )
-    error_message = "The strict ruleset must follow the merge gate contexts and refs, with evaluate as its default enforcement."
-  }
-
-  assert {
-    condition = (
-      github_organization_ruleset.org_merge_gate_strict["gate"].rules[0].required_status_checks[0].strict_required_status_checks_policy == true &&
-      [for check in github_organization_ruleset.org_merge_gate_strict["gate"].rules[0].required_status_checks[0].required_check : check.context] == ["gate / Merge Gate"] &&
-      [for check in github_organization_ruleset.org_merge_gate_strict["gate"].rules[0].required_status_checks[0].required_check : check.integration_id] == [for check in github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check : check.integration_id]
-    )
-    error_message = "The strict ruleset must require the same check context and integration as org_merge_gate, with strict policy on."
-  }
-
-  assert {
-    condition = (
-      length(github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors) == 1 + length(setunion(toset([tonumber(data.github_app.renovate.id)]), toset(local.rulesets_defaults.universal_bypass_app_ids))) &&
-      toset([for actor in github_organization_ruleset.org_merge_gate_strict["gate"].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == setunion(toset([tonumber(data.github_app.renovate.id)]), toset(local.rulesets_defaults.universal_bypass_app_ids))
-    )
-    error_message = "The strict ruleset must retain Renovate and include the shared pull-request bypass."
-  }
-
-  assert {
-    condition = (
-      github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].strict_required_status_checks_policy == false &&
-      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in distinct(concat(local.rulesets_defaults.merge_gate.bypass_app_ids, local.rulesets_defaults.universal_bypass_app_ids)) : "Integration:${id}:pull_request"]))])
-    )
-    error_message = "The existing merge gate must keep strict off and let only org admins and the configured merge-gate apps bypass it, in pull request mode."
   }
 }
 
@@ -1564,10 +1535,9 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
   assert {
     condition = (
       length(github_organization_ruleset.org_merge_gate) > 0 &&
-      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in distinct(concat(local.rulesets_defaults.merge_gate.bypass_app_ids, local.rulesets_defaults.universal_bypass_app_ids)) : "Integration:${id}:pull_request"]))]) &&
-      length(github_organization_ruleset.org_merge_gate_strict) == 0
+      alltrue([for ruleset in github_organization_ruleset.org_merge_gate : toset([for a in ruleset.bypass_actors : "${a.actor_type}:${coalesce(a.actor_id, 0)}:${a.bypass_mode}"]) == toset(concat(["OrganizationAdmin:0:pull_request"], [for id in distinct(concat(local.rulesets_defaults.merge_gate.bypass_app_ids, local.rulesets_defaults.universal_bypass_app_ids)) : "Integration:${id}:pull_request"]))])
     )
-    error_message = "An owner with merge-gate.yml must get the merge gate with only the admin and configured app bypass even without org extras, and no strict ruleset."
+    error_message = "An owner with merge-gate.yml must get the merge gate with only the admin and configured app bypass even without org extras."
   }
 
   assert {
