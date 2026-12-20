@@ -89,16 +89,32 @@ locals {
   # One entry per (private repo, gate); concatenated into the org gate of the same key below.
   private_merge_gate_entries = flatten([
     for repo, cfg in local.private_repo_overrides : [
-      for key, gate in try(cfg.merge_gate, {}) : { key = key, context = gate.context, repo = repo }
+      for key, gate in try(cfg.merge_gate, {}) : {
+        key            = key
+        context        = gate.context
+        repo           = repo
+        integration_id = try(gate.integration_id, local.rulesets_defaults.merge_gate.default_integration_id)
+      }
     ]
   ])
+  # Each entry resolves its own source pin. A shared ruleset must have one agreed App ID.
+  merge_gate_integration_ids = {
+    for key in distinct(concat(keys(local.org_merge_gate_contexts), local.private_merge_gate_entries[*].key)) : key => concat(
+      contains(keys(local.org_merge_gate_contexts), key) ? [try(local.org_merge_gate_contexts[key].integration_id, local.rulesets_defaults.merge_gate.default_integration_id)] : [],
+      [for e in local.private_merge_gate_entries : e.integration_id if e.key == key],
+    )
+  }
   merge_gate_contexts = {
-    for key in distinct(concat(keys(local.org_merge_gate_contexts), local.private_merge_gate_entries[*].key)) : key => {
+    for key, integration_ids in local.merge_gate_integration_ids : key => {
       context = try(local.org_merge_gate_contexts[key].context, [for e in local.private_merge_gate_entries : e.context if e.key == key][0])
       repos = sort(distinct(concat(
         try(local.org_merge_gate_contexts[key].repos, []),
         [for e in local.private_merge_gate_entries : e.repo if e.key == key],
       )))
+      integration_id = integration_ids[0]
+      integration_ids_valid = alltrue([
+        for id in integration_ids : try(id > 0 && id == floor(id) && id == integration_ids[0], false)
+      ])
     }
   }
   copilot_review_targets = try(yamldecode(file("${local.org_config_dir}/copilot-review.yml")).copilot_review, {})

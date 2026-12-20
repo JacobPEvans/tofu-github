@@ -18,10 +18,10 @@ also add its name to the enterprise-level main-source gate repository list.
 
 `config/orgs/<github_owner>/repos.yml` holds per-repo overrides only. List a
 repo to override the enumerated values (an entry replaces them wholesale), to
-set `homepage_url`, `gitflow`, `family`, or `upstream_fork`, to keep an archived repo managed,
-or to create a repo that does not exist yet. `family` is optional and stays
-unset unless a value is supplied. The file is optional when the org has no
-overrides.
+set `homepage_url`, `gitflow`, `family`, or `upstream_fork`, to keep an archived
+repo managed, or to create a repo that does not exist yet. `family` is optional
+and stays unset unless a value is supplied. The file is optional when the org
+has no overrides.
 
 Repository names and metadata that must stay outside this public source are
 read from a protected OpenBao KV v2 document under the `secret` mount, under
@@ -32,15 +32,22 @@ holding `enabled: true`, and reads
 `infrastructure/tofu-github/private-overrides-<github_owner>`. An entry there
 for a repo that does not exist yet creates it, as a `repos.yml` entry does.
 Optional `merge_gate` entries there carry check contexts for the outer
-repository key. An optional `appinspect_excluded_tags` string (space-separated
+repository key. Each context in `merge-gate.yml` or private `merge_gate`
+entries accepts an optional positive integer `integration_id` for the GitHub
+App that produces the check. Omission selects the GitHub Actions App (15368).
+All entries sharing a context key must agree on the resolved App ID. Invalid
+or conflicting IDs fail the plan. Verify the producer emits the required
+context for the current PR head before registering it.
+An optional `appinspect_excluded_tags` string (space-separated
 AppInspect tags) sets that repository's `APPINSPECT_EXCLUDED_TAGS` variable,
 which the shared AppInspect workflow passes as `--excluded-tags`.
 
 The full creation-to-registration path lives in the org `.github` repo's
 `AGENTS.md` under **New repo checklist** — that is the canonical standard and
 the file agents already read. It is enforced from two sides: a PR-time
-required-workflow check, and a weekly `repo-conventions-sweep`. Recorded opt-outs live in the
-`conventions_exempt:` key of that same file, per check rather than per repo.
+required-workflow check, and a weekly `repo-conventions-sweep`. Recorded opt-outs
+live in the `conventions_exempt:` key of that same file, per check rather than
+per repo.
 
 Gotchas when adding an entry here:
 

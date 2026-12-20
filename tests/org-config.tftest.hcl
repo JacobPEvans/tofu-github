@@ -297,6 +297,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
     condition = (
       length(local.merge_gate_contexts) == 1 &&
       local.merge_gate_contexts["gate"].context == "gate / Merge Gate" &&
+      one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id == 15368 &&
       local.merge_gate_contexts["gate"].repos == tolist([
         ".agents",
         ".github",
@@ -851,11 +852,144 @@ run "private_merge_gate_repos_share_one_gate" {
       length(github_organization_ruleset.org_merge_gate) > 0 &&
       alltrue([
         for ruleset in values(github_organization_ruleset.org_merge_gate) :
-        ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy == false
+        ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy == false &&
+        one(ruleset.rules[0].required_status_checks[0].required_check).integration_id == 15368
       ])
     )
-    error_message = "Every private-repository merge-gate ruleset must allow merging without an up-to-date branch."
+    error_message = "Default private-repository merge-gate rulesets must pin GitHub Actions and allow merging without an up-to-date branch."
   }
+}
+
+run "public_and_private_contexts_pin_the_configured_integration" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-merge-gate"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.vault_kv_secret_v2.private_repo_overrides
+    values = {
+      data_json = <<-JSON
+        {"private_repo_overrides": {"fixture-private": {
+          "description": "", "topics": [], "visibility": "private",
+          "merge_gate": {
+            "gate": {"context": "gate / Merge Gate"},
+            "saved-plan": {"context": "fixture / Saved Plan", "integration_id": 24680},
+            "private-plan": {"context": "fixture / Private Plan", "integration_id": 24681}
+          }
+        }}}
+      JSON
+    }
+  }
+
+  assert {
+    condition = (
+      length(github_organization_ruleset.org_merge_gate) == 3 &&
+      toset(local.merge_gate_contexts["gate"].repos) == toset(["fixture-public", "fixture-private"]) &&
+      toset(local.merge_gate_contexts["saved-plan"].repos) == toset(["fixture-public", "fixture-private"]) &&
+      toset(local.merge_gate_contexts["private-plan"].repos) == toset(["fixture-private"]) &&
+      one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id == 15368 &&
+      one(github_organization_ruleset.org_merge_gate["saved-plan"].rules[0].required_status_checks[0].required_check).integration_id == 24680 &&
+      one(github_organization_ruleset.org_merge_gate["private-plan"].rules[0].required_status_checks[0].required_check).integration_id == 24681
+    )
+    error_message = "Shared and private-only contexts must pin their agreed App IDs and preserve repository membership."
+  }
+}
+
+run "merge_gate_rejects_conflicting_integration_ids" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-merge-gate"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.vault_kv_secret_v2.private_repo_overrides
+    values = {
+      data_json = <<-JSON
+        {"private_repo_overrides": {
+          "fixture-private": {
+            "description": "", "topics": [], "visibility": "private",
+            "merge_gate": {
+              "saved-plan": {"context": "fixture / Saved Plan", "integration_id": 24681},
+              "private-plan": {"context": "fixture / Private Plan", "integration_id": 24680}
+            }
+          },
+          "fixture-private-two": {
+            "description": "", "topics": [], "visibility": "private",
+            "merge_gate": {"private-plan": {"context": "fixture / Private Plan"}}
+          }
+        }}
+      JSON
+    }
+  }
+
+  expect_failures = [
+    github_organization_ruleset.org_merge_gate["saved-plan"],
+    github_organization_ruleset.org_merge_gate["private-plan"],
+  ]
+}
+
+run "merge_gate_rejects_invalid_integration_ids" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-merge-gate"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  override_data {
+    target = data.vault_kv_secret_v2.private_repo_overrides
+    values = {
+      data_json = <<-JSON
+        {"private_repo_overrides": {"fixture-private": {
+          "description": "", "topics": [], "visibility": "private",
+          "merge_gate": {
+            "negative": {"context": "fixture / Negative", "integration_id": -1},
+            "zero": {"context": "fixture / Zero", "integration_id": 0},
+            "fraction": {"context": "fixture / Fraction", "integration_id": 2.5},
+            "string": {"context": "fixture / String", "integration_id": "24680"},
+            "saved-plan": {"context": "fixture / Saved Plan", "integration_id": "24680"},
+            "null": {"context": "fixture / Null", "integration_id": null}
+          }
+        }}}
+      JSON
+    }
+  }
+
+  expect_failures = [
+    github_organization_ruleset.org_merge_gate["negative"],
+    github_organization_ruleset.org_merge_gate["zero"],
+    github_organization_ruleset.org_merge_gate["fraction"],
+    github_organization_ruleset.org_merge_gate["string"],
+    github_organization_ruleset.org_merge_gate["saved-plan"],
+    github_organization_ruleset.org_merge_gate["null"],
+  ]
+}
+
+run "merge_gate_rejects_invalid_public_integration_ids" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-fixture-merge-gate-invalid"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+    dryvist_org_extras        = false
+  }
+
+  expect_failures = [
+    github_organization_ruleset.org_merge_gate["string"],
+    github_organization_ruleset.org_merge_gate["null"],
+  ]
 }
 
 run "owner_without_merge_gate_file_has_no_ruleset" {

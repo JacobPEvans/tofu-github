@@ -110,4 +110,6 @@ shared_branches:
 # Consumed by github_organization_ruleset.org_merge_gate in merge-gate.tf:
 # GitHub App IDs that may merge a pull request past a merge gate check.
 merge_gate:
+  # GitHub Actions is the default producer of required merge gate checks.
+  default_integration_id: 15368
   bypass_app_ids: []

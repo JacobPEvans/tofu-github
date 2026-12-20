@@ -32,6 +32,10 @@ resource "github_organization_ruleset" "org_merge_gate" {
       condition     = !local.merge_gate_requires_private_repos || length(local.private_merge_gate_entries) > 0
       error_message = "This org's merge gates require private repo overrides, and none were supplied."
     }
+    precondition {
+      condition     = each.value.integration_ids_valid
+      error_message = "All entries for a merge gate context key must agree on a positive integer integration_id."
+    }
   }
 
   conditions {
@@ -51,11 +55,8 @@ resource "github_organization_ruleset" "org_merge_gate" {
       do_not_enforce_on_create             = true
 
       required_check {
-        context = each.value.context
-        # 15368 = the GitHub Actions app. Pinning the integration means no
-        # other app can satisfy the context by posting a check with the same
-        # name.
-        integration_id = 15368
+        context        = each.value.context
+        integration_id = each.value.integration_id
       }
     }
   }
