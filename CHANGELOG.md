@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.157.0](https://github.com/JacobPEvans/tofu-github/compare/v1.156.0...v1.157.0) (2026-12-20)
+
+
+### Features
+
+* **pack-repos:** add create-only Cribl pack repository root ([#870](https://github.com/JacobPEvans/tofu-github/issues/870)) ([5244efb](https://github.com/JacobPEvans/tofu-github/commit/5244efbff7f62e1bad53c6352baacc4db355dd9d))
+
 ## [1.156.0](https://github.com/JacobPEvans/tofu-github/compare/v1.155.1...v1.156.0) (2026-12-20)
 
 
