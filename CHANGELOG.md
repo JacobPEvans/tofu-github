@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.155.0](https://github.com/JacobPEvans/tofu-github/compare/v1.154.0...v1.155.0) (2026-12-20)
+
+
+### Features
+
+* **rulesets:** support pinned merge gate producers ([#860](https://github.com/JacobPEvans/tofu-github/issues/860)) ([f6aea5b](https://github.com/JacobPEvans/tofu-github/commit/f6aea5bb118891f6d4bf0e608baf3ec9226c8a43))
+
 ## [1.154.0](https://github.com/JacobPEvans/tofu-github/compare/v1.153.3...v1.154.0) (2026-12-20)
 
 
