@@ -585,7 +585,6 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
             github_organization_ruleset.org_branch_write_restriction.bypass_actors,
           ],
           [for ruleset in values(github_organization_ruleset.org_merge_gate) : ruleset.bypass_actors],
-          [for ruleset in values(github_organization_ruleset.org_merge_gate_strict) : ruleset.bypass_actors],
           [for ruleset in github_organization_ruleset.merge_hold : ruleset.bypass_actors],
           [for ruleset in github_organization_ruleset.code_scanning : ruleset.bypass_actors],
           [for ruleset in github_organization_ruleset.org_default_branch_merge_restriction : ruleset.bypass_actors],

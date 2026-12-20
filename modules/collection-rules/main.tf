@@ -35,7 +35,7 @@ resource "github_organization_ruleset" "branch_creation" {
   }
 }
 
-# Trunk rules on main: PRs with squash only, strict checks, signatures and
+# Trunk rules on main: PRs with squash only, required checks, signatures and
 # linear history. Empty bypass_actors leaves this non-bypassable.
 resource "github_organization_ruleset" "main" {
   name        = "collection-main"
@@ -60,7 +60,7 @@ resource "github_organization_ruleset" "main" {
     required_signatures     = true
 
     required_status_checks {
-      strict_required_status_checks_policy = true
+      strict_required_status_checks_policy = false
 
       required_check {
         context = var.required_check_context

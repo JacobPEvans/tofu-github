@@ -9,11 +9,16 @@
 # only thing a required check changes on develop is that a PR can no longer
 # merge while its gate is still queued or red.
 #
-# strict policy is off here. The sibling ruleset org_merge_gate_strict
-# (merge-gate-strict.tf) enforces it on the same refs, repos and contexts,
-# with the automation apps in its bypass list exempt. This ruleset applies to
-# every owner with a merge-gate.yml; the strict one only where
-# dryvist_org_extras is on.
+# Required checks do not require branches to be up to date. This ruleset
+# applies to every owner with a merge-gate.yml.
+removed {
+  from = github_organization_ruleset.org_merge_gate_strict
+
+  lifecycle {
+    destroy = true
+  }
+}
+
 resource "github_organization_ruleset" "org_merge_gate" {
   for_each = local.merge_gate_contexts
 
