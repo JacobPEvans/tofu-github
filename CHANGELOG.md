@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases are automated via release-please from Conventional Commits.
 
+## [1.153.3](https://github.com/JacobPEvans/tofu-github/compare/v1.153.2...v1.153.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **rulesets:** drop the default-branch merge restriction in jpe-ansible ([#853](https://github.com/JacobPEvans/tofu-github/issues/853)) ([1ef33b4](https://github.com/JacobPEvans/tofu-github/commit/1ef33b4efa1e3658972163b35adbe973b9b57db9))
+
 ## [1.153.2](https://github.com/JacobPEvans/tofu-github/compare/v1.153.1...v1.153.2) (2026-12-20)
 
 
