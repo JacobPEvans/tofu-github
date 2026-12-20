@@ -127,6 +127,25 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
+    condition = (
+      strcontains(file("${path.module}/merge-gate.tf"), "from = github_organization_ruleset.org_merge_gate_strict") &&
+      alltrue([
+        for path in fileset(path.module, "*.tf") :
+        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${path}"))) == 0
+      ])
+    )
+    error_message = "The retired strict merge-gate ruleset must stay in the removed block and out of the planned resources."
+  }
+
+  assert {
+    condition = alltrue([
+      for path in fileset(path.module, "*.tf") :
+      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${path}"))) == 0
+    ])
+    error_message = "The obsolete merge_gate_strict_enforcement variable must not be declared."
+  }
+
+  assert {
     condition     = length(github_organization_ruleset.merge_hold) == 0
     error_message = "An owner without merge-hold.yml must not get the merge-hold ruleset."
   }
@@ -809,6 +828,17 @@ run "private_merge_gate_repos_share_one_gate" {
       local.merge_gate_contexts["gate"].context == "gate / Merge Gate"
     )
     error_message = "OpenBao repo metadata and merge-gate contexts must be merged into org config."
+  }
+
+  assert {
+    condition = (
+      length(github_organization_ruleset.org_merge_gate) > 0 &&
+      alltrue([
+        for ruleset in values(github_organization_ruleset.org_merge_gate) :
+        ruleset.rules[0].required_status_checks[0].strict_required_status_checks_policy == false
+      ])
+    )
+    error_message = "Every private-repository merge-gate ruleset must allow merging without an up-to-date branch."
   }
 }
 
