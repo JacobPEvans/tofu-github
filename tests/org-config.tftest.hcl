@@ -101,7 +101,8 @@ mock_provider "restapi" {
 
 # Owners with a merge-restriction.yml need a merge bypass app; runs that test other values set their own.
 variables {
-  merge_bypass_app_ids = [2]
+  merge_bypass_app_ids         = [2]
+  adopt_existing_runner_groups = false
 }
 
 run "empty_non_dryvist_config_plans_from_live_repo_data" {

@@ -154,6 +154,12 @@ variable "codeql_import_enabled" {
   default     = true
 }
 
+variable "adopt_existing_runner_groups" {
+  description = "Import the existing org runner groups into state. Tests set this false because tofu test cannot plan imports."
+  type        = bool
+  default     = true
+}
+
 variable "code_security_configuration_id" {
   description = "Enterprise code security configuration attached to every repository and set as the default for new ones; 0 manages none."
   type        = number

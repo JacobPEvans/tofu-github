@@ -1,6 +1,6 @@
 # Adopt the organization-scoped private runner group configured for this workspace.
 import {
-  for_each = local.org_runner_groups
+  for_each = var.adopt_existing_runner_groups ? local.org_runner_groups : {}
   to       = github_actions_runner_group.private[each.key]
   id       = tostring(each.value.id)
 }
