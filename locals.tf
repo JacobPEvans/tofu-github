@@ -6,7 +6,7 @@ locals {
   org = var.github_owner
 
   org_runner_groups = {
-    for group in try(yamldecode(file("${local.org_config_dir}/runner-groups.yml")).runner_groups, []) : group.name => group
+    for group in coalesce(try(yamldecode(file("${local.org_config_dir}/runner-groups.yml")).runner_groups, null), []) : group.name => group
   }
 
   release_app_ids = [
