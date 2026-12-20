@@ -1,6 +1,6 @@
 # CI Gate: thin caller of the org reusable gate.
 #
-# `gate` runs markdown lint, file size, and fmt/init/validate/tflint
+# `gate` runs markdown lint, file size, and fmt/init/validate/test/tflint
 # (`tofu_ci`, gated on the `terraform` filter) from JacobPEvans/.github and
 # reports `gate / Merge Gate`.
 #
@@ -34,6 +34,7 @@ jobs:
     with:
       profile: tofu
       tofu_ci: true
+      tofu_test: true
       filters: |
         markdown:
           - '**.md'

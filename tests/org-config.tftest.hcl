@@ -1,4 +1,10 @@
 mock_provider "github" {
+  mock_resource "github_actions_runner_group" {
+    defaults = {
+      id = "5"
+    }
+  }
+
   mock_resource "github_repository" {
     defaults = {
       repo_id = 1
@@ -95,7 +101,8 @@ mock_provider "restapi" {
 
 # Owners with a merge-restriction.yml need a merge bypass app; runs that test other values set their own.
 variables {
-  merge_bypass_app_ids = [2]
+  merge_bypass_app_ids         = [2]
+  adopt_existing_runner_groups = false
 }
 
 run "empty_non_dryvist_config_plans_from_live_repo_data" {
@@ -130,8 +137,8 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
     condition = (
       strcontains(file("${path.module}/merge-gate.tf"), "from = github_organization_ruleset.org_merge_gate_strict") &&
       alltrue([
-        for path in fileset(path.module, "*.tf") :
-        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${path}"))) == 0
+        for tf_file in fileset(path.module, "*.tf") :
+        length(regexall("resource\\s+\"github_organization_ruleset\"\\s+\"org_merge_gate_strict\"", file("${path.module}/${tf_file}"))) == 0
       ])
     )
     error_message = "The retired strict merge-gate ruleset must stay in the removed block and out of the planned resources."
@@ -139,8 +146,8 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = alltrue([
-      for path in fileset(path.module, "*.tf") :
-      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${path}"))) == 0
+      for tf_file in fileset(path.module, "*.tf") :
+      length(regexall("variable\\s+\"merge_gate_strict_enforcement\"", file("${path.module}/${tf_file}"))) == 0
     ])
     error_message = "The obsolete merge_gate_strict_enforcement variable must not be declared."
   }
@@ -609,6 +616,15 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
       ]) == 0
     )
     error_message = "The jpe-ansible default-branch ruleset may include only the human OrganizationAdmin pull-request bypass."
+  }
+
+  assert {
+    condition = (
+      github_actions_runner_group.private["runners-private"].name == "runners-private" &&
+      github_actions_runner_group.private["runners-private"].visibility == "all" &&
+      !github_actions_runner_group.private["runners-private"].allows_public_repositories
+    )
+    error_message = "The runners-private group must be visible to all repositories and deny public repository access."
   }
 }
 
