@@ -16,3 +16,9 @@ The ruleset is created only when that list is non-empty.
 A `repos.yml` entry may set `codeql_languages` to pin the CodeQL default-setup languages on a public repository.
 
 A `repos` entry may set `actions_access_level` to manage the repository's GitHub Actions access level.
+
+A `repos` entry may set `is_template: true` to make a repository a GitHub
+template. Set `template` to an object with `owner` and `repository` to create a
+new repository from a template; its optional `include_all_branches` field
+defaults to `false`. GitHub drops the template source after creation, so
+Terraform ignores it for existing repositories.

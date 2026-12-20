@@ -157,4 +157,3 @@ run "zero_configuration_id_manages_nothing" {
     error_message = "A zero configuration id must leave code security configurations unmanaged."
   }
 }
-
