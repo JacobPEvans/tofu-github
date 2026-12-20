@@ -20,6 +20,34 @@ variable "homepage_url" {
   default     = null
 }
 
+variable "is_template" {
+  description = "Whether this repository can be used as a GitHub template repository."
+  type        = bool
+  default     = false
+}
+
+variable "template" {
+  description = <<-EOT
+    Optional GitHub template source used when creating this repository. The
+    owner and repository identify the source; include_all_branches defaults to
+    false. GitHub does not retain the template origin after creation, so this
+    input is ignored for existing repositories.
+  EOT
+  type = object({
+    owner                = string
+    repository           = string
+    include_all_branches = optional(bool, false)
+  })
+  default = null
+
+  validation {
+    condition = var.template == null ? true : alltrue([
+      for part in [var.template.owner, var.template.repository] : part != "" && part == trimspace(part)
+    ])
+    error_message = "template.owner and template.repository must be non-empty and have no leading or trailing whitespace."
+  }
+}
+
 variable "visibility" {
   description = <<-EOT
     Repo visibility: "public" or "private". Drives the secret-scanning cost

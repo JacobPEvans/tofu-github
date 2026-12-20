@@ -30,6 +30,19 @@ resource "github_repository" "this" {
   description  = var.description
   topics       = var.topics
   homepage_url = var.homepage_url
+  is_template  = var.is_template
+
+  # Template origin only applies when GitHub creates the repository. Existing
+  # repositories ignore it below because the API does not retain the origin.
+  dynamic "template" {
+    for_each = var.template == null ? [] : [var.template]
+
+    content {
+      owner                = template.value.owner
+      repository           = template.value.repository
+      include_all_branches = template.value.include_all_branches
+    }
+  }
 
   # The provider types fork as a string. Only set the native fork arguments when the selected org config names an
   # upstream. Null keeps the pre-existing resource arguments unchanged.

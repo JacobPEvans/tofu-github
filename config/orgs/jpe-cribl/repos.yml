@@ -154,6 +154,7 @@ repos:
   cc-stream-pack-template:
     visibility: public
     gitflow: false
+    is_template: true
     description: "Template with real-container end-to-end testing for Cribl Stream packs."
     family: cribl
     topics:

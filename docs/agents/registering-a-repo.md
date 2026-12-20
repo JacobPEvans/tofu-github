@@ -23,6 +23,12 @@ repo managed, or to create a repo that does not exist yet. `family` is optional
 and stays unset unless a value is supplied. The file is optional when the org
 has no overrides.
 
+An entry may set `is_template: true` to make the repository a GitHub template.
+To create a repository from a template, set `template` to an object containing
+`owner` and `repository`; `include_all_branches` is optional and defaults to
+`false`. GitHub drops the template source after creation, so Terraform ignores
+changes to that source for existing repositories.
+
 Repository names and metadata that must stay outside this public source are
 read from a protected OpenBao KV v2 document under the `secret` mount, under
 `private_repo_overrides`. An org whose `merge-gate.yml` sets
