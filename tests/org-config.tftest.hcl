@@ -1388,16 +1388,25 @@ run "merge_tier_property_declared_and_set_per_repository" {
 
   assert {
     condition = (
-      can(regex(local.gitflow_commit_message_pattern, "Revert \"feat: add a thing (#12)\"")) &&
-      can(regex(local.gitflow_commit_message_pattern, "Merge branch 'main' into develop")) &&
-      can(regex(local.gitflow_commit_message_pattern, "Revert \"Revert \"fix: pin the action\"\"")) &&
-      can(regex(local.gitflow_commit_message_pattern, "fix(ci): pin the action")) &&
-      !can(regex(local.gitflow_commit_message_pattern, "Reverted something")) &&
-      !can(regex(local.gitflow_commit_message_pattern, "Revert \"update stuff\"")) &&
-      !can(regex(local.gitflow_commit_message_pattern, "Revert feat: add a thing")) &&
-      !can(regex(local.gitflow_commit_message_pattern, "update stuff"))
+      local.commit_message_pattern == "^(Merge .+|(Revert \")*(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\\([a-z0-9_\\-]+\\))?(!)?: .+)" &&
+      alltrue([
+        for pattern in concat(
+          [for rule in jsondecode(restapi_object.org_branch_protection.data).rules : rule.parameters.pattern if rule.type == "commit_message_pattern"],
+          [github_organization_ruleset.commit_subject_branches.rules[0].commit_message_pattern[0].pattern],
+          [for rule in jsondecode(restapi_object.org_gitflow_main.data).rules : rule.parameters.pattern if rule.type == "commit_message_pattern"],
+          [for rule in jsondecode(restapi_object.org_gitflow_develop.data).rules : rule.parameters.pattern if rule.type == "commit_message_pattern"]
+        ) : pattern == local.commit_message_pattern
+      ]) &&
+      can(regex(local.commit_message_pattern, "Merge branch 'main' into x")) &&
+      can(regex(local.commit_message_pattern, "Revert \"feat: add a thing (#12)\"")) &&
+      can(regex(local.commit_message_pattern, "Revert \"Revert \"fix: pin the action\"\"")) &&
+      can(regex(local.commit_message_pattern, "fix(ci): pin the action")) &&
+      !can(regex(local.commit_message_pattern, "Reverted something")) &&
+      !can(regex(local.commit_message_pattern, "Revert \"update stuff\"")) &&
+      !can(regex(local.commit_message_pattern, "Revert feat: add a thing")) &&
+      !can(regex(local.commit_message_pattern, "update stuff"))
     )
-    error_message = "The branch commit pattern must accept merge subjects, conventional subjects and native reverts of conventional subjects only."
+    error_message = "Every managed commit-message rule must use the shared enterprise pattern, which must accept merge, conventional and native revert subjects."
   }
 }
 

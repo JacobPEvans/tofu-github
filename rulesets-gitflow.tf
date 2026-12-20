@@ -105,7 +105,7 @@ resource "restapi_object" "org_gitflow_main" {
         parameters = {
           name     = "conventional-commits-or-merge"
           operator = "regex"
-          pattern  = local.gitflow_commit_message_pattern
+          pattern  = local.commit_message_pattern
           negate   = false
         }
       },
@@ -167,7 +167,7 @@ resource "restapi_object" "org_gitflow_develop" {
         parameters = {
           name     = "conventional-commits-or-merge"
           operator = "regex"
-          pattern  = local.gitflow_commit_message_pattern
+          pattern  = local.commit_message_pattern
           negate   = false
         }
       },
