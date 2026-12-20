@@ -1,4 +1,10 @@
 mock_provider "github" {
+  mock_resource "github_actions_runner_group" {
+    defaults = {
+      id = "5"
+    }
+  }
+
   mock_resource "github_repository" {
     defaults = {
       repo_id = 1
@@ -609,6 +615,15 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
       ]) == 0
     )
     error_message = "The jpe-ansible default-branch ruleset may include only the human OrganizationAdmin pull-request bypass."
+  }
+
+  assert {
+    condition = (
+      github_actions_runner_group.private["runners-private"].name == "runners-private" &&
+      github_actions_runner_group.private["runners-private"].visibility == "all" &&
+      !github_actions_runner_group.private["runners-private"].allows_public_repositories
+    )
+    error_message = "The runners-private group must be visible to all repositories and deny public repository access."
   }
 }
 
