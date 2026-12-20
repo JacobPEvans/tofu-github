@@ -1,0 +1,11 @@
+# Deliberately invalid test inputs; not a managed organization.
+merge_gate:
+  contexts:
+    string:
+      context: fixture / String
+      integration_id: "24680"
+      repos: [fixture-public]
+    "null":
+      context: fixture / Null
+      integration_id: null
+      repos: [fixture-public]

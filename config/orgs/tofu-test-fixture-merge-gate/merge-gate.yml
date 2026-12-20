@@ -1,0 +1,11 @@
+# Synthetic App IDs for tests/org-config.tftest.hcl; not a managed organization.
+merge_gate:
+  requires_private_repos: true
+  contexts:
+    gate:
+      context: gate / Merge Gate
+      repos: [fixture-public]
+    saved-plan:
+      context: fixture / Saved Plan
+      integration_id: 24680
+      repos: [fixture-public]
