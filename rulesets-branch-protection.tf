@@ -242,7 +242,7 @@ resource "github_organization_ruleset" "commit_subject_branches" {
     commit_message_pattern {
       name     = "conventional-commits-or-merge"
       operator = "regex"
-      pattern  = local.gitflow_commit_message_pattern
+      pattern  = local.commit_message_pattern
       negate   = false
     }
   }

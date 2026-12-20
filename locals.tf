@@ -110,16 +110,7 @@ locals {
     required_reviewers                              = []
   }
 
-  # Strict Conventional Commits regex on the subject line: the v1.0.0 type
-  # set, an optional lowercase alphanumeric + hyphen scope, `!` for a breaking
-  # change, anchored at the start only so a body and trailers may follow. The
-  # file is the single copy; local commit-msg hooks read it too.
+  # Enterprise commit-subject regex. The file is the single copy; local
+  # commit-msg hooks and all managed commit-message rules read it.
   commit_message_pattern = trimspace(file("${path.module}/config/commit-message-pattern.txt"))
-
-  # Git-flow variant: back-merges and release merges land "Merge branch ..." /
-  # "Merge pull request ..." subjects, and a native revert lands
-  # `Revert "<subject>"`, so a leading "Merge " alternation and an optional
-  # `Revert "` prefix wrap the same pattern. The reverted subject itself must
-  # still be conventional.
-  gitflow_commit_message_pattern = "^(Merge .+|(Revert \")*${trimprefix(local.commit_message_pattern, "^")})"
 }
