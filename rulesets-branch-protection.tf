@@ -103,7 +103,7 @@ resource "restapi_object" "org_branch_protection" {
           type = "required_status_checks"
           parameters = {
             do_not_enforce_on_create             = true
-            strict_required_status_checks_policy = true
+            strict_required_status_checks_policy = false
             required_status_checks = [{
               # try(): slice evaluates both items even for orgs without a merge gate; the precondition guards trunk orgs.
               context = try(local.merge_gate_contexts["gate"].context, null)

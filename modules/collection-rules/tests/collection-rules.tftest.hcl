@@ -42,12 +42,12 @@ run "collection_prefix_and_default_rules" {
       github_organization_ruleset.main.rules[0].required_signatures &&
       github_organization_ruleset.main.rules[0].deletion &&
       github_organization_ruleset.main.rules[0].non_fast_forward &&
-      github_organization_ruleset.main.rules[0].required_status_checks[0].strict_required_status_checks_policy &&
+      !github_organization_ruleset.main.rules[0].required_status_checks[0].strict_required_status_checks_policy &&
       length(github_organization_ruleset.main.rules[0].required_status_checks[0].required_check) == 1 &&
       one(github_organization_ruleset.main.rules[0].required_status_checks[0].required_check).context == "collection-ci" &&
       length(github_organization_ruleset.main.bypass_actors) == 0
     )
-    error_message = "Main must require signed linear commits, strict collection-ci, no deletion/force-push, and no bypass."
+    error_message = "Main must require signed linear commits and collection-ci without requiring an up-to-date branch, block deletion/force-push, and have no bypass."
   }
 
   assert {
