@@ -28,9 +28,8 @@ resource "restapi_object" "codeql" {
   object_id   = "default-setup"
   create_path = "/repos/${local.org}/${each.value}/code-scanning/default-setup"
 
-  create_method = "PATCH"
-  update_method = "PATCH"
-  # A repo leaving the set (archived, made private, a search gap) keeps its scanning; destroy is a read.
+  create_method  = "PATCH"
+  update_method  = "PATCH"
   destroy_method = "GET"
 
   # The API adds languages, schedule, threat_model and timestamps to the response.
@@ -42,6 +41,11 @@ resource "restapi_object" "codeql" {
     query_suite = "default"
     runner_type = "standard"
   }, try({ languages = local.repos[each.value].codeql_languages }, {})))
+
+  # A repo leaving the set (archived, renamed, made private, a search gap) keeps its scanning.
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Require CodeQL on merge targets only. Default setup scans the default branch

@@ -15,8 +15,7 @@ resource "github_organization_custom_properties" "ai_untrusted_ok" {
 # archived:false org search) with LIVE visibility public and LIVE archived
 # false. repos.yml is never a fallback for visibility or archived state, so
 # archived repositories — absent from that enumeration — and declared
-# repositories that do not exist yet are never selected. A repository an apply
-# creates gets its property on the next apply, once the enumeration returns it.
+# repositories that do not exist yet are never selected.
 locals {
   ai_untrusted_ok_repos = toset([
     for name, live in data.github_repository.enumerated : name
@@ -31,11 +30,21 @@ locals {
   ])
 }
 
+# Set the property on every unarchived managed repo that already exists: "true"
+# on the selected ones, "false" on the rest, so a repo that is excluded or made
+# private is reset in place. A repo this apply creates gets its value on the
+# next apply. A repo that leaves the set keeps its live value.
 resource "github_repository_custom_property" "ai_untrusted_ok" {
-  for_each = toset(local.ai_untrusted_ok_repos)
+  for_each = toset([
+    for name, cfg in local.adopted_repos : name if !try(cfg.archived, false)
+  ])
 
   repository     = each.value
   property_name  = github_organization_custom_properties.ai_untrusted_ok.property_name
   property_type  = "single_select"
-  property_value = ["true"]
+  property_value = [tostring(contains(local.ai_untrusted_ok_repos, each.value))]
+
+  lifecycle {
+    destroy = false
+  }
 }

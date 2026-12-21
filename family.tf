@@ -39,4 +39,9 @@ resource "github_repository_custom_property" "family" {
   property_name  = github_organization_custom_properties.family.property_name
   property_type  = "single_select"
   property_value = [each.value]
+
+  # A repo that leaves the set, or drops its `family`, keeps its live value.
+  lifecycle {
+    destroy = false
+  }
 }

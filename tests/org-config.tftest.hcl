@@ -1765,7 +1765,7 @@ run "ai_untrusted_defaults_missing_config_to_public_unarchived" {
   }
 
   assert {
-    condition     = contains(keys(github_repository_custom_property.ai_untrusted_ok), "public-sample")
+    condition     = contains(local.ai_untrusted_ok_repos, "public-sample")
     error_message = "A missing AI-untrusted config defaults to all managed public repositories."
   }
 }
@@ -1788,7 +1788,7 @@ run "ai_untrusted_false_selects_only_the_synthetic_listed_repository" {
 
   assert {
     condition = (
-      toset(keys(github_repository_custom_property.ai_untrusted_ok)) == toset(["public-sample"])
+      local.ai_untrusted_ok_repos == toset(["public-sample"])
     )
     error_message = "all_public false opts only listed public repositories into lower-trust AI sandbox access."
   }
@@ -1819,7 +1819,7 @@ run "ai_untrusted_never_selects_a_named_private_repository" {
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "private-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "private-sample")
     error_message = "A named repository receives the property only while its live visibility is public."
   }
 }
@@ -1849,7 +1849,7 @@ run "ai_untrusted_never_selects_a_named_archived_repository" {
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "archived-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "archived-sample")
     error_message = "A named repository receives the property only while it is unarchived."
   }
 }
@@ -1873,16 +1873,16 @@ run "ai_untrusted_exclude_removes_a_public_repository" {
   override_data {
     target = data.github_repositories.existing
     values = {
-      names = []
+      names = ["sample", "other-public"]
     }
   }
 
   assert {
     condition = (
-      !contains(keys(github_repository_custom_property.ai_untrusted_ok), "sample") &&
-      contains(keys(github_repository_custom_property.ai_untrusted_ok), "other-public")
+      github_repository_custom_property.ai_untrusted_ok["sample"].property_value == toset(["false"]) &&
+      github_repository_custom_property.ai_untrusted_ok["other-public"].property_value == toset(["true"])
     )
-    error_message = "The exclude list removes a public repository from the all-public selection."
+    error_message = "An excluded public repository is set to false, and every other public repository to true."
   }
 }
 
@@ -1910,7 +1910,7 @@ run "ai_untrusted_never_selects_a_declared_repository_missing_from_the_live_enum
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "missing-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "missing-sample")
     error_message = "A repository declared public in repos.yml but absent from the live enumeration is never selected."
   }
 }
@@ -1947,7 +1947,7 @@ run "ai_untrusted_never_selects_a_live_archived_repository_when_repos_yml_omits_
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "live-archived-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "live-archived-sample")
     error_message = "A live repository that is archived is never selected, even when its repos.yml entry omits the archived key."
   }
 }

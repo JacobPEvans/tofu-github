@@ -184,7 +184,7 @@ key.
 
 ## Installation
 
-- **OpenTofu** (>= 1.11; local pin 1.12.2 in `.opentofu-version`) and the
+- **OpenTofu** (>= 1.12; local pin 1.12.2 in `.opentofu-version`) and the
   `integrations/github` provider, pinned in `versions.tf`. Dev shell via
   direnv:
 
@@ -236,8 +236,8 @@ tofu init -backend=false && tofu validate
 
 A repository created or renamed in an apply gets its custom properties,
 merge queue ruleset, and `revert-delay` and `release-settle` environments on
-the next apply. Archiving or removing one needs a `removed` block for its
-`ci_gate`, `gitflow`, `merge_tier` and `release_settle` addresses.
+the next apply. One that is archived, transferred or removed from the
+configuration leaves the state, and its live settings stay as they are.
 
 ---
 
