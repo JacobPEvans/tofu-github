@@ -207,17 +207,20 @@ repos:
       - cuda
       - model-serving
 
-  .agents:
+  agent-skills:
+    renamed_from: .agents
     visibility: public
     gitflow: false
     family: profile
-    description: "Reusable agent skills for projects across the Nix configuration ecosystem."
+    description: "Agent skills for Nix, nix-darwin and Home Manager configuration, for Claude Code and Codex."
     topics:
-      - ai-agents
       - agent-skills
-      - documentation
+      - ai-agents
       - nix
-      - skills
+      - nix-darwin
+      - home-manager
+      - claude-code
+      - codex
 
   nix-agent-sandbox:
     visibility: public

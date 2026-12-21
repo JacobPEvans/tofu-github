@@ -1,0 +1,9 @@
+# Test fixture: one repository whose previous name is still live.
+repos:
+  new-name:
+    renamed_from: old-name
+    visibility: public
+    gitflow: false
+    family: misc
+    description: "Renamed repository test fixture"
+    topics: []

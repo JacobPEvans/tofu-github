@@ -1,17 +1,18 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
-  .agents:
-    description: "Agent skills and plugin metadata for Cribl pack development."
-    family: profile
+  agent-skills:
+    renamed_from: .agents
+    visibility: public
     gitflow: false
+    family: profile
+    description: "Agent skills for building and reviewing Cribl apps and packs, for Claude Code and Codex."
     topics:
       - agent-skills
       - ai-agents
-      - claude-code
       - cribl
-      - developer-tools
-      - marketplace
-    visibility: public
+      - cribl-packs
+      - claude-code
+      - codex
   .github:
     description: "Organization profile and community defaults for Cribl pack development."
     family: profile

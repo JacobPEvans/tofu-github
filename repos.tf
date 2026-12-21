@@ -40,12 +40,6 @@ locals {
       topics      = []
       gitflow     = false
     }
-    ".agents" = {
-      visibility  = "public"
-      description = "Organization-wide agent skills"
-      topics      = ["agent-skills", "ai-agents"]
-      gitflow     = false
-    }
     }, {
     for name, repo in data.github_repository.enumerated : name => {
       visibility  = repo.visibility
@@ -71,6 +65,17 @@ locals {
     for name, cfg in local.managed_repos : name => cfg
     if contains(data.github_repositories.existing.names, name)
   }
+
+  # The live name each existing managed repo is imported by. A renamed repo keeps
+  # its previous name until the apply that renames it.
+  import_ids = merge(
+    { for name in keys(local.adopted_repos) : name => name },
+    {
+      for name, cfg in local.managed_repos : name => cfg.renamed_from
+      if !contains(keys(local.adopted_repos), name) &&
+      contains(data.github_repositories.existing.names, try(cfg.renamed_from, ""))
+    },
+  )
 }
 
 module "repo_settings" {
@@ -119,15 +124,16 @@ moved {
 # These blocks are idempotent: an import whose target is already in state is a
 # no-op, so they stay and adopt each repo the org gains between applies.
 import {
-  for_each = { for name, cfg in local.adopted_repos : name => cfg if var.codeql_import_enabled }
+  for_each = var.codeql_import_enabled ? local.import_ids : {}
   to       = module.repo_settings[each.key].github_repository.this
-  id       = each.key
+  id       = each.value
 }
 
 # The two Dependabot sub-resources are count-gated to 0 on archived repos (they
 # can't be managed there), so their import targets are the [0] instance and the
 # archived repos are filtered out — importing to a count=0 instance would be an
-# invalid target.
+# invalid target. A repo this apply renames gets them created instead: both are
+# upserts, and the provider replaces them when the repo name changes.
 import {
   for_each = { for name, cfg in local.adopted_repos : name => cfg if var.codeql_import_enabled && !try(cfg.archived, false) }
   to       = module.repo_settings[each.key].github_repository_vulnerability_alerts.this[0]
