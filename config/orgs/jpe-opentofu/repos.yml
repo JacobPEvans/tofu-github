@@ -83,16 +83,6 @@ repos:
       - terraform-module
       - terratest
       - testing
-  tf-proxmox:
-    visibility: public
-    gitflow: false
-    family: homelab
-    description: "OpenTofu root for Proxmox VE cluster settings: storage, pools, access, high availability, firewall and backup jobs"
-    topics:
-      - homelab
-      - opentofu
-      - proxmox
-      - terrakube
   tf-proxmox-modules:
     visibility: public
     gitflow: false
