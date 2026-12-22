@@ -17,7 +17,7 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
-        - .agents
+        - agent-skills
         - .github
         - ansible-collection-llm-serving
         - ansible-collection-platform

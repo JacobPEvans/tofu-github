@@ -83,17 +83,20 @@ repos:
       - splunk
       - splunk-app
 
-  .agents:
-    description: "Reusable agent skills for authoring and maintaining Splunk apps and workflows."
-    family: profile
+  agent-skills:
+    renamed_from: .agents
+    visibility: public
     gitflow: false
+    family: profile
+    description: "Agent skills for Splunk apps, SPL search performance and field extraction, for Claude Code and Codex."
     topics:
       - agent-skills
       - ai-agents
       - splunk
       - splunk-app
-      - skills
-    visibility: public
+      - spl
+      - claude-code
+      - codex
 
   .github:
     description: "Organization profile and community defaults for Splunk app and observability projects."

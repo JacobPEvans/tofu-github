@@ -17,7 +17,7 @@ locals {
   # Only repos that opt in through their selected repos.yml entry receive an
   # explicit value. All other repos keep the optional property unset.
   family_repo_values = {
-    for name, cfg in local.managed_repos : name => cfg.family
+    for name, cfg in local.adopted_repos : name => cfg.family
     if try(cfg.family, null) != null && !try(cfg.archived, false)
   }
 }

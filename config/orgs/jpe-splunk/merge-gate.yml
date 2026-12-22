@@ -6,6 +6,6 @@ merge_gate:
     gate:
       context: "gate / Merge Gate"
       repos:
-        - .agents
+        - agent-skills
         - .github
         - splunk-acs-config

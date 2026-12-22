@@ -1,15 +1,19 @@
 # Per-repo overrides for jpe-ansible repositories managed by tofu-github.
 repos:
-  .agents:
+  agent-skills:
+    renamed_from: .agents
     visibility: public
     gitflow: false
     family: profile
-    description: "Agent skills and plugins for managing Ansible automation repositories."
+    description: "Agent skills for Ansible roles, collections, Molecule tests and Semaphore runs, for Claude Code and Codex."
     topics:
       - agent-skills
       - ai-agents
+      - ansible
+      - ansible-collection
+      - molecule
       - claude-code
-      - markdown
+      - codex
   .github:
     visibility: public
     gitflow: false

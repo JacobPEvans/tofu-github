@@ -317,7 +317,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
     condition = (
       alltrue([
         for name in setunion(
-          toset([".github", ".github-private", ".agents"]),
+          toset([".github", ".github-private"]),
           toset(keys(data.github_repository.enumerated)),
           toset(keys(local.repos_config.repos)),
         ) : contains(keys(local.managed_repos), name)
@@ -1146,7 +1146,7 @@ run "placeholder_org_disables_org_specific_extras" {
   }
 
   assert {
-    condition     = length(module.repo_settings) == 4
+    condition     = length(module.repo_settings) == 3
     error_message = "Shared repository settings must remain enabled."
   }
 }
@@ -1745,6 +1745,47 @@ run "repos_yml_homepage_url_reaches_repository_settings" {
   assert {
     condition     = module.repo_settings["sample"].homepage_url == "https://example.com/fixture"
     error_message = "A repos.yml homepage_url must reach the repository's homepage_url."
+  }
+}
+
+run "a_renamed_repository_is_adopted_by_its_previous_name" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-rename"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["old-name", "other"]
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["old-name", "other"]
+    }
+  }
+
+  assert {
+    condition = (
+      local.import_ids == { new-name = "old-name", other = "other" } &&
+      contains(keys(module.repo_settings), "new-name") &&
+      !contains(keys(module.repo_settings), "old-name")
+    )
+    error_message = "A renamed repository is managed under its new name and imported by the name that is live."
+  }
+
+  assert {
+    condition = (
+      toset(keys(github_repository_custom_property.gitflow)) == toset(["other"]) &&
+      length(github_repository_custom_property.family) == 0
+    )
+    error_message = "Properties are set by live name, so a renamed repository gets them on the apply after the rename."
   }
 }
 

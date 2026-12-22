@@ -1,15 +1,19 @@
 # Per-repo overrides for jpe-opentofu repositories managed by tofu-github.
 repos:
-  .agents:
-    description: "Agent skills and plugins for OpenTofu infrastructure projects."
-    family: profile
+  agent-skills:
+    renamed_from: .agents
+    visibility: public
     gitflow: false
+    family: profile
+    description: "Agent skills for OpenTofu and Terraform modules, tests and Terrakube runs, for Claude Code and Codex."
     topics:
       - agent-skills
       - ai-agents
       - opentofu
-      - markdown
-    visibility: public
+      - terraform
+      - terrakube
+      - claude-code
+      - codex
 
   .github:
     description: "Organization profile and community defaults for OpenTofu infrastructure projects."
