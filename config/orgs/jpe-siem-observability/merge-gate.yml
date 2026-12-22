@@ -1,0 +1,11 @@
+# Required-check inventory for jpe-siem-observability. A repo is listed only when every pull request reports the
+# context, from the GitHub Actions app; a required check that never reports blocks every pull request.
+#
+# `dashboards`: grafana-dashboards validates its dashboard JSON and starts Grafana with every alert file.
+merge_gate:
+  requires_private_repos: false
+  contexts:
+    dashboards:
+      context: validate
+      repos:
+        - grafana-dashboards
