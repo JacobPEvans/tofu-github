@@ -58,7 +58,7 @@ repos:
   .github-mac:
     visibility: public
     gitflow: false
-    description: "Reusable GitHub Actions workflows and scripts for testing Cribl Edge packs on macOS runners."
+    description: "A GitHub Actions workflow that tests a Cribl Edge pack on a real Mac."
     topics:
       - github-actions
       - ci-cd
