@@ -180,6 +180,17 @@ repos:
       - infrastructure-as-code
       - platform-engineering
       - jinja2
+  ansible-collection-proxmox:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection that configures, checks and upgrades Proxmox VE nodes"
+    topics:
+      - ansible
+      - ansible-collection
+      - proxmox
+      - proxmox-ve
+      - homelab
   ansible-collection-twenty:
     visibility: public
     gitflow: false
@@ -243,6 +254,17 @@ repos:
       - productivity
       - youtrack
       - nix
+  ansible-proxmox:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible inventory and playbooks for the Proxmox VE nodes of a homelab cluster"
+    topics:
+      - ansible
+      - homelab
+      - proxmox
+      - proxmox-ve
+      - automation
   ansible-secrets-management:
     visibility: public
     gitflow: true
