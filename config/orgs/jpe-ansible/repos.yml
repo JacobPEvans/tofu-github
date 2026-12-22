@@ -187,16 +187,6 @@ repos:
       - twenty
       - crm
       - homelab
-  ansible-collection-ai-trader:
-    visibility: public
-    gitflow: false
-    family: homelab
-    description: "Ansible collection that installs and configures AI-Trader"
-    topics:
-      - ansible
-      - ansible-collection
-      - ai-trader
-      - homelab
   ansible-homelab-ai:
     visibility: public
     gitflow: false
