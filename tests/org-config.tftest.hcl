@@ -623,9 +623,11 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
     condition = (
       github_actions_runner_group.private["runners-private"].name == "runners-private" &&
       github_actions_runner_group.private["runners-private"].visibility == "all" &&
-      !github_actions_runner_group.private["runners-private"].allows_public_repositories
+      !github_actions_runner_group.private["runners-private"].allows_public_repositories &&
+      github_actions_runner_group.private["runners-public"].visibility == "all" &&
+      github_actions_runner_group.private["runners-public"].allows_public_repositories
     )
-    error_message = "The runners-private group must be visible to all repositories and deny public repository access."
+    error_message = "Both groups must be visible to all repositories, and only runners-public may allow public ones."
   }
 }
 
