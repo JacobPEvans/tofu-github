@@ -50,8 +50,9 @@ The selected `config/orgs/<github_owner>/ai-untrusted.yml` defaults
 `all_public` to true and opts managed repos into lower-trust AI sandbox
 access only while live-enumerated, live-public and live-unarchived;
 repos.yml is never a fallback. `repos` adds names when `all_public` is
-false; `exclude` removes names from either selection. Private and archived
-repos never get the property.
+false; `exclude` removes names from either selection. Every other unarchived
+repo, private ones included, is set to `false`, so a repo that turns private
+loses the access. An archived repo keeps its live value.
 
 ### Push protection
 

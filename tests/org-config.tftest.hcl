@@ -1811,6 +1811,13 @@ run "ai_untrusted_never_selects_a_named_private_repository" {
   }
 
   override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["private-sample"]
+    }
+  }
+
+  override_data {
     target = data.github_repository.enumerated
     values = {
       visibility = "private"
@@ -1819,8 +1826,11 @@ run "ai_untrusted_never_selects_a_named_private_repository" {
   }
 
   assert {
-    condition     = !contains(local.ai_untrusted_ok_repos, "private-sample")
-    error_message = "A named repository receives the property only while its live visibility is public."
+    condition = (
+      !contains(local.ai_untrusted_ok_repos, "private-sample") &&
+      github_repository_custom_property.ai_untrusted_ok["private-sample"].property_value == toset(["false"])
+    )
+    error_message = "A named repository is set to true only while its live visibility is public, and to false otherwise."
   }
 }
 
