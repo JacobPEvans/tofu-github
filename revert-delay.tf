@@ -15,4 +15,9 @@ resource "github_repository_environment" "revert_delay" {
   repository  = each.value
   environment = "revert-delay"
   wait_timer  = 15
+
+  # A repo that leaves the set keeps its environment.
+  lifecycle {
+    destroy = false
+  }
 }

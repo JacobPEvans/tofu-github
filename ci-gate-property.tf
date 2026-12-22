@@ -65,7 +65,7 @@ data "github_repository_file" "ci_gate" {
 
 # Set the enterprise-owned property on every unarchived managed repository that
 # already exists. A repo this apply creates gets its value on the next apply.
-# prevent_destroy makes a search miss fail the plan instead of clearing a value.
+# A repo that leaves the set keeps its live value.
 resource "github_repository_custom_property" "ci_gate" {
   for_each = toset([
     for name, cfg in local.adopted_repos : name if !try(cfg.archived, false)
@@ -77,6 +77,6 @@ resource "github_repository_custom_property" "ci_gate" {
   property_value = [tostring(contains(local.ci_gate_repos, each.value))]
 
   lifecycle {
-    prevent_destroy = true
+    destroy = false
   }
 }

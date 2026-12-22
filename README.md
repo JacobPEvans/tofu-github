@@ -50,8 +50,8 @@ The selected `config/orgs/<github_owner>/ai-untrusted.yml` defaults
 `all_public` to true and opts managed repos into lower-trust AI sandbox
 access only while live-enumerated, live-public and live-unarchived;
 repos.yml is never a fallback. `repos` adds names when `all_public` is
-false; `exclude` removes names from either selection. Private and archived
-repos never get the property.
+false; `exclude` removes names from either selection. Every other unarchived
+repo, private or not, gets `false`. An archived repo keeps its live value.
 
 ### Push protection
 
@@ -184,7 +184,7 @@ key.
 
 ## Installation
 
-- **OpenTofu** (>= 1.11; local pin 1.12.2 in `.opentofu-version`) and the
+- **OpenTofu** (>= 1.12; local pin 1.12.2 in `.opentofu-version`) and the
   `integrations/github` provider, pinned in `versions.tf`. Dev shell via
   direnv:
 
@@ -236,8 +236,8 @@ tofu init -backend=false && tofu validate
 
 A repository created or renamed in an apply gets its custom properties,
 merge queue ruleset, and `revert-delay` and `release-settle` environments on
-the next apply. Archiving or removing one needs a `removed` block for its
-`ci_gate`, `gitflow`, `merge_tier` and `release_settle` addresses.
+the next apply. One that is archived, transferred or removed from the
+configuration leaves the state with its live settings unchanged.
 
 ---
 

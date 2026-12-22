@@ -106,9 +106,11 @@ resource "github_repository" "this" {
     }
   }
 
-  # Prevent TF from recreating or renaming existing repos on first apply.
+  # Prevent TF from recreating or renaming existing repos on first apply. A repo
+  # that leaves the configuration leaves the state and stays as it is on GitHub.
   lifecycle {
     prevent_destroy = true
+    destroy         = false
     ignore_changes = [
       # Auto-init only matters at creation; ignore so imports don't churn.
       auto_init,
@@ -133,6 +135,10 @@ resource "github_repository_vulnerability_alerts" "this" {
   count      = var.archived ? 0 : 1
   repository = github_repository.this.name
   enabled    = true
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 moved {
@@ -148,6 +154,10 @@ resource "github_repository_dependabot_security_updates" "this" {
   repository = github_repository.this.name
   enabled    = false
   depends_on = [github_repository_vulnerability_alerts.this]
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 moved {

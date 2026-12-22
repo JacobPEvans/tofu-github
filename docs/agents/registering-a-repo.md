@@ -20,7 +20,7 @@ also add its name to the enterprise-level main-source gate repository list.
 repo to override the enumerated values (an entry replaces them wholesale), to
 set `homepage_url`, `gitflow`, `family`, or `upstream_fork`, to keep an archived
 repo managed, or to create a repo that does not exist yet. `family` is optional
-and stays unset unless a value is supplied. The file is optional when the org
+and stays unset unless a value is supplied; dropping it keeps the live value. The file is optional when the org
 has no overrides.
 
 An entry may set `is_template: true` to make the repository a GitHub template.

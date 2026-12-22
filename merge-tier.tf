@@ -20,7 +20,7 @@ resource "github_organization_custom_properties" "merge_tier" {
 # standard for every repo (local.merge_tier_effective in merge-queue.tf).
 # Archived repos are read-only and skipped. Only repos that already exist get a
 # value; a repo this apply creates gets its value on the next apply.
-# prevent_destroy makes a search miss fail the plan instead of clearing a value.
+# A repo that leaves the set keeps its live value.
 resource "github_repository_custom_property" "merge_tier" {
   for_each = {
     for name, cfg in local.adopted_repos : name => cfg if !try(cfg.archived, false)
@@ -32,6 +32,6 @@ resource "github_repository_custom_property" "merge_tier" {
   property_value = [local.merge_tier_effective[each.key]]
 
   lifecycle {
-    prevent_destroy = true
+    destroy = false
   }
 }
