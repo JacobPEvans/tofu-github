@@ -2,7 +2,8 @@
 #
 # A repo is listed only when its most recent merged pull request reported the
 # context on its head commit, from the GitHub Actions app. `gate` is the thin
-# caller (`gate / Merge Gate`); `bare` is the inline alls-green job (`Merge Gate`).
+# caller (`gate / Merge Gate`); `bare` is the inline alls-green job (`Merge Gate`);
+# `ai-gate` is the AI review gate (`gate / AI Merge Gate`).
 # Repos reporting neither context are left out and stay ungated.
 #
 # Adding a repo to a list REQUIRES its check context to be live on every PR
@@ -27,3 +28,7 @@ merge_gate:
     bare:
       context: "Merge Gate"
       repos: []
+    ai-gate:
+      context: "gate / AI Merge Gate"
+      repos:
+        - pr-automation-fixture
