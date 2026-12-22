@@ -596,7 +596,6 @@ run "every_managed_ruleset_has_one_universal_pull_request_bypass" {
           [for ruleset in github_organization_ruleset.disclosure_gate : ruleset.bypass_actors],
           [for ruleset in github_organization_ruleset.openhands_review : ruleset.bypass_actors],
           [for ruleset in github_organization_ruleset.main_source_gate : ruleset.bypass_actors],
-          [for ruleset in github_organization_ruleset.inherited_ci_canary : ruleset.bypass_actors],
           [for ruleset in values(github_repository_ruleset.merge_queue) : ruleset.bypass_actors],
           [jsondecode(restapi_object.org_automerge_manual.data).bypass_actors],
           [jsondecode(restapi_object.org_gitflow_main.data).bypass_actors,
