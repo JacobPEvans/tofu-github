@@ -204,29 +204,16 @@ repos:
       - splunk
       - metrics
       - typescript
-  cribl-app-template:
-    visibility: public
-    family: cribl
-    gitflow: false
-    description: "Bare-bones Cribl App Platform starter generated with @cribl/apps"
-    topics:
-      - cribl
-      - cribl-app
-      - cribl-edge
-      - cribl-stream
-      - repository-template
-  # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
     family: cribl
     visibility: public
     fork_of: criblpacks/cribl-ubiquiti-syslog
-    description: "Unmodified fork of the Cribl Ubiquiti syslog pack (archived; install upstream releases)"
+    description: "Unmodified fork of the Cribl Ubiquiti syslog pack (install upstream releases)"
     topics:
       - cribl
       - cribl-pack
       - cribl-stream
       - ubiquiti
-    archived: true
   cc-stream-secret-redaction-io:
     visibility: public
     gitflow: false
