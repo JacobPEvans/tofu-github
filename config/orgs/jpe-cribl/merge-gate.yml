@@ -22,7 +22,6 @@ merge_gate:
         - cc-edge-codex-io
         - cc-edge-macos-diagnostic-reports-io
         - cc-edge-macos-firewall-io
-        - cc-edge-macos-power-thermal-io
         - cc-edge-macos-process-telemetry-io
         - cc-edge-macos-unified-logs-io
         - cc-edge-macos-ws-monitor-io

@@ -250,18 +250,6 @@ repos:
       - cribl-edge
       - cribl-pack
       - macos
-  cc-edge-macos-power-thermal-io:
-    visibility: public
-    gitflow: false
-    family: cribl
-    codeql_languages:
-      - actions
-    description: "Cribl Edge pack: macOS power, wired memory and thermal metrics"
-    topics:
-      - cribl
-      - cribl-edge
-      - cribl-pack
-      - macos
   cc-edge-mlx-serving-io:
     visibility: public
     gitflow: false
