@@ -51,8 +51,7 @@ The selected `config/orgs/<github_owner>/ai-untrusted.yml` defaults
 access only while live-enumerated, live-public and live-unarchived;
 repos.yml is never a fallback. `repos` adds names when `all_public` is
 false; `exclude` removes names from either selection. Every other unarchived
-repo, private ones included, is set to `false`, so a repo that turns private
-loses the access. An archived repo keeps its live value.
+repo, private or not, gets `false`. An archived repo keeps its live value.
 
 ### Push protection
 
@@ -238,7 +237,7 @@ tofu init -backend=false && tofu validate
 A repository created or renamed in an apply gets its custom properties,
 merge queue ruleset, and `revert-delay` and `release-settle` environments on
 the next apply. One that is archived, transferred or removed from the
-configuration leaves the state, and its live settings stay as they are.
+configuration leaves the state with its live settings unchanged.
 
 ---
 
