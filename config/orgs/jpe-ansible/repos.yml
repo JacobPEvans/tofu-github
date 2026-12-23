@@ -353,7 +353,8 @@ repos:
       - observability
       - monitoring
       - self-hosted
-  ansible-productivity-apps:
+  ansible-productivity:
+    renamed_from: ansible-productivity-apps
     visibility: public
     family: misc
     description: "Ansible playbooks: configure productivity apps from declared settings."
