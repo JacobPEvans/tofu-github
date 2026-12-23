@@ -303,22 +303,16 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
-      length(local.merge_gate_contexts) == 1 &&
-      local.merge_gate_contexts["gate"].context == "gate / Merge Gate" &&
-      one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id == 15368 &&
-      local.merge_gate_contexts["gate"].repos == tolist([
-        ".agents",
-        ".github",
-        "azure-pipelines-splunk-apps",
-        "prometheus-sql-exporter-collectors",
-        "splunk-homelab-alerts",
-        "splunk-homelab-dashboards",
-        "tofu-aws-bedrock",
-        "tofu-github",
-      ]) &&
-      length(github_organization_ruleset.org_merge_gate) == 1
+      contains(keys(local.merge_gate_contexts), "gate") &&
+      keys(github_organization_ruleset.org_merge_gate) == keys(local.merge_gate_contexts) &&
+      jsonencode({ for key, gate in local.merge_gate_contexts : key => { context = gate.context, repos = sort(gate.repos) } }) ==
+      jsonencode({ for key, gate in yamldecode(file("${path.module}/config/orgs/JacobPEvans/merge-gate.yml")).merge_gate.contexts : key => { context = gate.context, repos = sort(gate.repos) } }) &&
+      alltrue([
+        for ruleset in values(github_organization_ruleset.org_merge_gate) :
+        one(ruleset.rules[0].required_status_checks[0].required_check).integration_id == 15368
+      ])
     )
-    error_message = "JacobPEvans must require the gate context for its configured public repositories."
+    error_message = "JacobPEvans must require exactly the contexts and repositories of its merge-gate.yml."
   }
 
   assert {
