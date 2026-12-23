@@ -4,3 +4,4 @@ enforcement: active
 repos:
   - ansible-proxmox-apps
   - ansible-proxmox-ai
+exempt_release_app: true

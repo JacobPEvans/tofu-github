@@ -4,3 +4,4 @@ enforcement: active
 repos:
   - claude-code-plugins
   - merge-flow-fixture
+exempt_release_app: true
