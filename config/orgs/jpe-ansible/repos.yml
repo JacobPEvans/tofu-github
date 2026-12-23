@@ -61,6 +61,18 @@ repos:
       - automation
       - workflow-automation
       - ai
+  ansible-business:
+    renamed_from: ansible-homelab-apps
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab business applications, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - business
+      - self-hosted
+      - automation
   ansible-cicd:
     visibility: public
     auto_init: false
@@ -273,6 +285,7 @@ repos:
       - llm
   ansible-homelab-ai:
     visibility: public
+    archived: true
     gitflow: false
     family: homelab
     description: "Ansible configuration for homelab AI services, consuming the published inventory."
@@ -280,16 +293,6 @@ repos:
       - ansible
       - homelab
       - ai
-      - self-hosted
-      - automation
-  ansible-homelab-apps:
-    visibility: public
-    gitflow: false
-    family: homelab
-    description: "Ansible configuration for homelab applications, consuming the published inventory"
-    topics:
-      - ansible
-      - homelab
       - self-hosted
       - automation
   ansible-llm:
