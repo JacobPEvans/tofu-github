@@ -129,6 +129,14 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
+    condition = (
+      module.repo_settings["repo-graph"].pages_build_type == "workflow" &&
+      alltrue([for name, repo in module.repo_settings : repo.pages_build_type == null if name != "repo-graph"])
+    )
+    error_message = "Only a repo that sets pages_build_type may have its GitHub Pages managed."
+  }
+
+  assert {
     condition     = local.org == "JacobPEvans"
     error_message = "The selected org must come from the workspace owner."
   }

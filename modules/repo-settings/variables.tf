@@ -129,3 +129,14 @@ variable "actions_access_level" {
     error_message = "actions_access_level must be none, user, organization or enterprise."
   }
 }
+
+variable "pages_build_type" {
+  description = "Optional GitHub Pages build type. \"workflow\" publishes from GitHub Actions. Unset leaves Pages unmanaged."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.pages_build_type == null ? true : var.pages_build_type == "workflow"
+    error_message = "pages_build_type must be workflow when set."
+  }
+}

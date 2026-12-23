@@ -177,3 +177,18 @@ resource "github_actions_repository_access_level" "this" {
   repository   = github_repository.this.name
   access_level = var.actions_access_level
 }
+
+# GitHub Pages, published by the repository's own Actions workflow. Unset
+# (var.pages_build_type = null) leaves the live setting unmanaged. An archived
+# repository rejects settings changes, so it gets no Pages resource. A repository
+# that drops the key keeps its site.
+resource "github_repository_pages" "this" {
+  count = var.pages_build_type == null || var.archived ? 0 : 1
+
+  repository = github_repository.this.name
+  build_type = var.pages_build_type
+
+  lifecycle {
+    destroy = false
+  }
+}
