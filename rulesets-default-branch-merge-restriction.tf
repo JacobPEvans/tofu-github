@@ -1,6 +1,6 @@
 # Restrict updates of selected default branches to the listed pull-request bypass actors.
 # merge-restriction.yml may set `enforcement` (disabled, evaluate or active); the default is active.
-# Apps in its `exempt_app_ids` are never evaluated against this ruleset, so GitHub auto-merge completes for them.
+# With `exempt_release_app: true` the release App is never evaluated against this ruleset, so its auto-merge completes.
 resource "github_organization_ruleset" "org_default_branch_merge_restriction" {
   count       = length(local.merge_restriction_config.repos) == 0 ? 0 : 1
   name        = "org-default-branch-merge-restriction"

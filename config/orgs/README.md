@@ -11,8 +11,8 @@ Shared policy values stay in `config/commit-message-pattern.txt` and
 Required workflow gates are enabled by `config/orgs/<github_owner>/required-workflows.yml`.
 
 Default-branch merge restrictions use `config/orgs/<github_owner>/merge-restriction.yml` with a `repos` list.
-The ruleset is created only when that list is non-empty. Apps in the optional `exempt_app_ids` list are not
-evaluated against this ruleset; every other ruleset still applies to them.
+The ruleset is created only when that list is non-empty. With `exempt_release_app: true` the release App is
+not evaluated against this ruleset; every other ruleset still applies to it.
 
 A `repos.yml` entry may set `codeql_languages` to pin the CodeQL default-setup languages on a public repository.
 
