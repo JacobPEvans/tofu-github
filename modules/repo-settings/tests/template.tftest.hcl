@@ -49,6 +49,22 @@ run "template_options_configure_the_repository" {
   }
 }
 
+run "auto_init_false_creates_an_empty_repository" {
+  command = plan
+
+  variables {
+    name        = "empty-repo"
+    description = "Repository whose first push brings its history"
+    visibility  = "public"
+    auto_init   = false
+  }
+
+  assert {
+    condition     = github_repository.this.auto_init == false
+    error_message = "auto_init = false must create the repository without a first commit."
+  }
+}
+
 run "template_can_include_all_branches" {
   command = plan
 
