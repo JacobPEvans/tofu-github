@@ -24,6 +24,10 @@ resource "github_repository_custom_property" "upstream_fork" {
   property_name  = github_organization_custom_properties.upstream_fork.property_name
   property_type  = "true_false"
   property_value = ["true"]
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 removed {
