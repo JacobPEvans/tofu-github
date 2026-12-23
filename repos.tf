@@ -105,6 +105,8 @@ module "repo_settings" {
   is_template = try(each.value.is_template, false)
   # Optional — absent template leaves the creation source unset.
   template = try(each.value.template, null)
+  # Optional — absent pages_build_type leaves GitHub Pages unmanaged.
+  pages_build_type = try(each.value.pages_build_type, null)
 }
 
 moved {

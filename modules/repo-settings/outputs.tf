@@ -18,6 +18,11 @@ output "homepage_url" {
   value       = github_repository.this.homepage_url
 }
 
+output "pages_build_type" {
+  description = "The managed GitHub Pages build type, or null when Pages is unmanaged."
+  value       = one(github_repository_pages.this[*].build_type)
+}
+
 output "actions_access_level" {
   description = "The managed GitHub Actions access level, or null when the live setting is unmanaged."
   value       = one(github_actions_repository_access_level.this[*].access_level)

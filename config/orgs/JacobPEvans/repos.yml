@@ -166,3 +166,16 @@ repos:
       - ai-agents
       - vale
       - writing
+  repo-graph:
+    visibility: public
+    gitflow: false
+    family: docs
+    description: "Interactive dependency graph of the public repositories in the JacobPEvans organizations"
+    topics:
+      - dependency-graph
+      - github-actions
+      - github-pages
+      - renovate
+      - visualization
+    homepage_url: https://jacobpevans.github.io/repo-graph/
+    pages_build_type: workflow
