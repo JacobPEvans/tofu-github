@@ -1,2 +1,3 @@
 repos:
   - x
+exempt_app_ids: [2]

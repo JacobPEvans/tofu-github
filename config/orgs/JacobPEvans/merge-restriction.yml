@@ -4,3 +4,5 @@ enforcement: active
 repos:
   - .github-ai
   - .github
+exempt_app_ids:
+  - 3923580 # release App
