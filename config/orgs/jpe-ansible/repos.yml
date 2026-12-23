@@ -227,6 +227,17 @@ repos:
       - proxmox
       - proxmox-ve
       - homelab
+  ansible-collection-qdrant:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection that installs and configures the Qdrant vector database"
+    topics:
+      - ansible
+      - ansible-collection
+      - qdrant
+      - vector-database
+      - homelab
   ansible-collection-twenty:
     visibility: public
     gitflow: false
