@@ -108,7 +108,6 @@ resource "github_organization_ruleset" "org_major_tags" {
   }
 
   bypass_actors {
-    actor_id    = local.rulesets_defaults.organization_admin_actor_id
     actor_type  = "OrganizationAdmin"
     bypass_mode = "always"
   }

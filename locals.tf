@@ -30,6 +30,18 @@ locals {
     for actor in local.universal_bypass_actors : actor
     if actor.actor_type == "OrganizationAdmin"
   ]
+  # GitHub returns the administrators first, then the Apps by number. The same
+  # order here keeps the next plan empty.
+  app_bypass_actors = {
+    for name, app_ids in {
+      automerge      = local.automerge_bypass_app_ids
+      docs_publisher = local.docs_publisher_bypass_app_ids
+      review_gate    = toset(local.release_app_ids)
+      } : name => concat(local.trunk_based_bypass_actors, [
+        for actor_id in setunion(app_ids, local.rulesets_defaults.universal_bypass_app_ids) :
+        { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }
+    ])
+  }
   central          = yamldecode(file("${path.module}/config/central.yml"))
   ruleset_imports  = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
   actions_defaults = local.rulesets_defaults.actions

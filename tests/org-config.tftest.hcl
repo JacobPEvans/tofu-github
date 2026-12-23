@@ -1730,7 +1730,7 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
       github_organization_ruleset.org_major_tags.rules[0].update &&
       github_organization_ruleset.org_major_tags.rules[0].deletion &&
       length(github_organization_ruleset.org_major_tags.bypass_actors) == 1 + length(local.release_app_ids) &&
-      length([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == local.rulesets_defaults.organization_admin_actor_id && actor.bypass_mode == "always"]) == 1 &&
+      length([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && coalesce(actor.actor_id, 0) == 0 && actor.bypass_mode == "always"]) == 1 &&
       toset([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor.actor_id if actor.actor_type == "Integration" && actor.bypass_mode == "always"]) == toset(local.release_app_ids)
     )
     error_message = "The org tag ruleset must protect only one- and two-digit major tags across all repositories, with only the release App and OrganizationAdmin allowed to bypass."
