@@ -1400,6 +1400,19 @@ run "default_branch_merge_restriction_uses_owner_repos_and_bypass_apps" {
     codeql_import_enabled     = false
   }
 
+  override_data {
+    target = data.github_actions_organization_variables.org
+    values = {
+      variables = [{
+        name       = "GH_ACTION_RELEASE_PLEASE_APP_ID"
+        value      = "2"
+        visibility = "all"
+        created_at = "2026-01-01T00:00:00Z"
+        updated_at = "2026-01-01T00:00:00Z"
+      }]
+    }
+  }
+
   assert {
     condition = (
       length(github_organization_ruleset.org_default_branch_merge_restriction) == 1 &&
@@ -1420,11 +1433,12 @@ run "default_branch_merge_restriction_uses_owner_repos_and_bypass_apps" {
   assert {
     condition = (
       length(github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors) == 2 + length(local.universal_bypass_actors) &&
-      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 2 + length(local.rulesets_defaults.universal_bypass_app_ids) &&
+      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 1 + length(local.rulesets_defaults.universal_bypass_app_ids) &&
+      [for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.bypass_mode == "exempt"] == [2] &&
       toset([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == toset(concat([1, 2], local.rulesets_defaults.universal_bypass_app_ids)) &&
       length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == null && actor.bypass_mode == "pull_request"]) == 1
     )
-    error_message = "The canary ruleset must allow both configured apps and OrganizationAdmin to bypass through pull requests only."
+    error_message = "The canary ruleset must exempt only the release app and let the other app and OrganizationAdmin bypass through pull requests only."
   }
 }
 

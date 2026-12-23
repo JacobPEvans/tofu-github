@@ -4,3 +4,4 @@ enforcement: active
 repos:
   - .github-ai
   - .github
+exempt_release_app: true

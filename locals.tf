@@ -61,6 +61,7 @@ locals {
   merge_restriction_config = try(yamldecode(file("${local.org_config_dir}/merge-restriction.yml")), {
     repos = []
   })
+  merge_restriction_exempt_app_ids   = toset(try(local.merge_restriction_config.exempt_release_app, false) ? local.release_app_ids : [])
   docs_publisher                     = try(yamldecode(file("${local.org_config_dir}/docs-publisher.yml")), {})
   required_workflows_config          = try(yamldecode(file("${local.org_config_dir}/required-workflows.yml")), {})
   trunk_based_config                 = try(yamldecode(file("${local.org_config_dir}/trunk-based.yml")), { enabled = false })
