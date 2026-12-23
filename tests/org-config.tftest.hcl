@@ -129,8 +129,11 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = module.repo_settings["repo-graph"].pages_build_type == "workflow"
-    error_message = "pages_build_type in repos.yml must reach the repo-settings module."
+    condition = (
+      module.repo_settings["repo-graph"].pages_build_type == "workflow" &&
+      alltrue([for name, repo in module.repo_settings : repo.pages_build_type == null if name != "repo-graph"])
+    )
+    error_message = "Only a repo that sets pages_build_type may have its GitHub Pages managed."
   }
 
   assert {
