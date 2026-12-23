@@ -212,6 +212,17 @@ repos:
       - ansible-collection
       - ai-trader
       - homelab
+  ansible-hermes:
+    visibility: public
+    gitflow: false
+    family: ai
+    description: "Ansible configuration for the homelab Hermes agents, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - hermes
+      - ai-agents
+      - llm
   ansible-homelab-ai:
     visibility: public
     gitflow: false
@@ -233,6 +244,17 @@ repos:
       - homelab
       - self-hosted
       - automation
+  ansible-llm:
+    visibility: public
+    gitflow: false
+    family: ai
+    description: "Ansible configuration for homelab model serving and routing, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - llm
+      - ai
+      - self-hosted
   ansible-nautobot:
     visibility: public
     gitflow: true
@@ -244,6 +266,28 @@ repos:
       - nautobot
       - network-automation
       - jinja2
+  ansible-networking:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab networking services, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - networking
+      - self-hosted
+      - automation
+  ansible-observability:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab observability services, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - observability
+      - monitoring
+      - self-hosted
   ansible-productivity-apps:
     visibility: public
     family: misc
