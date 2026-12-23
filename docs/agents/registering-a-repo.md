@@ -29,6 +29,9 @@ To create a repository from a template, set `template` to an object containing
 `false`. GitHub drops the template source after creation, so Terraform ignores
 changes to that source for existing repositories.
 
+An entry may set `auto_init: false` to create the repository empty, so that its
+first push can bring an existing history. Existing repositories ignore it.
+
 An entry may set `pages_build_type: workflow` to publish GitHub Pages from
 GitHub Actions. An entry that omits it leaves the repository's Pages settings
 unmanaged. If the repository already has a Pages site, import it into

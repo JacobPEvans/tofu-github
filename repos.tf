@@ -101,6 +101,8 @@ module "repo_settings" {
   fork_of = try(each.value.fork_of, null)
   # Optional, like fork_of.
   actions_access_level = try(each.value.actions_access_level, null)
+  # Optional — absent auto_init uses the module default (`true`).
+  auto_init = try(each.value.auto_init, true)
   # Optional — absent is_template uses the module default (`false`).
   is_template = try(each.value.is_template, false)
   # Optional — absent template leaves the creation source unset.

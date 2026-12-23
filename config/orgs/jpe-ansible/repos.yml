@@ -214,6 +214,7 @@ repos:
       - homelab
   ansible-hermes:
     visibility: public
+    auto_init: false
     gitflow: false
     family: ai
     description: "Ansible configuration for the homelab Hermes agents, consuming the published inventory"
@@ -246,6 +247,7 @@ repos:
       - automation
   ansible-llm:
     visibility: public
+    auto_init: false
     gitflow: false
     family: ai
     description: "Ansible configuration for homelab model serving and routing, consuming the published inventory"
@@ -268,6 +270,7 @@ repos:
       - jinja2
   ansible-networking:
     visibility: public
+    auto_init: false
     gitflow: false
     family: homelab
     description: "Ansible configuration for homelab networking services, consuming the published inventory"
@@ -279,6 +282,7 @@ repos:
       - automation
   ansible-observability:
     visibility: public
+    auto_init: false
     gitflow: false
     family: homelab
     description: "Ansible configuration for homelab observability services, consuming the published inventory"
