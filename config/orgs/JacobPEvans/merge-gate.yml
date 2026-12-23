@@ -25,3 +25,7 @@ merge_gate:
         - splunk-homelab-dashboards
         - tofu-aws-bedrock
         - tofu-github
+    unit-tests:
+      context: unit-tests
+      repos:
+        - .github-ai
