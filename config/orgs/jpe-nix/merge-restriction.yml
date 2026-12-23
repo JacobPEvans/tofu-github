@@ -4,3 +4,4 @@ enforcement: active
 repos:
   - nix-ai
   - nix-home
+exempt_release_app: true
