@@ -46,6 +46,9 @@
 #                are written to the repository custom property.
 #   allow_update_branch: Optional, defaults to false. Shows the "Update branch"
 #                button on pull requests whose head is behind the base.
+#   pages_build_type: Optional, defaults to unset. Set to `workflow` to publish
+#                GitHub Pages from GitHub Actions. Import a site that already
+#                exists before setting this; removing it keeps the site.
 #   fork_of:     Optional, defaults to unset. Set to `<owner>/<repo>` to create
 #                this repository as a fork of that public upstream. The owner
 #                and repository name are passed separately to the GitHub

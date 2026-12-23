@@ -31,7 +31,8 @@ changes to that source for existing repositories.
 
 An entry may set `pages_build_type: workflow` to publish GitHub Pages from
 GitHub Actions. An entry that omits it leaves the repository's Pages settings
-unmanaged.
+unmanaged. If the repository already has a Pages site, import it into
+`github_repository_pages` first, because GitHub refuses to create a second one.
 
 Repository names and metadata that must stay outside this public source are
 read from a protected OpenBao KV v2 document under the `secret` mount, under
