@@ -25,6 +25,18 @@ repos:
       - organization-defaults
       - open-source
       - github
+  ansible-agents:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: ai
+    description: "Ansible configuration for homelab coding agents and their sandboxes, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - agents
+      - ai-agents
+      - self-hosted
   ansible-ai-agents:
     visibility: public
     gitflow: true
@@ -37,6 +49,30 @@ repos:
       - hermes
       - automation
       - jinja2
+  ansible-automation:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: ai
+    description: "Ansible configuration for homelab workflow automation: Dify, Langflow, LangGraph, n8n and their helpers"
+    topics:
+      - ansible
+      - homelab
+      - automation
+      - workflow-automation
+      - ai
+  ansible-cicd:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab CI/CD services, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - cicd
+      - ci-cd
+      - devops
   ansible-collection-ai-apps:
     visibility: public
     gitflow: true
@@ -212,6 +248,17 @@ repos:
       - ansible-collection
       - ai-trader
       - homelab
+  ansible-database:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab databases, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - database
+      - self-hosted
   ansible-hermes:
     visibility: public
     auto_init: false
@@ -341,6 +388,28 @@ repos:
       - siem
       - splunk
     homepage_url: https://docs.jacobpevans.com/observability/repos/ansible-splunk
+  ansible-storage:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab object storage and backups, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - storage
+      - self-hosted
+  ansible-workstation:
+    visibility: public
+    auto_init: false
+    gitflow: false
+    family: homelab
+    description: "Ansible configuration for homelab workstations, consuming the published inventory"
+    topics:
+      - ansible
+      - homelab
+      - workstation
+      - dotfiles
   ansible-youtrack:
     visibility: public
     gitflow: true
