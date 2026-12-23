@@ -1,4 +1,5 @@
 mock_provider "restapi" {}
+mock_provider "vault" {}
 
 run "valid_name_plans_one_create" {
   command = plan
