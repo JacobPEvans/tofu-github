@@ -321,10 +321,7 @@ resource "restapi_object" "org_review_gate" {
         allowed_merge_methods             = local.branch_protection_defaults.allowed_merge_methods
       })
     }]
-    bypass_actors = concat(
-      [for actor_id in toset(local.release_app_ids) : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
-      [for actor in local.universal_bypass_actors : actor if !contains(toset(local.release_app_ids), coalesce(actor.actor_id, 0))],
-    )
+    bypass_actors = local.app_bypass_actors.review_gate
   })
 
   depends_on = [github_organization_custom_properties.gitflow]

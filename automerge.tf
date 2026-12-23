@@ -82,9 +82,6 @@ resource "restapi_object" "org_automerge_manual" {
         allowed_merge_methods             = ["merge", "squash", "rebase"]
       })
     }]
-    bypass_actors = concat(
-      [for actor_id in local.automerge_bypass_app_ids : { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }],
-      [for actor in local.universal_bypass_actors : actor if !contains(local.automerge_bypass_app_ids, coalesce(actor.actor_id, 0))],
-    )
+    bypass_actors = local.app_bypass_actors.automerge
   })
 }

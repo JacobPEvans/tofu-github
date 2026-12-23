@@ -7,9 +7,6 @@ universal_bypass_app_ids: [5274352]
 # Apps that may push unsigned commits to non-protected branches.
 signature_bypass_app_ids: [2956476]
 
-# GitHub's ruleset actor identifier for the organization administrator role.
-organization_admin_actor_id: 1
-
 # Consumed by github_organization_ruleset.org_push_protection. Native GitHub
 # push rules — enforced at the git layer without any workflow involvement.
 push_protection:
