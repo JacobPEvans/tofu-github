@@ -38,6 +38,11 @@ resource "github_issue_labels" "org" {
       description = label.value.description
     }
   }
+
+  # A repo that leaves the set keeps its labels.
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Per-label state from github_issue_label.org leaves state without deleting

@@ -18,15 +18,25 @@ merge_gate:
       context: "gate / Merge Gate"
       repos:
         - .agents
+        - agent-skills
         - .github
         - ansible-collection-llm-serving
         - ansible-collection-platform
         - ansible-nautobot
-        - ansible-productivity-apps
+        - ansible-productivity
         - ansible-splunk
         - homelab-contracts
     bare:
       context: "Merge Gate"
       repos:
+        - ansible-agents
         - ansible-ai-agents
+        - ansible-cicd
+        - ansible-database
+        - ansible-hermes
+        - ansible-llm
+        - ansible-networking
+        - ansible-observability
         - ansible-secrets-management
+        - ansible-smarthome
+        - ansible-storage

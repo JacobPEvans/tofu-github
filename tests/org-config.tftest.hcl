@@ -129,6 +129,14 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
+    condition = (
+      module.repo_settings["repo-graph"].pages_build_type == "workflow" &&
+      alltrue([for name, repo in module.repo_settings : repo.pages_build_type == null if name != "repo-graph"])
+    )
+    error_message = "Only a repo that sets pages_build_type may have its GitHub Pages managed."
+  }
+
+  assert {
     condition     = local.org == "JacobPEvans"
     error_message = "The selected org must come from the workspace owner."
   }
@@ -171,7 +179,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
       length(github_actions_variable.pr_reconcile_owners) == 1 &&
       github_actions_variable.pr_reconcile_owners[0].repository == ".github-ai" &&
       github_actions_variable.pr_reconcile_owners[0].variable_name == "PR_RECONCILE_OWNERS" &&
-      github_actions_variable.pr_reconcile_owners[0].value == "JacobPEvans,dryvist,JacobPEvans-ai,jpe-nix,jpe-private,jpe-ansible,jpe-cribl,jpe-splunk,jpe-openbao-plugin-secrets"
+      github_actions_variable.pr_reconcile_owners[0].value == "JacobPEvans,dryvist,JacobPEvans-ai,jpe-nix,jpe-private,jpe-ansible,jpe-splunk,jpe-openbao-plugin-secrets"
     )
     error_message = "The PR Reconcile owners variable must come from the owner's pr-reconcile.yml."
   }
@@ -284,7 +292,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
+    condition     = length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
     error_message = "Absent optional org files must disable their opt-in policies."
   }
 
@@ -295,29 +303,23 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
 
   assert {
     condition = (
-      length(local.merge_gate_contexts) == 1 &&
-      local.merge_gate_contexts["gate"].context == "gate / Merge Gate" &&
-      one(github_organization_ruleset.org_merge_gate["gate"].rules[0].required_status_checks[0].required_check).integration_id == 15368 &&
-      local.merge_gate_contexts["gate"].repos == tolist([
-        ".agents",
-        ".github",
-        "azure-pipelines-splunk-apps",
-        "prometheus-sql-exporter-collectors",
-        "splunk-homelab-alerts",
-        "splunk-homelab-dashboards",
-        "tofu-aws-bedrock",
-        "tofu-github",
-      ]) &&
-      length(github_organization_ruleset.org_merge_gate) == 1
+      contains(keys(local.merge_gate_contexts), "gate") &&
+      keys(github_organization_ruleset.org_merge_gate) == keys(local.merge_gate_contexts) &&
+      jsonencode({ for key, gate in local.merge_gate_contexts : key => { context = gate.context, repos = sort(gate.repos) } }) ==
+      jsonencode({ for key, gate in yamldecode(file("${path.module}/config/orgs/JacobPEvans/merge-gate.yml")).merge_gate.contexts : key => { context = gate.context, repos = sort(gate.repos) } }) &&
+      alltrue([
+        for ruleset in values(github_organization_ruleset.org_merge_gate) :
+        one(ruleset.rules[0].required_status_checks[0].required_check).integration_id == 15368
+      ])
     )
-    error_message = "JacobPEvans must require the gate context for its configured public repositories."
+    error_message = "JacobPEvans must require exactly the contexts and repositories of its merge-gate.yml."
   }
 
   assert {
     condition = (
       alltrue([
         for name in setunion(
-          toset([".github", ".github-private", ".agents"]),
+          toset([".github", ".github-private"]),
           toset(keys(data.github_repository.enumerated)),
           toset(keys(local.repos_config.repos)),
         ) : contains(keys(local.managed_repos), name)
@@ -623,9 +625,11 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
     condition = (
       github_actions_runner_group.private["runners-private"].name == "runners-private" &&
       github_actions_runner_group.private["runners-private"].visibility == "all" &&
-      !github_actions_runner_group.private["runners-private"].allows_public_repositories
+      !github_actions_runner_group.private["runners-private"].allows_public_repositories &&
+      github_actions_runner_group.private["runners-public"].visibility == "all" &&
+      github_actions_runner_group.private["runners-public"].allows_public_repositories
     )
-    error_message = "The runners-private group must be visible to all repositories and deny public repository access."
+    error_message = "Both groups must be visible to all repositories, and only runners-public may allow public ones."
   }
 }
 
@@ -1128,7 +1132,6 @@ run "placeholder_org_disables_org_specific_extras" {
       length(github_organization_webhook.hermes_pr_review) == 0,
       length(github_organization_webhook.event_queue) == 0,
       length(github_actions_variable.iac_drift_enabled) == 0,
-      length(github_organization_ruleset.org_copilot_review) == 0,
       length(github_organization_ruleset.org_merge_gate) == 0,
       length(github_repository_custom_property.upstream_fork) == 0,
       length(restapi_object.org_upstream_fork_protection) == 0,
@@ -1145,7 +1148,7 @@ run "placeholder_org_disables_org_specific_extras" {
   }
 
   assert {
-    condition     = length(module.repo_settings) == 4
+    condition     = length(module.repo_settings) == 3
     error_message = "Shared repository settings must remain enabled."
   }
 }
@@ -1389,6 +1392,19 @@ run "default_branch_merge_restriction_uses_owner_repos_and_bypass_apps" {
     codeql_import_enabled     = false
   }
 
+  override_data {
+    target = data.github_actions_organization_variables.org
+    values = {
+      variables = [{
+        name       = "GH_ACTION_RELEASE_PLEASE_APP_ID"
+        value      = "2"
+        visibility = "all"
+        created_at = "2026-01-01T00:00:00Z"
+        updated_at = "2026-01-01T00:00:00Z"
+      }]
+    }
+  }
+
   assert {
     condition = (
       length(github_organization_ruleset.org_default_branch_merge_restriction) == 1 &&
@@ -1409,11 +1425,12 @@ run "default_branch_merge_restriction_uses_owner_repos_and_bypass_apps" {
   assert {
     condition = (
       length(github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors) == 2 + length(local.universal_bypass_actors) &&
-      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 2 + length(local.rulesets_defaults.universal_bypass_app_ids) &&
+      length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "Integration" && actor.bypass_mode == "pull_request"]) == 1 + length(local.rulesets_defaults.universal_bypass_app_ids) &&
+      [for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.bypass_mode == "exempt"] == [2] &&
       toset([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor.actor_id if actor.actor_type == "Integration"]) == toset(concat([1, 2], local.rulesets_defaults.universal_bypass_app_ids)) &&
       length([for actor in github_organization_ruleset.org_default_branch_merge_restriction[0].bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == null && actor.bypass_mode == "pull_request"]) == 1
     )
-    error_message = "The canary ruleset must allow both configured apps and OrganizationAdmin to bypass through pull requests only."
+    error_message = "The canary ruleset must exempt only the release app and let the other app and OrganizationAdmin bypass through pull requests only."
   }
 }
 
@@ -1711,7 +1728,7 @@ run "merge_gate_follows_the_owner_file_without_org_extras" {
       github_organization_ruleset.org_major_tags.rules[0].update &&
       github_organization_ruleset.org_major_tags.rules[0].deletion &&
       length(github_organization_ruleset.org_major_tags.bypass_actors) == 1 + length(local.release_app_ids) &&
-      length([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && actor.actor_id == local.rulesets_defaults.organization_admin_actor_id && actor.bypass_mode == "always"]) == 1 &&
+      length([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor if actor.actor_type == "OrganizationAdmin" && coalesce(actor.actor_id, 0) == 0 && actor.bypass_mode == "always"]) == 1 &&
       toset([for actor in github_organization_ruleset.org_major_tags.bypass_actors : actor.actor_id if actor.actor_type == "Integration" && actor.bypass_mode == "always"]) == toset(local.release_app_ids)
     )
     error_message = "The org tag ruleset must protect only one- and two-digit major tags across all repositories, with only the release App and OrganizationAdmin allowed to bypass."
@@ -1747,6 +1764,47 @@ run "repos_yml_homepage_url_reaches_repository_settings" {
   }
 }
 
+run "a_renamed_repository_is_adopted_by_its_previous_name" {
+  command = plan
+
+  variables {
+    github_owner              = "tofu-test-rename"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  override_data {
+    target = data.github_repositories.org
+    values = {
+      names = ["old-name", "other"]
+    }
+  }
+
+  override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["old-name", "other"]
+    }
+  }
+
+  assert {
+    condition = (
+      local.import_ids == { new-name = "old-name", other = "other" } &&
+      contains(keys(module.repo_settings), "new-name") &&
+      !contains(keys(module.repo_settings), "old-name")
+    )
+    error_message = "A renamed repository is managed under its new name and imported by the name that is live."
+  }
+
+  assert {
+    condition = (
+      toset(keys(github_repository_custom_property.gitflow)) == toset(["other"]) &&
+      length(github_repository_custom_property.family) == 0
+    )
+    error_message = "Properties are set by live name, so a renamed repository gets them on the apply after the rename."
+  }
+}
+
 run "ai_untrusted_defaults_missing_config_to_public_unarchived" {
   command = plan
 
@@ -1764,7 +1822,7 @@ run "ai_untrusted_defaults_missing_config_to_public_unarchived" {
   }
 
   assert {
-    condition     = contains(keys(github_repository_custom_property.ai_untrusted_ok), "public-sample")
+    condition     = contains(local.ai_untrusted_ok_repos, "public-sample")
     error_message = "A missing AI-untrusted config defaults to all managed public repositories."
   }
 }
@@ -1787,7 +1845,7 @@ run "ai_untrusted_false_selects_only_the_synthetic_listed_repository" {
 
   assert {
     condition = (
-      toset(keys(github_repository_custom_property.ai_untrusted_ok)) == toset(["public-sample"])
+      local.ai_untrusted_ok_repos == toset(["public-sample"])
     )
     error_message = "all_public false opts only listed public repositories into lower-trust AI sandbox access."
   }
@@ -1810,6 +1868,13 @@ run "ai_untrusted_never_selects_a_named_private_repository" {
   }
 
   override_data {
+    target = data.github_repositories.existing
+    values = {
+      names = ["private-sample"]
+    }
+  }
+
+  override_data {
     target = data.github_repository.enumerated
     values = {
       visibility = "private"
@@ -1818,8 +1883,11 @@ run "ai_untrusted_never_selects_a_named_private_repository" {
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "private-sample")
-    error_message = "A named repository receives the property only while its live visibility is public."
+    condition = (
+      !contains(local.ai_untrusted_ok_repos, "private-sample") &&
+      github_repository_custom_property.ai_untrusted_ok["private-sample"].property_value == toset(["false"])
+    )
+    error_message = "A named repository is set to true only while its live visibility is public, and to false otherwise."
   }
 }
 
@@ -1848,7 +1916,7 @@ run "ai_untrusted_never_selects_a_named_archived_repository" {
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "archived-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "archived-sample")
     error_message = "A named repository receives the property only while it is unarchived."
   }
 }
@@ -1872,16 +1940,16 @@ run "ai_untrusted_exclude_removes_a_public_repository" {
   override_data {
     target = data.github_repositories.existing
     values = {
-      names = []
+      names = ["sample", "other-public"]
     }
   }
 
   assert {
     condition = (
-      !contains(keys(github_repository_custom_property.ai_untrusted_ok), "sample") &&
-      contains(keys(github_repository_custom_property.ai_untrusted_ok), "other-public")
+      github_repository_custom_property.ai_untrusted_ok["sample"].property_value == toset(["false"]) &&
+      github_repository_custom_property.ai_untrusted_ok["other-public"].property_value == toset(["true"])
     )
-    error_message = "The exclude list removes a public repository from the all-public selection."
+    error_message = "An excluded public repository is set to false, and every other public repository to true."
   }
 }
 
@@ -1909,7 +1977,7 @@ run "ai_untrusted_never_selects_a_declared_repository_missing_from_the_live_enum
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "missing-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "missing-sample")
     error_message = "A repository declared public in repos.yml but absent from the live enumeration is never selected."
   }
 }
@@ -1946,7 +2014,7 @@ run "ai_untrusted_never_selects_a_live_archived_repository_when_repos_yml_omits_
   }
 
   assert {
-    condition     = !contains(keys(github_repository_custom_property.ai_untrusted_ok), "live-archived-sample")
+    condition     = !contains(local.ai_untrusted_ok_repos, "live-archived-sample")
     error_message = "A live repository that is archived is never selected, even when its repos.yml entry omits the archived key."
   }
 }

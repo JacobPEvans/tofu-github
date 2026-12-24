@@ -2,4 +2,6 @@
 # merged by the GitHub Apps in the merge_bypass_app_ids workspace variable.
 enforcement: active
 repos:
+  - claude-code-plugins
   - merge-flow-fixture
+exempt_release_app: true

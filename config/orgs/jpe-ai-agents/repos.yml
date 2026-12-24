@@ -1,0 +1,15 @@
+# Per-repo overrides for jpe-ai-agents repositories managed by tofu-github.
+repos:
+  agent-skills:
+    renamed_from: .agents
+    visibility: public
+    gitflow: false
+    family: profile
+    description: "Shared agent skills for Claude Code, Codex and Antigravity: pull requests, delegation, homelab operations and skill authoring."
+    topics:
+      - agent-skills
+      - ai-agents
+      - claude-code
+      - codex
+      - antigravity
+      - github-workflow

@@ -51,7 +51,7 @@ resource "github_organization_custom_properties" "gitflow" {
 # over from repo creation, which would otherwise keep a trunk repo under the
 # property-targeted git-flow rulesets. Archived repos are read-only and skipped.
 # Only repos that already exist get a value; a repo this apply creates gets its
-# value on the next apply. prevent_destroy makes a search miss fail the plan.
+# value on the next apply. A repo that leaves the set keeps its live value.
 resource "github_repository_custom_property" "gitflow" {
   for_each = toset([
     for name, cfg in local.adopted_repos : name if !try(cfg.archived, false)
@@ -63,7 +63,7 @@ resource "github_repository_custom_property" "gitflow" {
   property_value = [tostring(contains(local.gitflow_repos, each.value))]
 
   lifecycle {
-    prevent_destroy = true
+    destroy = false
   }
 }
 
@@ -76,13 +76,18 @@ moved {
 # CREATES the branch — it does not reconcile later divergence — so once develop
 # exists and moves ahead of main through normal git-flow work, Terraform leaves
 # its ref alone. source_branch = main requires main to already exist (it does on
-# every pilot repo).
+# every pilot repo). A repo that leaves the configuration keeps its branches:
+# destroy = false only drops them from state.
 resource "github_branch" "develop" {
   for_each = local.gitflow_branch_repos
 
   repository    = each.value
   branch        = "develop"
   source_branch = "main"
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Existing collection develop branches remain untouched. They are adopted only
@@ -122,6 +127,10 @@ resource "github_branch_default" "develop" {
   branch = local.trunk_based_config.enabled ? "main" : (
     contains(local.collection_rule_repos, each.key) ? "main" : github_branch.develop[each.key].branch
   )
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Adopt a default branch that is already develop, from the same live-org set
@@ -155,6 +164,10 @@ resource "github_branch" "main_from_renovate_preset" {
   repository    = each.value
   branch        = "main"
   source_branch = "chore/renovate-inherit-preset"
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 # Make the seeded main branch the default after it has been created.
@@ -163,4 +176,8 @@ resource "github_branch_default" "main_from_renovate_preset" {
 
   repository = each.value
   branch     = github_branch.main_from_renovate_preset[each.key].branch
+
+  lifecycle {
+    destroy = false
+  }
 }

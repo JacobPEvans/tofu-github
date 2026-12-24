@@ -20,6 +20,12 @@ variable "homepage_url" {
   default     = null
 }
 
+variable "auto_init" {
+  description = "Whether a created repository starts with a first commit. False creates it empty, for a first push that brings its own history. Existing repositories ignore it."
+  type        = bool
+  default     = true
+}
+
 variable "is_template" {
   description = "Whether this repository can be used as a GitHub template repository."
   type        = bool
@@ -127,5 +133,16 @@ variable "actions_access_level" {
   validation {
     condition     = var.actions_access_level == null ? true : contains(["none", "user", "organization", "enterprise"], var.actions_access_level)
     error_message = "actions_access_level must be none, user, organization or enterprise."
+  }
+}
+
+variable "pages_build_type" {
+  description = "Optional GitHub Pages build type. \"workflow\" publishes from GitHub Actions. Unset leaves Pages unmanaged."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.pages_build_type == null ? true : var.pages_build_type == "workflow"
+    error_message = "pages_build_type must be workflow when set."
   }
 }

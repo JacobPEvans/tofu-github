@@ -52,8 +52,8 @@ resource "github_repository" "this" {
 
   visibility = var.visibility
   archived   = var.archived
-  # A created repo gets a default branch so PRs can target it.
-  auto_init = true
+  # By default a created repo gets a default branch so PRs can target it.
+  auto_init = var.auto_init
 
   has_issues      = true
   has_wiki        = false
@@ -106,9 +106,11 @@ resource "github_repository" "this" {
     }
   }
 
-  # Prevent TF from recreating or renaming existing repos on first apply.
+  # Prevent TF from recreating or renaming existing repos on first apply. A repo
+  # that leaves the configuration leaves the state and stays as it is on GitHub.
   lifecycle {
     prevent_destroy = true
+    destroy         = false
     ignore_changes = [
       # Auto-init only matters at creation; ignore so imports don't churn.
       auto_init,
@@ -133,6 +135,10 @@ resource "github_repository_vulnerability_alerts" "this" {
   count      = var.archived ? 0 : 1
   repository = github_repository.this.name
   enabled    = true
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 moved {
@@ -148,6 +154,10 @@ resource "github_repository_dependabot_security_updates" "this" {
   repository = github_repository.this.name
   enabled    = false
   depends_on = [github_repository_vulnerability_alerts.this]
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 moved {
@@ -166,4 +176,19 @@ resource "github_actions_repository_access_level" "this" {
 
   repository   = github_repository.this.name
   access_level = var.actions_access_level
+}
+
+# GitHub Pages, published by the repository's own Actions workflow. Unset
+# (var.pages_build_type = null) leaves the live setting unmanaged. An archived
+# repository rejects settings changes, so it gets no Pages resource. A repository
+# that drops the key keeps its site.
+resource "github_repository_pages" "this" {
+  count = var.pages_build_type == null || var.archived ? 0 : 1
+
+  repository = github_repository.this.name
+  build_type = var.pages_build_type
+
+  lifecycle {
+    destroy = false
+  }
 }

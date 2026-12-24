@@ -20,4 +20,9 @@ resource "github_repository_environment" "release_settle" {
   environment       = "release-settle"
   wait_timer        = var.release_settle_wait_minutes
   can_admins_bypass = true
+
+  # A repo that leaves the set keeps its environment.
+  lifecycle {
+    destroy = false
+  }
 }

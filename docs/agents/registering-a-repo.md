@@ -20,7 +20,7 @@ also add its name to the enterprise-level main-source gate repository list.
 repo to override the enumerated values (an entry replaces them wholesale), to
 set `homepage_url`, `gitflow`, `family`, or `upstream_fork`, to keep an archived
 repo managed, or to create a repo that does not exist yet. `family` is optional
-and stays unset unless a value is supplied. The file is optional when the org
+and stays unset unless a value is supplied; dropping it keeps the live value. The file is optional when the org
 has no overrides.
 
 An entry may set `is_template: true` to make the repository a GitHub template.
@@ -28,6 +28,14 @@ To create a repository from a template, set `template` to an object containing
 `owner` and `repository`; `include_all_branches` is optional and defaults to
 `false`. GitHub drops the template source after creation, so Terraform ignores
 changes to that source for existing repositories.
+
+An entry may set `auto_init: false` to create the repository empty, so that its
+first push can bring an existing history. Existing repositories ignore it.
+
+An entry may set `pages_build_type: workflow` to publish GitHub Pages from
+GitHub Actions. An entry that omits it leaves the repository's Pages settings
+unmanaged. If the repository already has a Pages site, import it into
+`github_repository_pages` first, because GitHub refuses to create a second one.
 
 Repository names and metadata that must stay outside this public source are
 read from a protected OpenBao KV v2 document under the `secret` mount, under

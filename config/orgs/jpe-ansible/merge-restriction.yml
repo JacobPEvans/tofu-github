@@ -1,0 +1,7 @@
+# Repositories whose default branch accepts updates only through pull requests
+# merged by the GitHub Apps in the merge_bypass_app_ids workspace variable.
+enforcement: active
+repos:
+  - ansible-splunk
+  - homelab-contracts
+exempt_release_app: true

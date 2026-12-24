@@ -17,7 +17,7 @@ locals {
   # Only repos that opt in through their selected repos.yml entry receive an
   # explicit value. All other repos keep the optional property unset.
   family_repo_values = {
-    for name, cfg in local.managed_repos : name => cfg.family
+    for name, cfg in local.adopted_repos : name => cfg.family
     if try(cfg.family, null) != null && !try(cfg.archived, false)
   }
 }
@@ -39,4 +39,9 @@ resource "github_repository_custom_property" "family" {
   property_name  = github_organization_custom_properties.family.property_name
   property_type  = "single_select"
   property_value = [each.value]
+
+  # A repo that leaves the set, or drops its `family`, keeps its live value.
+  lifecycle {
+    destroy = false
+  }
 }

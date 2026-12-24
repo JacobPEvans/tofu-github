@@ -30,6 +30,18 @@ locals {
     for actor in local.universal_bypass_actors : actor
     if actor.actor_type == "OrganizationAdmin"
   ]
+  # GitHub returns the administrators first, then the Apps by number. The same
+  # order here keeps the next plan empty.
+  app_bypass_actors = {
+    for name, app_ids in {
+      automerge      = local.automerge_bypass_app_ids
+      docs_publisher = local.docs_publisher_bypass_app_ids
+      review_gate    = toset(local.release_app_ids)
+      } : name => concat(local.trunk_based_bypass_actors, [
+        for actor_id in setunion(app_ids, local.rulesets_defaults.universal_bypass_app_ids) :
+        { actor_id = actor_id, actor_type = "Integration", bypass_mode = "pull_request" }
+    ])
+  }
   central          = yamldecode(file("${path.module}/config/central.yml"))
   ruleset_imports  = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
   actions_defaults = local.rulesets_defaults.actions
@@ -61,6 +73,7 @@ locals {
   merge_restriction_config = try(yamldecode(file("${local.org_config_dir}/merge-restriction.yml")), {
     repos = []
   })
+  merge_restriction_exempt_app_ids   = toset(try(local.merge_restriction_config.exempt_release_app, false) ? local.release_app_ids : [])
   docs_publisher                     = try(yamldecode(file("${local.org_config_dir}/docs-publisher.yml")), {})
   required_workflows_config          = try(yamldecode(file("${local.org_config_dir}/required-workflows.yml")), {})
   trunk_based_config                 = try(yamldecode(file("${local.org_config_dir}/trunk-based.yml")), { enabled = false })
@@ -117,8 +130,7 @@ locals {
       ])
     }
   }
-  copilot_review_targets = try(yamldecode(file("${local.org_config_dir}/copilot-review.yml")).copilot_review, {})
-  iac_drift              = try(yamldecode(file("${local.org_config_dir}/iac-drift.yml")), { repos = {} })
+  iac_drift = try(yamldecode(file("${local.org_config_dir}/iac-drift.yml")), { repos = {} })
 
   push_protection_defaults   = local.rulesets_defaults.push_protection
   branch_protection_defaults = local.rulesets_defaults.branch_protection

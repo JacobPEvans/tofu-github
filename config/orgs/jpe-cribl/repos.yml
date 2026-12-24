@@ -1,17 +1,18 @@
 # Per-repo overrides for this organization. Schema: config/orgs/dryvist/repos.yml.
 repos:
-  .agents:
-    description: "Agent skills and plugin metadata for Cribl pack development."
-    family: profile
+  agent-skills:
+    renamed_from: .agents
+    visibility: public
     gitflow: false
+    family: profile
+    description: "Agent skills for building and reviewing Cribl apps and packs, for Claude Code and Codex."
     topics:
       - agent-skills
       - ai-agents
-      - claude-code
       - cribl
-      - developer-tools
-      - marketplace
-    visibility: public
+      - cribl-packs
+      - claude-code
+      - codex
   .github:
     description: "Organization profile and community defaults for Cribl pack development."
     family: profile
@@ -203,29 +204,16 @@ repos:
       - splunk
       - metrics
       - typescript
-  cribl-app-template:
-    visibility: public
-    family: cribl
-    gitflow: false
-    description: "Bare-bones Cribl App Platform starter generated with @cribl/apps"
-    topics:
-      - cribl
-      - cribl-app
-      - cribl-edge
-      - cribl-stream
-      - repository-template
-  # Archived: the upstream pack installs unmodified from its own release; additions live in own packs.
   cribl-ubiquiti-syslog:
     family: cribl
     visibility: public
     fork_of: criblpacks/cribl-ubiquiti-syslog
-    description: "Unmodified fork of the Cribl Ubiquiti syslog pack (archived; install upstream releases)"
+    description: "Unmodified fork of the Cribl Ubiquiti syslog pack (install upstream releases)"
     topics:
       - cribl
       - cribl-pack
       - cribl-stream
       - ubiquiti
-    archived: true
   cc-stream-secret-redaction-io:
     visibility: public
     gitflow: false
@@ -245,18 +233,6 @@ repos:
     gitflow: false
     family: cribl
     description: "Cribl Edge pack: macOS unified log processing"
-    topics:
-      - cribl
-      - cribl-edge
-      - cribl-pack
-      - macos
-  cc-edge-macos-power-thermal-io:
-    visibility: public
-    gitflow: false
-    family: cribl
-    codeql_languages:
-      - actions
-    description: "Cribl Edge pack: macOS power, wired memory and thermal metrics"
     topics:
       - cribl
       - cribl-edge

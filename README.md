@@ -31,7 +31,6 @@ once, and each workspace selects one organization and its own configuration.
 | Enterprise-level required workflow | [Git-flow main-source gate](#git-flow-main-source-gate) | Attached outside this root |
 | `restapi_object.org_upstream_fork_protection` | Upstream-fork branch ruleset | `upstream-forks.tf` |
 | `github_organization_ruleset.org_merge_gate` | Required Merge Gate checks | `merge-gate.tf` |
-| `github_organization_ruleset.org_copilot_review` | Explicit Copilot review targets | `copilot-review.tf` |
 | `github_actions_organization_permissions.org` | Allowed Actions and SHA policy | `actions.tf` |
 | `github_actions_organization_workflow_permissions.org` | Default `GITHUB_TOKEN` permissions | `actions.tf` |
 | `module.repo_settings` | Repository settings | `repos.tf`, `modules/repo-settings/main.tf` |
@@ -50,8 +49,8 @@ The selected `config/orgs/<github_owner>/ai-untrusted.yml` defaults
 `all_public` to true and opts managed repos into lower-trust AI sandbox
 access only while live-enumerated, live-public and live-unarchived;
 repos.yml is never a fallback. `repos` adds names when `all_public` is
-false; `exclude` removes names from either selection. Private and archived
-repos never get the property.
+false; `exclude` removes names from either selection. Every other unarchived
+repo, private or not, gets `false`. An archived repo keeps its live value.
 
 ### Push protection
 
@@ -184,7 +183,7 @@ key.
 
 ## Installation
 
-- **OpenTofu** (>= 1.11; local pin 1.12.2 in `.opentofu-version`) and the
+- **OpenTofu** (>= 1.12; local pin 1.12.2 in `.opentofu-version`) and the
   `integrations/github` provider, pinned in `versions.tf`. Dev shell via
   direnv:
 
@@ -236,8 +235,8 @@ tofu init -backend=false && tofu validate
 
 A repository created or renamed in an apply gets its custom properties,
 merge queue ruleset, and `revert-delay` and `release-settle` environments on
-the next apply. Archiving or removing one needs a `removed` block for its
-`ci_gate`, `gitflow`, `merge_tier` and `release_settle` addresses.
+the next apply. One that is archived, transferred or removed from the
+configuration leaves the state with its live settings unchanged.
 
 ---
 
