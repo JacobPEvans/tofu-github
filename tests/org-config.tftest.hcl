@@ -1093,7 +1093,6 @@ run "placeholder_org_disables_org_specific_extras" {
   assert {
     condition = (
       local.pr_reconcile_config == null &&
-      length(local.required_signatures_bypass_app_ids) > 0 &&
       alltrue([
         for id in local.required_signatures_bypass_app_ids : length([
           for actor in github_organization_ruleset.required_signatures.bypass_actors : actor

@@ -6,11 +6,9 @@
 manual:
   prefixes: []
   repos: []
-# Only Claude-run agents skip approval: jacobpevans-claude (also Codex, through
-# GH_ACTION_AI_AGENT) and the claude App. Less trusted agents (Hermes, agent
-# smith, Cursor and the like) never bypass.
+# Only the claude App skips approval. Every other agent, jacobpevans-claude
+# included, never bypasses.
 agent_bypass_app_ids:
-  - 2956476
   - 1236702
 triage_merge_app_ids:
   - 3923580
