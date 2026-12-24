@@ -3,7 +3,7 @@ output "topics" {
   value = {
     for name, repo in var.repositories : name => distinct(concat(
       repo.topics,
-      try(local.group_topics[local.groups[name]], []),
+      local.groups[name] == null ? [] : lookup(local.group_topics, local.groups[name], []),
     ))
   }
 
