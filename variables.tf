@@ -109,17 +109,6 @@ variable "org_gitflow_develop_enforcement" {
   }
 }
 
-variable "org_copilot_review_enforcement" {
-  description = "Pilot targets explicit branches and repos in selected copilot-review.yml, not property matches; expand it there. Paid: AI credits per review, no seats or pooled allowance; review_on_push=false caps about one review per PR."
-  type        = string
-  default     = "active"
-
-  validation {
-    condition     = contains(["disabled", "evaluate", "active"], var.org_copilot_review_enforcement)
-    error_message = "org_copilot_review_enforcement must be one of: disabled, evaluate, active."
-  }
-}
-
 variable "org_push_protection_enforcement" {
   description = "Native max_file_size and file_extension_restriction rules cover every repo/ref at the git layer, without workflow runs."
   type        = string
