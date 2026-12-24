@@ -1,0 +1,25 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+agents:
+  - agent-skills
+  - nix-agent-sandbox
+hermes:
+  - nix-hermes
+llm:
+  - nixos-ai
+proxmox:
+  - nix-pxe-bootstrap
+workstation:
+  - jpe-nix-inputs-pins
+  - nix-agy
+  - nix-ai
+  - nix-ai-open-harness
+  - nix-claude-code
+  - nix-codex
+  - nix-darwin
+  - nix-devenv
+  - nix-herdr
+  - nix-home
+  - nix-openwhispr
+  - nix-pi
+  - nix-sheprd

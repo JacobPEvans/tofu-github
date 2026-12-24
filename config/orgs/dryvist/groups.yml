@@ -1,0 +1,11 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+cicd:
+  - .github
+  - iac-platform
+  - tofu-runs-on
+observability:
+  - homelab-wall
+proxmox:
+  - packer-proxmox
+  - tofu-proxmox

@@ -23,6 +23,11 @@ repo managed, or to create a repo that does not exist yet. `family` is optional
 and stays unset unless a value is supplied; dropping it keeps the live value. The file is optional when the org
 has no overrides.
 
+`config/orgs/<github_owner>/groups.yml` names the group of each public repository, and
+`modules/repo-groups/topics.yml` holds the topics that every repository of a group carries. They are added to
+the repository's own topics, listed or not. A repository named `ansible-<group>` or `tf-<group>` needs no entry,
+and a private one sets `group` in its private override. An unknown group fails the plan.
+
 An entry may set `is_template: true` to make the repository a GitHub template.
 To create a repository from a template, set `template` to an object containing
 `owner` and `repository`; `include_all_branches` is optional and defaults to

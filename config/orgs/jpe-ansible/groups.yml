@@ -1,0 +1,34 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+agents:
+  - agent-skills
+  - ansible-collection-agent-sandbox
+  - ansible-collection-hatchet
+  - ansible-collection-openhands
+business:
+  - ansible-collection-ai-trader
+  - ansible-collection-twenty
+cicd:
+  - ansible-collection-ci
+database:
+  - ansible-collection-qdrant
+hermes:
+  - ansible-ai-agents
+  - ansible-collection-hermes
+llm:
+  - ansible-collection-llm-router
+  - ansible-collection-llm-serving
+networking:
+  - ansible-nautobot
+observability:
+  - ansible-collection-observability
+  - ansible-splunk
+productivity:
+  - ansible-collection-homebox
+  - ansible-youtrack
+proxmox:
+  - ansible-collection-proxmox
+security:
+  - ansible-secrets-management
+smarthome:
+  - ansible-collection-home-assistant
