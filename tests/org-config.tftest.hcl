@@ -292,7 +292,7 @@ run "empty_non_dryvist_config_plans_from_live_repo_data" {
   }
 
   assert {
-    condition     = length(local.copilot_review_targets) == 0 && length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
+    condition     = length(local.iac_drift.repos) == 0 && length(local.docs_publisher) == 0
     error_message = "Absent optional org files must disable their opt-in policies."
   }
 
@@ -1133,7 +1133,6 @@ run "placeholder_org_disables_org_specific_extras" {
       length(github_organization_webhook.hermes_pr_review) == 0,
       length(github_organization_webhook.event_queue) == 0,
       length(github_actions_variable.iac_drift_enabled) == 0,
-      length(github_organization_ruleset.org_copilot_review) == 0,
       length(github_organization_ruleset.org_merge_gate) == 0,
       length(github_repository_custom_property.upstream_fork) == 0,
       length(restapi_object.org_upstream_fork_protection) == 0,
