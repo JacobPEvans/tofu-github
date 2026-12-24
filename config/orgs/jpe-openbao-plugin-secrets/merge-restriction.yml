@@ -1,0 +1,6 @@
+# Every default branch accepts updates only through pull requests merged by the
+# GitHub Apps in the merge_bypass_app_ids workspace variable or an administrator.
+enforcement: active
+repos:
+  - "~ALL"
+exempt_release_app: true
