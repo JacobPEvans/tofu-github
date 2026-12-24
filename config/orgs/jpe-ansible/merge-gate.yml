@@ -29,5 +29,14 @@ merge_gate:
     bare:
       context: "Merge Gate"
       repos:
+        - ansible-agents
         - ansible-ai-agents
+        - ansible-cicd
+        - ansible-database
+        - ansible-hermes
+        - ansible-llm
+        - ansible-networking
+        - ansible-observability
         - ansible-secrets-management
+        - ansible-smarthome
+        - ansible-storage
