@@ -65,3 +65,26 @@ repos:
       - cribl
       - cribl-edge
       - macos
+
+  vct-visicore-stream-dynatrace-metrics-v2-io:
+    visibility: public
+    gitflow: false
+    description: "Cribl Stream pack: template collectors for the Dynatrace Metrics API v2, with metric or event output."
+    topics:
+      - cribl
+      - cribl-pack
+      - cribl-stream
+      - dynatrace
+      - metrics
+      - rest-collector
+
+  vct-visicore-test-dynatrace:
+    visibility: public
+    gitflow: false
+    description: "Mock Dynatrace API, sample data and end-to-end tests for the Dynatrace Cribl packs."
+    topics:
+      - cribl
+      - cribl-stream
+      - dynatrace
+      - mock-server
+      - testing
