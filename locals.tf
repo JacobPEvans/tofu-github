@@ -46,6 +46,10 @@ locals {
   ruleset_imports  = try(yamldecode(file("${local.org_config_dir}/ruleset-imports.yml")).imports, {})
   actions_defaults = local.rulesets_defaults.actions
   repos_config     = try(yamldecode(file("${local.org_config_dir}/repos.yml")), {})
+  # Group by repository name, from the selected org's optional groups.yml.
+  repo_groups = merge([
+    for group, names in try(yamldecode(file("${local.org_config_dir}/groups.yml")), {}) : { for name in names : name => group }
+  ]...)
   automerge_config = try(yamldecode(file("${local.org_config_dir}/automerge.yml")), {
     manual = { prefixes = [], repos = [] }
   })

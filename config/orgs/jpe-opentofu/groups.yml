@@ -1,0 +1,17 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+agents:
+  - agent-skills
+cicd:
+  - tf-terrakube
+llm:
+  - tf-litellm
+media:
+  - tf-proxmox-media
+  - tf-servarr
+networking:
+  - tf-cloudflare
+observability:
+  - tf-proxmox-logging
+proxmox:
+  - tf-proxmox-modules

@@ -1798,6 +1798,11 @@ run "a_renamed_repository_is_adopted_by_its_previous_name" {
   }
 
   assert {
+    condition     = module.repo_groups.topics["new-name"] == tolist(["media", "media-server"]) && module.repo_groups.topics["other"] == tolist([])
+    error_message = "A repository named in groups.yml gets its group's topics; an unnamed one keeps its own."
+  }
+
+  assert {
     condition = (
       toset(keys(github_repository_custom_property.gitflow)) == toset(["other"]) &&
       length(github_repository_custom_property.family) == 0

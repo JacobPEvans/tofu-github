@@ -1,0 +1,13 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+agents:
+  - agent-skills
+observability:
+  - Jacobs_Alerts_for_Homelab
+  - Jacobs_App_for_Dify
+  - Jacobs_App_for_LiteLLM
+  - Jacobs_App_for_OpenBao
+  - Jacobs_App_for_Proxmox
+  - Jacobs_App_for_vLLM
+  - Jacobs_Telemetry_Flow_App
+  - splunk-acs-config

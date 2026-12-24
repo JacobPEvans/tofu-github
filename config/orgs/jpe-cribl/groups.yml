@@ -1,0 +1,21 @@
+---
+# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+agents:
+  - agent-skills
+observability:
+  - cc-edge-ai-transcript-shared-io
+  - cc-edge-claude-code-io
+  - cc-edge-codex-io
+  - cc-edge-mlx-serving-io
+  - cc-edge-pack-template
+  - cc-stream-apple-mlx-metrics
+  - cc-stream-cribl-edge-host-metrics
+  - cc-stream-cribl-internal-telemetry
+  - cc-stream-dynatrace-io
+  - cc-stream-openrouter-rest-io
+  - cc-stream-pack-template
+  - cc-stream-raw-event-archive-io
+  - cc-stream-secret-redaction-io
+  - cc-stream-ubiquiti-firewall-io
+  - cc-stream-ubiquiti-firewall-splunk-io
+  - cribl-ubiquiti-syslog
