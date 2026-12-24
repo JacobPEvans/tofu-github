@@ -165,6 +165,16 @@ repos:
       - router-keys
       - rate-limiting
       - budgets
+  tf-agents:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "OpenTofu root for the agents group: Slack apps of the agents"
+    topics:
+      - homelab
+      - opentofu
+      - terrakube
+      - slack
   tf-smarthome:
     visibility: public
     gitflow: false
