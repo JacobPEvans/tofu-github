@@ -17,7 +17,7 @@ mock_provider "github" {
 
   mock_data "github_repositories" {
     defaults = {
-      names = ["sample"]
+      names = ["ansible-media"]
     }
   }
 
@@ -174,7 +174,7 @@ run "codeql_covers_a_public_repo_that_names_its_languages" {
 
   # GitHub's search leaves this fork out, repos.yml names its languages.
   assert {
-    condition     = toset(keys(restapi_object.codeql)) == toset(["sample", "tofu-aws-static-website"]) && jsondecode(restapi_object.codeql["tofu-aws-static-website"].data).languages == ["actions", "go"]
+    condition     = toset(keys(restapi_object.codeql)) == toset(["ansible-media", "tofu-aws-static-website"]) && jsondecode(restapi_object.codeql["tofu-aws-static-website"].data).languages == ["actions", "go"]
     error_message = "Default setup must cover the searched repos plus every public repo that names its languages."
   }
 }

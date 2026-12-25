@@ -1,6 +1,6 @@
 # Test fixture for tests/org-config.tftest.hcl; not a managed organization.
 repos:
-  sample:
+  ansible-media:
     visibility: public
     description: "Repository branch configuration test fixture"
     homepage_url: https://example.com/fixture

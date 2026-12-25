@@ -1,7 +1,6 @@
 ---
 # Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
-agents:
-  - agent-skills
+# `none` holds repositories that have no group on purpose.
 observability:
   - cc-edge-ai-transcript-shared-io
   - cc-edge-claude-code-io
@@ -19,3 +18,10 @@ observability:
   - cc-stream-ubiquiti-firewall-io
   - cc-stream-ubiquiti-firewall-splunk-io
   - cribl-ubiquiti-syslog
+none:
+  - cc-edge-macos-diagnostic-reports-io
+  - cc-edge-macos-firewall-io
+  - cc-edge-macos-process-telemetry-io
+  - cc-edge-macos-unified-logs-io
+  - cc-edge-macos-ws-monitor-io
+  - cc-stream-macos-fanout-io
