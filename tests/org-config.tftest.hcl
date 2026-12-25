@@ -1068,6 +1068,14 @@ run "org_opt_in_reads_its_own_private_repo_overrides" {
     )
     error_message = "AppInspect excluded tags must come from a private override, trimmed, one variable per repo that sets them."
   }
+
+  assert {
+    condition = (
+      data.restapi_object.runner_group["runners-public"].path == "/orgs/tofu-test-fixture-private/actions/runner-groups" &&
+      github_actions_runner_group.private["runners-public"].allows_public_repositories
+    )
+    error_message = "A runner group without an id must be looked up by its name in its own organization."
+  }
 }
 
 run "placeholder_org_disables_org_specific_extras" {
