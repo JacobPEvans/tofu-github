@@ -1,3 +1,4 @@
 repos:
   - x
 exempt_release_app: true
+exempt_app_ids: [3]
