@@ -32,3 +32,5 @@ security:
   - ansible-secrets-management
 smarthome:
   - ansible-collection-home-assistant
+storage:
+  - ansible-collection-storage
