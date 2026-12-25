@@ -250,6 +250,18 @@ repos:
       - qdrant
       - vector-database
       - homelab
+  ansible-collection-storage:
+    visibility: public
+    gitflow: false
+    family: homelab
+    description: "Ansible collection for ZFS pools, snapshots, replication, network shares and Proxmox VE backup jobs"
+    topics:
+      - ansible
+      - ansible-collection
+      - storage
+      - zfs
+      - backup
+      - homelab
   ansible-collection-twenty:
     visibility: public
     gitflow: false
