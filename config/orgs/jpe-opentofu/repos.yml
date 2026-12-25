@@ -63,6 +63,9 @@ repos:
     visibility: public
     gitflow: false
     family: cloud
+    codeql_languages:
+      - actions
+      - go
     description: "Terraform module automating secure static website deployment on AWS via CloudFront, S3, ACM, Route53. Supports basic sites, SPAs with 404-to-index routing, domain redirects. Enforces AWS security (AES256 encryption, TLS 1.2+, versioning, logging). Includes LocalStack integration for local testing and Terratest integration tests."
     topics:
       - acm

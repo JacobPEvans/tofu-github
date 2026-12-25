@@ -157,3 +157,24 @@ run "zero_configuration_id_manages_nothing" {
     error_message = "A zero configuration id must leave code security configurations unmanaged."
   }
 }
+
+run "codeql_covers_a_public_repo_that_names_its_languages" {
+  command = plan
+
+  # The test framework cannot import, and other resources of a real owner do.
+  plan_options {
+    target = [restapi_object.codeql]
+  }
+
+  variables {
+    github_owner              = "jpe-opentofu"
+    automation_bypass_app_ids = [1]
+    codeql_import_enabled     = false
+  }
+
+  # GitHub's search leaves this fork out, repos.yml names its languages.
+  assert {
+    condition     = toset(keys(restapi_object.codeql)) == toset(["sample", "tofu-aws-static-website"]) && jsondecode(restapi_object.codeql["tofu-aws-static-website"].data).languages == ["actions", "go"]
+    error_message = "Default setup must cover the searched repos plus every public repo that names its languages."
+  }
+}

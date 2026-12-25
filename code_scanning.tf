@@ -1,9 +1,10 @@
-# CodeQL default setup on every public, unarchived, non-fork repo in the org.
+# CodeQL default setup on every public, unarchived, non-fork repo in the org, and
+# on a public fork that names its languages (`codeql_languages` in repos.yml).
 #
 # Free: code scanning on a public repo consumes no GHAS licence, and
 # runner_type = "standard" keeps the analysis on free GitHub-hosted runners.
-# The search query only returns public repos, so no private repo can enter the
-# set; a repo made private later drops out of it. Cost impact: $0.
+# Only public repos enter the set; a repo made private later drops out of it.
+# Cost impact: $0.
 #
 # The provider has no resource for this API yet (upstream PR #3315 is open;
 # latest release v6.13.0), so each repo's default-setup singleton is managed
@@ -15,14 +16,21 @@ data "github_repositories" "public_for_codeql" {
   query = "org:${local.org} archived:false fork:false is:public"
 }
 
+locals {
+  codeql_repos = setunion(data.github_repositories.public_for_codeql.names, [
+    for name, repo in local.repos : name
+    if can(repo.codeql_languages) && repo.visibility == "public" && !try(repo.archived, false)
+  ])
+}
+
 import {
-  for_each = var.codeql_import_enabled ? toset(data.github_repositories.public_for_codeql.names) : toset([])
+  for_each = var.codeql_import_enabled ? local.codeql_repos : toset([])
   to       = restapi_object.codeql[each.value]
   id       = "/repos/${local.org}/${each.value}/code-scanning/default-setup"
 }
 
 resource "restapi_object" "codeql" {
-  for_each = toset(data.github_repositories.public_for_codeql.names)
+  for_each = local.codeql_repos
 
   path        = "/repos/${local.org}/${each.value}/code-scanning"
   object_id   = "default-setup"
