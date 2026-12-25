@@ -4,3 +4,6 @@ enforcement: active
 repos:
   - "~ALL"
 exempt_release_app: true
+# The hosted Renovate App merges its own pull requests here.
+exempt_app_ids:
+  - 2740
