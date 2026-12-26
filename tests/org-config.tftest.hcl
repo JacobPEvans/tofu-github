@@ -526,14 +526,14 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
   override_data {
     target = data.github_repositories.org
     values = {
-      names = ["ansible-ai-agents", "legacy"]
+      names = ["ansible-ai-agents", "ansible-secrets-management", "legacy"]
     }
   }
 
   override_data {
     target = data.github_repositories.existing
     values = {
-      names = ["ansible-ai-agents", "legacy"]
+      names = ["ansible-ai-agents", "ansible-secrets-management", "legacy"]
     }
   }
 
@@ -549,13 +549,14 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
     condition = (
       local.trunk_based_config.enabled &&
       length(local.gitflow_repos) == 0 &&
-      toset(keys(github_repository_custom_property.gitflow)) == toset(["ansible-ai-agents", "legacy"]) &&
+      toset(keys(github_repository_custom_property.gitflow)) == toset(["ansible-ai-agents", "ansible-secrets-management", "legacy"]) &&
       alltrue([
         for property in values(github_repository_custom_property.gitflow) : property.property_value == toset(["false"])
       ]) &&
       alltrue([
         for name in ["ansible-ai-agents", "legacy"] : github_branch_default.develop[name].branch == "main"
       ]) &&
+      !contains(keys(github_branch_default.develop), "ansible-secrets-management") &&
       alltrue([
         for name in ["ansible-ai-agents", "legacy"] : github_branch.develop[name].branch == "develop"
       ])
