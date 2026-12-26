@@ -20,7 +20,7 @@ locals {
   ])
   gitflow_branch_repos  = toset(concat(local.configured_gitflow_repos, tolist(local.collection_existing_develop_repos)))
   gitflow_default_repos = toset(concat(local.gitflow_repos, tolist(local.collection_rule_repos)))
-  trunk_based_default_repos = toset(concat(
+  trunk_based_default_repos = setsubtract(toset(concat(
     [
       for name, repo in data.github_repository.enumerated : name
       if repo.default_branch != "main"
@@ -33,7 +33,7 @@ locals {
       for name in local.collection_rule_repos : name
       if !try(local.managed_repos[name].archived, false)
     ],
-  ))
+  )), try(local.trunk_based_config.develop_default_repos, []))
   main_from_renovate_repos = [
     for name, cfg in local.managed_repos : name
     if try(cfg.main_from_renovate_preset, false) && try(cfg.visibility, "") == "public"

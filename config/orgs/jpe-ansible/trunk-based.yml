@@ -1,3 +1,10 @@
 # Enforce trunk defaults and protections across every managed repository.
 # This takes precedence over per-repo gitflow values and live default branches.
 enabled: true
+# These repositories keep develop as their default branch.
+develop_default_repos:
+  - ansible-collection-ai-apps
+  - ansible-collection-apps
+  - ansible-collection-ci
+  - ansible-collection-observability
+  - ansible-secrets-management
