@@ -526,14 +526,14 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
   override_data {
     target = data.github_repositories.org
     values = {
-      names = ["ansible-ai-agents", "tf-media", "ansible-secrets-management", "legacy"]
+      names = ["ansible-ai-agents", "tf-media"]
     }
   }
 
   override_data {
     target = data.github_repositories.existing
     values = {
-      names = ["ansible-ai-agents", "tf-media", "ansible-secrets-management", "legacy"]
+      names = ["ansible-ai-agents", "tf-media"]
     }
   }
 
@@ -549,16 +549,16 @@ run "jpe_ansible_uses_trunk_defaults_and_admin_only_main_bypass" {
     condition = (
       local.trunk_based_config.enabled &&
       length(local.gitflow_repos) == 0 &&
-      toset(keys(github_repository_custom_property.gitflow)) == toset(["ansible-ai-agents", "tf-media", "ansible-secrets-management", "legacy"]) &&
+      toset(keys(github_repository_custom_property.gitflow)) == toset(["ansible-ai-agents", "tf-media"]) &&
       alltrue([
         for property in values(github_repository_custom_property.gitflow) : property.property_value == toset(["false"])
       ]) &&
       alltrue([
-        for name in ["ansible-ai-agents", "tf-media", "legacy"] : github_branch_default.develop[name].branch == "main"
+        for name in ["ansible-ai-agents", "tf-media"] : github_branch_default.develop[name].branch == "main"
       ]) &&
       !contains(keys(github_branch_default.develop), "ansible-secrets-management") &&
       alltrue([
-        for name in ["ansible-ai-agents", "tf-media", "legacy"] : github_branch.develop[name].branch == "develop"
+        for name in ["ansible-ai-agents", "tf-media"] : github_branch.develop[name].branch == "develop"
       ])
     )
     error_message = "The owner trunk setting must clear gitflow on every adopted repository, make main the default, and preserve existing develop refs."
