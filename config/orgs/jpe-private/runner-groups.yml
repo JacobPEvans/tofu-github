@@ -1,5 +1,3 @@
 runner_groups:
   - name: runners-private
     id: 5
-  - name: runners-public
-    id: 6
