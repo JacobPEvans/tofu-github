@@ -86,6 +86,11 @@ module "repo_groups" {
     for name, repo in local.managed_repos : name => {
       topics = repo.topics
       group  = try(local.repo_groups[name], repo.group, null)
+      # An organization with a groups.yml names a group for every public repository.
+      needed = (
+        local.repo_groups_config != null && repo.visibility == "public" && !try(repo.archived, false) &&
+        !contains(var.unmanaged_repositories, name)
+      )
     }
   }
 }

@@ -17,7 +17,7 @@ mock_provider "github" {
 
   mock_data "github_repositories" {
     defaults = {
-      names = ["sample"]
+      names = ["ansible-media"]
     }
   }
 
@@ -188,10 +188,10 @@ run "merge_queue_ruleset_per_hot_repository" {
 
   assert {
     condition = (
-      toset(local.hot_repos) == toset(["sample"]) &&
+      toset(local.hot_repos) == toset(["ansible-media"]) &&
       toset(keys(github_repository_ruleset.merge_queue)) == toset(local.hot_repos)
     )
-    error_message = "Exactly one merge-queue ruleset must be planned per hot repository; only the fixture's sample repo is hot."
+    error_message = "Exactly one merge-queue ruleset must be planned per hot repository; only the fixture's ansible-media repo is hot."
   }
 
   assert {
@@ -204,32 +204,32 @@ run "merge_queue_ruleset_per_hot_repository" {
 
   assert {
     condition = (
-      github_repository_ruleset.merge_queue["sample"].repository == "sample" &&
-      github_repository_ruleset.merge_queue["sample"].name == "merge-queue" &&
-      github_repository_ruleset.merge_queue["sample"].target == "branch" &&
-      github_repository_ruleset.merge_queue["sample"].enforcement == "active" &&
-      length(github_repository_ruleset.merge_queue["sample"].bypass_actors) == length(local.universal_bypass_actors)
+      github_repository_ruleset.merge_queue["ansible-media"].repository == "ansible-media" &&
+      github_repository_ruleset.merge_queue["ansible-media"].name == "merge-queue" &&
+      github_repository_ruleset.merge_queue["ansible-media"].target == "branch" &&
+      github_repository_ruleset.merge_queue["ansible-media"].enforcement == "active" &&
+      length(github_repository_ruleset.merge_queue["ansible-media"].bypass_actors) == length(local.universal_bypass_actors)
     )
     error_message = "The merge-queue ruleset must be active on its repository's branches with the shared pull-request bypass."
   }
 
   assert {
     condition = (
-      toset(github_repository_ruleset.merge_queue["sample"].conditions[0].ref_name[0].include) == toset(["~DEFAULT_BRANCH"]) &&
-      length(github_repository_ruleset.merge_queue["sample"].conditions[0].ref_name[0].exclude) == 0
+      toset(github_repository_ruleset.merge_queue["ansible-media"].conditions[0].ref_name[0].include) == toset(["~DEFAULT_BRANCH"]) &&
+      length(github_repository_ruleset.merge_queue["ansible-media"].conditions[0].ref_name[0].exclude) == 0
     )
     error_message = "The merge queue must target ~DEFAULT_BRANCH with no excluded refs."
   }
 
   assert {
     condition = (
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].merge_method == "SQUASH" &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].grouping_strategy == "ALLGREEN" &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].max_entries_to_build == 5 &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].max_entries_to_merge == 5 &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].min_entries_to_merge == 1 &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].min_entries_to_merge_wait_minutes == 0 &&
-      github_repository_ruleset.merge_queue["sample"].rules[0].merge_queue[0].check_response_timeout_minutes == 30
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].merge_method == "SQUASH" &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].grouping_strategy == "ALLGREEN" &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].max_entries_to_build == 5 &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].max_entries_to_merge == 5 &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].min_entries_to_merge == 1 &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].min_entries_to_merge_wait_minutes == 0 &&
+      github_repository_ruleset.merge_queue["ansible-media"].rules[0].merge_queue[0].check_response_timeout_minutes == 30
     )
     error_message = "The merge queue rule must carry the F04 values exactly."
   }
@@ -384,16 +384,16 @@ run "targeted_plan_of_per_repository_extras_names_no_repo_settings_address" {
   override_data {
     target = data.github_repositories.existing
     values = {
-      names = ["sample"]
+      names = ["ansible-media"]
     }
   }
 
   assert {
     condition = (
-      github_repository_custom_property.merge_tier["sample"].property_value == toset(["hot"]) &&
-      contains(keys(github_repository_custom_property.gitflow), "sample") &&
-      contains(keys(github_repository_custom_property.ci_gate), "sample") &&
-      contains(keys(github_repository_ruleset.merge_queue), "sample")
+      github_repository_custom_property.merge_tier["ansible-media"].property_value == toset(["hot"]) &&
+      contains(keys(github_repository_custom_property.gitflow), "ansible-media") &&
+      contains(keys(github_repository_custom_property.ci_gate), "ansible-media") &&
+      contains(keys(github_repository_ruleset.merge_queue), "ansible-media")
     )
     error_message = "The targeted plan must cover the properties and the queue ruleset of the fixture repository."
   }

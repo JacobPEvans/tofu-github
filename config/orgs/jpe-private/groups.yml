@@ -1,4 +1,0 @@
----
-# Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
-agents:
-  - .agents

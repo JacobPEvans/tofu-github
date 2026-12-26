@@ -1,11 +1,16 @@
 ---
 # Group of each repository. A repository named ansible-<group> or tf-<group> needs no entry.
+# `none` holds repositories that have no group on purpose.
 cicd:
-  - .github
   - iac-platform
+  - tofu-aws-templates
   - tofu-runs-on
 observability:
   - homelab-wall
+  - tofu-splunk-aws
 proxmox:
   - packer-proxmox
   - tofu-proxmox
+none:
+  - ansible-proxmox-ai
+  - ansible-proxmox-apps

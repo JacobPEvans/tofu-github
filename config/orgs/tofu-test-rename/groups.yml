@@ -1,3 +1,4 @@
 ---
 # Test fixture: the renamed repository belongs to a group.
 media: [new-name]
+none: [other]

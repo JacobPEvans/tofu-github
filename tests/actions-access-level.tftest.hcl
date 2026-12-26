@@ -17,7 +17,7 @@ mock_provider "github" {
 
   mock_data "github_repositories" {
     defaults = {
-      names = ["sample"]
+      names = ["ansible-media"]
     }
   }
 
@@ -112,7 +112,7 @@ run "unset_actions_access_level_is_unmanaged" {
   assert {
     condition = (
       module.repo_settings["example-b"].actions_access_level == null &&
-      module.repo_settings["sample"].actions_access_level == null
+      module.repo_settings["ansible-media"].actions_access_level == null
     )
     error_message = "Repositories without an actions_access_level entry must leave the live setting unmanaged."
   }

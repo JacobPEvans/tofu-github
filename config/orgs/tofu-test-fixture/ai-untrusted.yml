@@ -1,4 +1,4 @@
 # Test fixture for the ai-untrusted property configuration.
 all_public: true
 exclude:
-  - sample
+  - ansible-media
